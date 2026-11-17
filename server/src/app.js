@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import cookieParser from 'cookie-parser'
 //import path from "path";
 //import http from 'http'
 
@@ -22,6 +23,7 @@ if (process.env.NODE_ENV !== "production") {
   );
 }
 app.use(express.json());
+app.use(cookieParser)
 //rateLimiter
 //Routes
 
