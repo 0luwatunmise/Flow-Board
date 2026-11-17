@@ -1,0 +1,41 @@
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+//import path from "path";
+//import http from 'http'
+
+import connectDB from "./config/db.js";
+import errorHandler from "./middleware/error-handler.js";
+//import { Server } from 'socket.io'
+
+
+
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+if (process.env.NODE_ENV !== "production") {
+  app.use(
+    cors({
+      origin: "http://localhost:5173",
+    }),
+  );
+}
+app.use(express.json());
+//rateLimiter
+//Routes
+
+
+app.use(errorHandler)
+
+const start = async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`server is listening on port ${PORT}....`);
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+start();
