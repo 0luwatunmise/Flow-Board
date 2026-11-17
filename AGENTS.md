@@ -2,7 +2,7 @@
 
 ## Project overview and current progress
 
-- This is a JavaScript MERN application. Use JavaScript and JSX; do not introduce TypeScript files, TypeScript configuration, or TypeScript-only tooling.
+- This is a JavaScript MERN application. Using JavaScript and JSX;
 - The repository uses ES modules (`"type": "module"`). Use `import` and `export` syntax.
 - The client is a React application built with Vite. At present it is a starter scaffold with a placeholder `App` component; board UI and client flows are not implemented.
 - The server is an Express application backed by MongoDB through Mongoose. It currently connects to the database and sets up shared middleware and centralized error handling.
