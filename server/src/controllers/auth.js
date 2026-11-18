@@ -49,11 +49,10 @@ export const refreshUser = async (req, res) => {
     throw new UnauthorisedError("Refresh token is required");
   }
 
-  const payload = await jwt.verify(
-    refreshToken,
-    process.env.REFRESH_TOKEN_SECRET,
-  );
-  if (!payload) {
+  let payload;
+  try {
+    payload = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET);
+  } catch {
     throw new UnauthorisedError("Invalid or expired refresh token");
   }
 
@@ -61,9 +60,9 @@ export const refreshUser = async (req, res) => {
   if (!user) {
     throw new UnauthorisedError("Invalid or expired refresh token");
   }
-  const accessToken = user.createAccessToken()
+  const accessToken = user.createAccessToken();
 
-  res.status(StatusCodes.OK).json({ accessToken  });
+  res.status(StatusCodes.OK).json({ accessToken });
 };
 
 export const logoutUser = async (req, res) => {

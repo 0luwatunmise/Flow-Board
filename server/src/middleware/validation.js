@@ -1,6 +1,6 @@
 import { BadRequestError } from "../errors/errors.js";
 
-const validate = (schema) => async (req, res, next) => {
+const validation = (schema) => async (req, res, next) => {
   const result = await schema.safeParse(req.body);
 
   if (!result.success) {
@@ -18,4 +18,4 @@ const validate = (schema) => async (req, res, next) => {
   next();
 };
 
-export default validate;
+export default validation;
