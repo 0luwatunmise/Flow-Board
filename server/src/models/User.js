@@ -1,4 +1,6 @@
 import mongoose from "mongoose";
+import  jwt from 'jsonwebtoken'
+import bcrypt from 'bcryptjs'
 
 const UserSchema = new mongoose.Schema(
   {
@@ -24,28 +26,38 @@ const UserSchema = new mongoose.Schema(
       type: String,
       required: [true, "Password is required"],
       minlength: [8, "Password must be at least 8 characters long"],
-      select: false,
     },
   },
   { timestamps: true },
 );
 
 UserSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
 });
 
-UserSchema.methods.comparePassword = async function (canditatePassword) {
-  const isMatch = await bcrypt.compare(userPassword, this.password);
-  return isMatch;
+UserSchema.methods.comparePassword = async function (userPassword) {
+  const isMatchingPassword = await bcrypt.compare(userPassword, this.password);
+  return isMatchingPassword;
 };
 
-UserSchema.methods.createJWT = function () {
+UserSchema.methods.createAccessToken = function () {
   return jwt.sign(
     { userId: this._id, name: this.name },
-    process.env.JWT_SECRET,
+    process.env.ACCESS_TOKEN_SECRET,
     {
-      expiresIn: process.env.JWT_LIFETIME,
+      expiresIn: "15m",
+    },
+  );
+};
+
+UserSchema.methods.createRefreshToken = function () {
+  return jwt.sign(
+    { userId: this._id, name: this.name },
+    process.env.REFRESH_TOKEN_SECRET,
+    {
+      expiresIn: "7d",
     },
   );
 };

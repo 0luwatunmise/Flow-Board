@@ -18,11 +18,11 @@ const teamSchema = new mongoose.Schema(
       },
       role: {
         type: String,
-        enum: ["admin", "member"],
+        enum: ["owner", "admin", "member"],
         default: "member",
       },
     },
-    default:[]
+    default: [],
   },
   { timestamps: true },
 );

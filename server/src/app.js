@@ -1,16 +1,14 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import cookieParser from 'cookie-parser'
+import cookieParser from "cookie-parser";
 //import path from "path";
 //import http from 'http'
 
 import connectDB from "./config/db.js";
 import errorHandler from "./middleware/error-handler.js";
+import authRouter from "./routes/auth.js";
 //import { Server } from 'socket.io'
-
-
-
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -18,16 +16,16 @@ const PORT = process.env.PORT || 5000;
 if (process.env.NODE_ENV !== "production") {
   app.use(
     cors({
-      origin: "http://localhost:5173",    }),
+      origin: "http://localhost:5173",
+    }),
   );
 }
 app.use(express.json());
-app.use(cookieParser())
+app.use(cookieParser());
 //rateLimiter
-//Routes
+app.use("/api/auth", authRouter);
 
-
-app.use(errorHandler)
+app.use(errorHandler);
 
 const start = async () => {
   try {
