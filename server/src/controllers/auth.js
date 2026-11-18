@@ -1,5 +1,6 @@
 import User from "../models/User.js";
 import { StatusCodes } from "http-status-codes";
+import jwt from "jsonwebtoken";
 
 import { BadRequestError, UnauthorisedError } from "../errors/errors.js";
 
@@ -40,4 +41,37 @@ export const loginUser = async (req, res) => {
     user: { userId: user._id, name: user.name, email: user.email },
     accessToken,
   });
+};
+
+export const refreshUser = async (req, res) => {
+  const refreshToken = req.cookies?.refreshToken;
+  if (!refreshToken) {
+    throw new UnauthorisedError("Refresh token is required");
+  }
+
+  const payload = await jwt.verify(
+    refreshToken,
+    process.env.REFRESH_TOKEN_SECRET,
+  );
+  if (!payload) {
+    throw new UnauthorisedError("Invalid or expired refresh token");
+  }
+
+  const user = await User.findById(payload.userId);
+  if (!user) {
+    throw new UnauthorisedError("Invalid or expired refresh token");
+  }
+  const accessToken = user.createAccessToken()
+
+  res.status(StatusCodes.OK).json({ accessToken  });
+};
+
+export const logoutUser = async (req, res) => {
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+  });
+
+  res.status(StatusCodes.OK).json({ message: "Logged out successfully" });
 };
