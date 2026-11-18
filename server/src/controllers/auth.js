@@ -2,7 +2,11 @@ import User from "../models/User.js";
 import { StatusCodes } from "http-status-codes";
 import jwt from "jsonwebtoken";
 
-import { BadRequestError, UnauthorisedError } from "../errors/errors.js";
+import {
+  BadRequestError,
+  NotFoundError,
+  UnauthorisedError,
+} from "../errors/errors.js";
 
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
@@ -73,4 +77,14 @@ export const logoutUser = async (req, res) => {
   });
 
   res.status(StatusCodes.OK).json({ message: "Logged out successfully" });
+};
+
+export const getUser = async (req, res) => {
+  const user = await User.findById(req.user.id).select("-password");
+
+  if (!user) {
+    throw new NotFoundError("User no longer exists");
+  }
+
+  res.status(StatusCodes.OK).json({ user });
 };

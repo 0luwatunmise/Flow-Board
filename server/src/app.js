@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 import connectDB from "./config/db.js";
 import errorHandler from "./middleware/error-handler.js";
 import authRouter from "./routes/auth.js";
+import userRouter from './routes/user.js'
 //import { Server } from 'socket.io'
 
 const app = express();
@@ -25,6 +26,7 @@ app.use(express.json());
 app.use(cookieParser());
 //rateLimiter
 app.use("/api/auth", authRouter);
+
 
 app.use(errorHandler);
 
