@@ -10,19 +10,29 @@ const teamSchema = new mongoose.Schema(
       maxlength: [100, "Team name must be 100 characters or fewer"],
     },
 
-    members: {
-      user: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-        required: true,
-      },
-      role: {
-        type: String,
-        enum: ["owner", "admin", "member"],
-        default: "member",
-      },
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
     },
-    default: [],
+
+    members: {
+      type: [
+        {
+          user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+          },
+          role: {
+            type: String,
+            enum: ["owner", "admin", "member"],
+            default: "member",
+          },
+        },
+      ],
+      default: [],
+    },
   },
   { timestamps: true },
 );
