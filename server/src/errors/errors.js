@@ -23,3 +23,19 @@ export class NotFoundError extends Error {
     this.statusCode = StatusCodes.NOT_FOUND;
   }
 }
+
+export class ForbiddenError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "ForbiddenError";
+    this.statusCode = StatusCodes.FORBIDDEN;
+  }
+}
+
+export class ConflictError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "ConflictError";
+    this.statusCode = StatusCodes.CONFLICT;
+  }
+}

@@ -1,5 +1,12 @@
 import { StatusCodes } from "http-status-codes";
+import {
+  BadRequestError,
+  ConflictError,
+  ForbiddenError,
+  NotFoundError,
+} from "../errors/errors.js";
 import Team from "../models/Team.js";
+import User from "../models/User.js";
 
 const formatTeam = (team) => {
   return {
@@ -19,7 +26,6 @@ export const createTeam = async (req, res) => {
   const name = req.body.name.trim();
   const owner = req.user.id;
 
-  // The creator is the initial owner
   const team = await Team.create({
     name,
     owner,
@@ -30,12 +36,123 @@ export const createTeam = async (req, res) => {
   res.status(StatusCodes.CREATED).json(formatTeam(team));
 };
 
-
-export const getTeam = async (req, res) => {
+export const getTeams = async (req, res) => {
   const teams = await Team.find({ "members.user": req.user.id }).populate(
     "members.user",
     "name email",
   );
 
   res.status(StatusCodes.OK).json({ teams: teams.map(formatTeam) });
+};
+
+export const addMember = async (req, res) => {
+  const email = req.body.email?.trim().toLowerCase();
+
+  if (!email) {
+    throw new BadRequestError("Please provide the member's email address");
+  }
+
+  const user = await User.findOne({ email });
+  if (!user) {
+    throw new NotFoundError("User not found");
+  }
+
+  const team = req.team;
+
+  if (team.members.some((member) => member.user.equals(user._id))) {
+    throw new ConflictError("This user is already a member of the team");
+  }
+
+  team.members.push({ user: user._id, role: "member" });
+  await team.save();
+  await team.populate("members.user", "name email");
+
+  res.status(StatusCodes.CREATED).json(formatTeam(team));
+};
+
+export const updateMemberRole = async (req, res) => {
+  const { userId } = req.params;
+  const { role } = req.body;
+  const team = req.team;
+
+  if (!["admin", "member"].includes(role)) {
+    throw new BadRequestError("Role must be either admin or member");
+  }
+
+  const member = team.members.find((member) => member.user.equals(userId));
+  if (!member) {
+    throw new NotFoundError("Member not found");
+  }
+
+  if (member.role === "owner") {
+    throw new ForbiddenError("The team owner's role cannot be changed");
+  }
+
+  if (member.role === "admin" && req.memberRole !== "owner") {
+    throw new ForbiddenError("Only the owner can change an admin's role");
+  }
+
+  member.role = role;
+  await team.save();
+  await team.populate("members.user", "name email");
+
+  res.status(StatusCodes.OK).json(formatTeam(team));
+};
+
+export const removeMember = async (req, res) => {
+  const team = req.team;
+  const userId = req.params.userId;
+  const member = req.team.members.find((member) => member.user.equals(userId));
+
+  if (!member) {
+    throw new NotFoundError("Member not found");
+  }
+
+  // leaving goes through /leave so owner succession isn't skipped
+  if (req.user.id === userId) {
+    throw new BadRequestError("Use the leave route to remove yourself");
+  }
+
+  if (member.role === "owner") {
+    throw new ForbiddenError("The team owner cannot be removed");
+  }
+
+  if (req.memberRole === "admin" && member.role !== "member") {
+    throw new ForbiddenError("Only the owner can remove an admin");
+  }
+
+  team.members = team.members.filter((members) => !members.user.equals(userId));
+  await team.save();
+  await team.populate("members.user", "name email");
+
+  res.status(StatusCodes.OK).json(formatTeam(team));
+};
+
+export const leaveTeam = async (req, res) => {
+  const team = req.team;
+  const member = team.members.find((member) => member.user.equals(req.user.id));
+
+  if (member.role === "owner") {
+    const members = team.members.filter(
+      (members) => !members.user.equals(req.user.id),
+    );
+
+    // owner was the last person: delete the team
+    if (members.length === 0) {
+      await team.deleteOne();
+      return res.status(StatusCodes.NO_CONTENT).end();
+    }
+
+    // successor: first ADMIN in the list, otherwise first MEMBER
+    const successor =
+      members.find((member) => member.role === "admin") || members[0];
+    successor.role = "owner";
+    team.owner = successor.user;
+  }
+
+  team.members = team.members.filter(
+    (member) => !member.user.equals(req.user.id),
+  );
+  await team.save();
+  res.status(204).end();
 };
