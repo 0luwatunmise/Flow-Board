@@ -47,6 +47,16 @@ export const loginUser = async (req, res) => {
   });
 };
 
+export const getUser = async (req, res) => {
+  const user = await User.findById(req.user.id).select("-password");
+
+  if (!user) {
+    throw new NotFoundError("User no longer exists");
+  }
+
+  res.status(StatusCodes.OK).json({ user });
+};
+
 export const refreshUser = async (req, res) => {
   const refreshToken = req.cookies?.refreshToken;
   if (!refreshToken) {
@@ -77,14 +87,4 @@ export const logoutUser = async (req, res) => {
   });
 
   res.status(StatusCodes.OK).json({ message: "Logged out successfully" });
-};
-
-export const getUser = async (req, res) => {
-  const user = await User.findById(req.user.id).select("-password");
-
-  if (!user) {
-    throw new NotFoundError("User no longer exists");
-  }
-
-  res.status(StatusCodes.OK).json({ user });
 };

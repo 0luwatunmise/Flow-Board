@@ -2,18 +2,12 @@ import mongoose from "mongoose";
 
 const BoardSchema = new mongoose.Schema(
   {
-    title: {
+    name: {
       type: String,
-      required: [true, "Board title is required"],
+      required: [true, "Board name is required"],
       trim: true,
       minlength: [1, "Board title cannot be empty"],
       maxlength: [100, "Board title must be 100 characters or fewer"],
-    },
-    description: {
-      type: String,
-      trim: true,
-      maxlength: [1000, "Board description must be 1000 characters or fewer"],
-      default: "",
     },
     team: {
       type: mongoose.Schema.Types.ObjectId,

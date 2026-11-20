@@ -10,6 +10,7 @@ import errorHandler from "./middleware/error-handler.js";
 import authMiddleware from "./middleware/authMiddleware.js";
 import authRouter from "./routes/auth.js";
 import teamRouter from "./routes/team.js" 
+import boardRouter from './routes/board.js'
 
 //import { Server } from 'socket.io'
 
@@ -28,7 +29,8 @@ app.use(express.json());
 app.use(cookieParser());
 //rateLimiter
 app.use("/api/auth", authRouter);
-app.use("/api/team", authMiddleware, teamRouter);
+app.use("/api/teams", authMiddleware, teamRouter)
+app.use("/api/teams/:teamId/boards", authMiddleware, boardRouter);
 
 
 app.use(errorHandler);

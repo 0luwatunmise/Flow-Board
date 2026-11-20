@@ -3,7 +3,7 @@ import Team from "../models/Team.js";
 
 const requireTeamRole = (...allowedRoles) => {
   return async (req, res, next) => {
-    const team = await Team.findById(req.params.id);
+    const team = await Team.findById(req.params.teamId);
 
     if (!team) {
       throw new NotFoundError("Team not found");

@@ -12,14 +12,14 @@ import requireTeamRole from "../middleware/requireTeamRole.js";
 const router = express.Router();
 
 router.route("/").post(createTeam).get(getTeams);
-router.route("/:id/members").post(requireTeamRole("owner", "admin"), addMember);
+router.route("/:teamId/members").post(requireTeamRole("owner", "admin"), addMember);
 router
-  .route("/:id/members/:userId")
+  .route("/:teamId/members/:userId")
   .patch(requireTeamRole("owner", "admin"), updateMemberRole)
   .delete(requireTeamRole("owner", "admin"), removeMember);
 
 router
-  .route("/:id/leave")
+  .route("/:teamId/leave")
   .post(requireTeamRole("owner", "admin", "member"), leaveTeam);
 
 export default router;
