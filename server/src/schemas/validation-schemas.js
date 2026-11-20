@@ -1,5 +1,12 @@
 import { z } from "zod";
 
+const nameSchema = (entity) =>
+  z
+    .string()
+    .trim()
+    .min(1, `${entity ? `${entity} ` : ""}name is required`)
+    .max(100, `${entity ? `${entity} ` : ""}name must be 100 characters or fewer`);
+
 const emailSchema = z
   .string()
   .trim()
@@ -13,7 +20,7 @@ const passwordSchema = z
 
 export const registrationSchema = z
   .object({
-    name: z.string().trim().min(1, "Name is required"),
+    name: nameSchema(""),
     email: emailSchema,
     password: passwordSchema,
     confirmPassword: z.string().min(1, "Please confirm your password"),
@@ -33,9 +40,14 @@ export const addMemberSchema = z.object({
 });
 
 export const createBoardSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, "Board name is required")
-    .max(100, "Board name must be 100 characters or fewer"),
+  name: nameSchema("Board"),
+});
+
+export const createColumnSchema = z.object({
+  name: nameSchema("Column"),
+});
+
+export const reorderColumnSchema = z.object({
+  prevColId: z.string().nullable(),
+  nextColId: z.string().nullable(),
 });

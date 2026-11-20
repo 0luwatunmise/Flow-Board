@@ -11,6 +11,7 @@ import authMiddleware from "./middleware/authMiddleware.js";
 import authRouter from "./routes/auth.js";
 import teamRouter from "./routes/team.js" 
 import boardRouter from './routes/board.js'
+import columnRouter from './routes/column.js'
 
 //import { Server } from 'socket.io'
 
@@ -31,6 +32,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRouter);
 app.use("/api/teams", authMiddleware, teamRouter)
 app.use("/api/teams/:teamId/boards", authMiddleware, boardRouter);
+app.use("/api/teams/:teamId/boards/:boardId/columns", authMiddleware, columnRouter);
 
 
 app.use(errorHandler);

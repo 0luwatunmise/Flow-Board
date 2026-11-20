@@ -17,6 +17,11 @@ const CardSchema = new mongoose.Schema(
       maxlength: [5000, "Card description must be 5000 characters or fewer"],
       default: "",
     },
+    board: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Board",
+      required: [true, "Card board is required"],
+    },
     column: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Column",
@@ -41,6 +46,6 @@ const CardSchema = new mongoose.Schema(
 );
 
 
-const Card = mongoose.models.Card || mongoose.model("Card", cardSchema);
+const Card = mongoose.model("Card", CardSchema);
 
 export default Card;

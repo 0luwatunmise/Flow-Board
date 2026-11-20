@@ -1,6 +1,8 @@
 import { StatusCodes } from "http-status-codes";
 import { NotFoundError } from "../errors/errors.js";
 import Board from "../models/Board.js";
+import Card from "../models/Card.js";
+import Column from "../models/Column.js";
 
 export const createBoard = async (req, res) => {
   const board = await Board.create({
@@ -33,14 +35,15 @@ export const getSingleBoard = async (req, res) => {
 };
 
 export const deleteBoard = async (req, res) => {
-  const board = await Board.findOneAndDelete({
+  const board = await Board.findOne({
     _id: req.params.boardId,
     team: req.params.teamId,
   });
+  if (!board) throw new NotFoundError("Board not found");
 
-  if (!board) {
-    throw new NotFoundError("Board not found");
-  }
+  await Card.deleteMany({ board: board._id });
+  await Column.deleteMany({ board: board._id });
+  await board.deleteOne();
 
   res.status(StatusCodes.NO_CONTENT).end();
 };

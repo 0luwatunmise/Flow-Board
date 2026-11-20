@@ -22,6 +22,6 @@ router
 router
   .route("/:boardId")
   .get(requireTeamRole("owner", "admin", "member"), getSingleBoard)
-  .delete(requireTeamRole("admin", "member"), deleteBoard);
+  .delete(requireTeamRole("owner", "admin"), deleteBoard);
 
 export default router;
