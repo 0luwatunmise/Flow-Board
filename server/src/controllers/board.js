@@ -3,10 +3,8 @@ import { NotFoundError } from "../errors/errors.js";
 import Board from "../models/Board.js";
 
 export const createBoard = async (req, res) => {
-  const name = req.body.name?.trim();
-
   const board = await Board.create({
-    name,
+    name: req.body.name,
     team: req.params.teamId,
     createdBy: req.user.id,
   });

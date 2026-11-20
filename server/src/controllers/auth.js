@@ -1,4 +1,4 @@
-import User from "../models/User.js";
+import User from "../models/Auth.js";
 import { StatusCodes } from "http-status-codes";
 import jwt from "jsonwebtoken";
 

@@ -27,3 +27,15 @@ export const loginSchema = z.object({
   email: emailSchema,
   password: z.string().min(1, "Password is required"),
 });
+
+export const addMemberSchema = z.object({
+  email: emailSchema,
+});
+
+export const createBoardSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "Board name is required")
+    .max(100, "Board name must be 100 characters or fewer"),
+});

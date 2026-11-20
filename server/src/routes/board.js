@@ -6,12 +6,18 @@ import {
   getSingleBoard,
 } from "../controllers/board.js";
 import requireTeamRole from "../middleware/requireTeamRole.js";
+import validation from "../middleware/validation.js";
+import { createBoardSchema } from "../schemas/validation-schemas.js";
 
 const router = express.Router({ mergeParams: true });
 
 router
   .route("/")
-  .post(requireTeamRole("owner", "admin"), createBoard)
+  .post(
+    requireTeamRole("owner", "admin"),
+    validation(createBoardSchema),
+    createBoard,
+  )
   .get(requireTeamRole("owner", "admin", "member"), getAllBoards);
 router
   .route("/:boardId")

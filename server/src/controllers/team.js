@@ -6,7 +6,7 @@ import {
   NotFoundError,
 } from "../errors/errors.js";
 import Team from "../models/Team.js";
-import User from "../models/User.js";
+import User from "../models/Auth.js";
 
 const formatTeam = (team) => {
   return {
@@ -23,7 +23,11 @@ const formatTeam = (team) => {
 };
 
 export const createTeam = async (req, res) => {
-  const name = req.body.name.trim();
+  const name = req.body.name?.trim();
+
+  if (!name) {
+    throw new BadRequestError("Please provide a team name");
+  }
   const owner = req.user.id;
 
   const team = await Team.create({
@@ -45,11 +49,7 @@ export const getTeams = async (req, res) => {
 };
 
 export const addMember = async (req, res) => {
-  const email = req.body.email?.trim().toLowerCase();
-
-  if (!email) {
-    throw new BadRequestError("Please provide the member's email address");
-  }
+  const { email } = req.body;
 
   const user = await User.findOne({ email });
   if (!user) {
