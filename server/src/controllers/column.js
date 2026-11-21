@@ -55,32 +55,32 @@ export const deleteColumn = async (req, res) => {
 };
 
 export const reorderColumn = async (req, res) => {
-  const column = await Column.findOne({
-    _id: req.params.columnId,
-    board: req.board._id,
-  });
+  const { columnId } = req.params;
+  const { prevColId, nextColId } = req.body;
+
+  if (!prevColId && !nextColId)
+    throw new BadRequestError("At least one neighboring column is required");
+  if (prevColId === columnId || nextColId === columnId)
+    throw new BadRequestError("A column cannot be its own neighbor");
+  if (prevColId && prevColId === nextColId)
+    throw new BadRequestError("Neighbors must be different columns");
+
+  const column = await Column.findOne({ _id: columnId, board: req.board._id });
   if (!column) throw new NotFoundError("Column not found");
 
-  const { prevColId, nextColId } = req.body;
-  const prevCol = prevColId
-    ? await Column.findOne({ _id: prevColId, board: req.board._id })
-    : null;
-  const nextCol = nextColId
-    ? await Column.findOne({ _id: nextColId, board: req.board._id })
-    : null;
+  const [prevCol, nextCol] = await Promise.all([
+    prevColId ? Column.findOne({ _id: prevColId, board: req.board._id }) : null,
+    nextColId ? Column.findOne({ _id: nextColId, board: req.board._id }) : null,
+  ]);
   if ((prevColId && !prevCol) || (nextColId && !nextCol))
     throw new BadRequestError("Invalid neighbor");
 
-  if (prevColId === req.params.columnId || nextColId === req.params.columnId)
-    throw new BadRequestError("A column cannot be its own neighbor");
-
   let position;
   if (prevCol && nextCol) position = (prevCol.position + nextCol.position) / 2;
-  else if (nextCol) position = next.position / 2;
-  else if (prevCol) position = prev.position + 1000;
-  else position = 1000;
+  else if (nextCol) position = nextCol.position / 2;
+  else position = prevCol.position + 1000;
 
   column.position = position;
   await column.save();
-  res.status(StatusCodes.OK).json({ column })
+  res.status(StatusCodes.OK).json({ column });
 };
