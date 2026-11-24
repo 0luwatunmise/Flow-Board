@@ -42,7 +42,7 @@ export const createTeam = async (req, res) => {
 
 export const getTeams = async (req, res) => {
   const teams = await Team.find({ "members.user": req.user.id })
-    .sort({ createdAt: -1 })
+    .sort("-createdAt")
     .populate("members.user", "name email");
 
   res.status(StatusCodes.OK).json({ teams: teams.map(formatTeam) });

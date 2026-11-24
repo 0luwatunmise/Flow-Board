@@ -16,18 +16,12 @@ const ColumnSchema = new mongoose.Schema(
     },
     position: {
       type: Number,
-      required: [true, "Column position is required"],
-      min: [0, "Column position cannot be negative"],
-      validate: {
-        validator: Number.isInteger,
-        message: "Column position must be a whole number",
-      },
+      required: [true, "Card position is required"],
+      min: [0, "Card position cannot be negative"],
     },
   },
   { timestamps: true },
 );
-
- 
 
 const Column = mongoose.model("Column", ColumnSchema);
 

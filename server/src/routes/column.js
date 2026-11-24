@@ -1,7 +1,9 @@
 import express from "express";
 import {
+  createCard,
   createColumn,
   deleteColumn,
+  getCards,
   getColumns,
   renameColumn,
   reorderColumn,
@@ -10,6 +12,7 @@ import loadBoard from "../middleware/loadBoard.js";
 import requireTeamRole from "../middleware/requireTeamRole.js";
 import validation from "../middleware/validation.js";
 import {
+  createCardSchema,
   createColumnSchema,
   reorderColumnSchema,
 } from "../schemas/validation-schemas.js";
@@ -24,11 +27,7 @@ router
     validation(createColumnSchema),
     createColumn,
   )
-  .get(
-    requireTeamRole("owner", "admin", "member"),
-    loadBoard,
-    getColumns,
-  );
+  .get(requireTeamRole("owner", "admin", "member"), loadBoard, getColumns);
 
 router
   .route("/:columnId")
@@ -48,5 +47,15 @@ router
     validation(reorderColumnSchema),
     reorderColumn,
   );
+
+router
+  .route("/:columnId/cards")
+  .post(
+    requireTeamRole("owner", "admin", "member"),
+    loadBoard,
+    validation(createCardSchema),
+    createCard,
+  )
+  .get(requireTeamRole("owner", "admin", "member"), loadBoard, getCards);
 
 export default router;

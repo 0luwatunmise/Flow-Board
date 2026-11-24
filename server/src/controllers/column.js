@@ -4,9 +4,9 @@ import Card from "../models/Card.js";
 import Column from "../models/Column.js";
 
 export const createColumn = async (req, res) => {
-  const lastColumn = await Column.findOne({ board: req.board._id }).sort({
-    position: -1,
-  });
+  const lastColumn = await Column.findOne({ board: req.board._id }).sort(
+    "-position",
+  );
 
   const column = await Column.create({
     name: req.body.name,
@@ -18,9 +18,7 @@ export const createColumn = async (req, res) => {
 };
 
 export const getColumns = async (req, res) => {
-  const columns = await Column.find({ board: req.board._id }).sort({
-    position: 1,
-  });
+  const columns = await Column.find({ board: req.board._id }).sort("position");
 
   res.status(StatusCodes.OK).json({ columns });
 };
@@ -83,4 +81,39 @@ export const reorderColumn = async (req, res) => {
   column.position = position;
   await column.save();
   res.status(StatusCodes.OK).json({ column });
+};
+
+export const createCard = async (req, res) => {
+  const column = await Column.findOne({
+    _id: req.params.columnId,
+    board: req.board._id,
+  });
+  if (!column) throw new NotFoundError("Column not found");
+
+  const lastCard = await Card.findOne({
+    board: req.board._id,
+    column: req.params.columnId,
+  }).sort("-position");
+
+  const card = await Card.create({
+    title: req.body.title,
+    description: req.body.description,
+    board: req.board._id,
+    column: column._id,
+    position: lastCard ? lastCard.position + 1000 : 1000,
+    createdBy: req.user.id,
+  });
+
+  res.status(StatusCodes.CREATED).json({ card });
+};
+
+export const getCards = async (req, res) => {
+  const column = await Column.findOne({
+    _id: req.params.columnId,
+    board: req.board._id,
+  });
+  if (!column) throw new NotFoundError("Column not found");
+
+  const cards = await Card.find({ column: column._id }).sort("position");
+  res.status(StatusCodes.OK).json({ cards });
 };

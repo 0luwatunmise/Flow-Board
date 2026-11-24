@@ -1,7 +1,5 @@
 import mongoose from "mongoose";
 
-
-
 const CardSchema = new mongoose.Schema(
   {
     title: {
@@ -31,11 +29,8 @@ const CardSchema = new mongoose.Schema(
       type: Number,
       required: [true, "Card position is required"],
       min: [0, "Card position cannot be negative"],
-      validate: {
-        validator: Number.isInteger,
-        message: "Card position must be a whole number",
-      },
     },
+
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -44,7 +39,6 @@ const CardSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
-
 
 const Card = mongoose.model("Card", CardSchema);
 
