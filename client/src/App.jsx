@@ -1,12 +1,28 @@
+import { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import axios from "axios";
 import ProtectedRoutes from "./components/ProtectedRoutes";
 import PublicRoutes from "./components/PublicRoutes";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Board from "./pages/Board";
+import { useAuthStore } from "./store/authStore";
 
 const App = () => {
+  useEffect(() => {
+    async function restoreSession() {
+      try {
+        const { data } = await axios.post("/api/auth/refresh");
+        useAuthStore.getState().setAuth(data.user, data.accessToken);
+      } catch {
+        // no valid session, which is fine
+      } finally {
+        useAuthStore.getState().finishInit();
+      }
+    }
+    restoreSession();
+  }, []);
   return (
     <Routes>
       <Route element={<PublicRoutes />}>

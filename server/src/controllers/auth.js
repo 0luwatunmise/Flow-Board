@@ -70,13 +70,13 @@ export const refreshUser = async (req, res) => {
     throw new UnauthorisedError("Invalid or expired refresh token");
   }
 
-  const user = await User.findById(payload.userId);
+  const user = await User.findById(payload.userId).select("-password");
   if (!user) {
     throw new UnauthorisedError("Invalid or expired refresh token");
   }
   const accessToken = user.createAccessToken();
 
-  res.status(StatusCodes.OK).json({ accessToken });
+  res.status(StatusCodes.OK).json({user, accessToken });
 };
 
 export const logoutUser = async (req, res) => {
