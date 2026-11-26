@@ -53,7 +53,6 @@ const Login = () => {
           <div className="auth-fields">
             <div className="auth-field">
               <input
-                aria-label="Email"
                 autoComplete="username"
                 id="login-email"
                 name="email"
@@ -67,7 +66,6 @@ const Login = () => {
 
             <div className="auth-field auth-password-field">
               <input
-                aria-label="Password"
                 autoComplete="current-password"
                 id="login-password"
                 name="password"

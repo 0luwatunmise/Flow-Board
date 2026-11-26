@@ -60,7 +60,6 @@ const Register = () => {
           <div className="auth-fields">
             <div className="auth-field">
               <input
-                aria-label="Name"
                 autoComplete="name"
                 id="register-name"
                 maxLength={100}
@@ -75,7 +74,6 @@ const Register = () => {
 
             <div className="auth-field">
               <input
-                aria-label="Email"
                 autoComplete="username"
                 id="register-email"
                 name="email"
@@ -89,7 +87,6 @@ const Register = () => {
 
             <div className="auth-field auth-password-field">
               <input
-                aria-label="Password"
                 autoComplete="new-password"
                 id="register-password"
                 minLength={8}
@@ -115,7 +112,6 @@ const Register = () => {
 
             <div className="auth-field auth-password-field">
               <input
-                aria-label="Confirm password"
                 autoComplete="new-password"
                 id="register-confirm-password"
                 minLength={8}
