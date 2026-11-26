@@ -27,14 +27,13 @@
   transition: color 160ms ease;
 }
 
-
 .app-navbar__mark {
   display: inline-grid;
   width: 24px;
   height: 24px;
   place-items: center;
   border-radius: 7px;
-  background: #0071e3;
+  background: #152746;
   color: #fff;
   font-size: 13px;
   font-weight: 650;
@@ -53,11 +52,11 @@
   height: 36px;
   flex: 0 0 auto;
   place-items: center;
-  border: 3px solid #005bb5;
+  border: 3px solid #293b5b;
   border-radius: 50%;
-  background: #0071e3;
+  background: #152746;
   color: #fff;
-  cursor: pointer;
+  cursor: var(--app-cursor), pointer;
   font: inherit;
   font-size: 15px;
   font-weight: 500;
@@ -111,7 +110,7 @@
   border-radius: 7px;
   background: transparent;
   color: #424245;
-  cursor: pointer;
+  cursor: var(--app-cursor), pointer;
   font: inherit;
   font-size: 13px;
   line-height: 1.35;

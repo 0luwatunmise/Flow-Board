@@ -39,11 +39,25 @@
 }
 
 .dashboard-teams-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   padding: 30px max(22px, calc((100vw - 1040px) / 2));
   background: rgba(245, 245, 247, 0.88);
   margin: 16px 0 0;
   box-sizing: border-box;
   width: 100%;
+}
+
+.dashboard-boards-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 30px max(22px, calc((100vw - 1040px) / 2));
+  background: rgba(245, 245, 247, 0.88);
 }
 
 .teams-section-header {
@@ -53,12 +67,30 @@
   width: 100%;
 }
 
+.team-card-grid {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
 
-.dashboard-teams-section h2 {
+.board-card-grid {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.dashboard-teams-section h2,
+.dashboard-boards-section h2 {
   display: inline-block;
   margin: 0;
   color: #1d1d1f;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.035em;
 }
@@ -75,9 +107,9 @@
   border-radius: 8px;
   background: transparent;
   color: #1d1d1f;
-  cursor: pointer;
+  cursor: var(--app-cursor), pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   transition: background-color 160ms ease;
 }
@@ -94,6 +126,10 @@
 
 @media (max-width: 600px) {
   .dashboard-teams-section {
+    padding: 30px 18px;
+  }
+
+  .dashboard-boards-section {
     padding: 30px 18px;
   }
 

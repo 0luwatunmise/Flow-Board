@@ -1,6 +1,8 @@
 import NavBar from "../components/NavBar";
+import TeamCard from "../components/TeamCard";
 import { Plus } from "lucide-react";
 import "./Dashboard.css";
+import BoardCard from "../components/BoardCard";
 
 export default function Dashboard() {
   return (
@@ -16,8 +18,7 @@ export default function Dashboard() {
         </div>
       </header>
 
-      <section className="dashboard-teams-section">
-        
+      <section className="dashboard-teams-section" id="teams">
         <div className="teams-section-header">
           <h2>Your teams</h2>
 
@@ -26,10 +27,38 @@ export default function Dashboard() {
             <span>Team</span>
           </button>
         </div>
+        <div className="team-card-grid">
+          <TeamCard />
+          <TeamCard
+            name="Design Crew"
+            role="Owner"
+            memberCount={4}
+            boardId="design-board"
+          />
+          <TeamCard
+            name="Growth Team"
+            role="Member"
+            memberCount={8}
+            boardId="growth-board"
+          />
+          <TeamCard
+            name="Growth Team"
+            role="Member"
+            memberCount={8}
+            boardId="growth-board"
+          />
+        </div>
 
+      </section>
 
-
-
+      <section className="dashboard-boards-section" id="boards">
+        <h2>Recent boards</h2>
+        <div className="board-card-grid">
+          <BoardCard />
+          <BoardCard />
+          <BoardCard />
+          <BoardCard />
+        </div>
       </section>
     </div>
   );
