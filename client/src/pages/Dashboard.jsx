@@ -1,19 +1,21 @@
 import NavBar from "../components/NavBar";
 import TeamCard from "../components/TeamCard";
+import NewTeamModal from "../components/NewTeamModal";
 import { Plus, UsersRound } from "lucide-react";
 import "./Dashboard.css";
 import BoardCard from "../components/BoardCard";
 import { useEffect, useState } from "react";
-import api from "../lib/api";
+import api from "../lib/axios";
 import toast from "react-hot-toast";
-
 
 export default function Dashboard() {
   const [teams, setTeams] = useState([]);
+  const [showTeamModal, setShowTeamModal] = useState(false);
+
   useEffect(() => {
     async function loadTeams() {
       try {
-        const {data} = await api.get("/teams");
+        const { data } = await api.get("/teams");
         setTeams(data.teams);
       } catch (error) {
         toast.error(
@@ -25,7 +27,6 @@ export default function Dashboard() {
 
     loadTeams();
   }, []);
-
 
   return (
     <div className="dashboard-page">
@@ -44,7 +45,11 @@ export default function Dashboard() {
         <div className="teams-section-header">
           <h2>Your teams</h2>
 
-          <button className="new-team-btn" type="button">
+          <button
+            className="new-team-btn"
+            type="button"
+            onClick={() => setShowTeamModal(true)}
+          >
             <Plus size={16} strokeWidth={2} />
             <span>Team</span>
           </button>
@@ -80,6 +85,13 @@ export default function Dashboard() {
           <BoardCard />
         </div>
       </section>
+
+      {showTeamModal && (
+        <NewTeamModal
+          onClose={() => setShowTeamModal(false)}
+          onCreated={(newTeam) => setTeams((prev) => [newTeam, ...prev])}
+        />
+      )}
     </div>
   );
 }

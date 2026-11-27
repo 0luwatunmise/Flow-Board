@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import api from "../lib/api";
+import api from "../lib/axios";
 import { useAuthStore } from "../store/authStore";
 import "./Auth.css";
 import toast from "react-hot-toast";
