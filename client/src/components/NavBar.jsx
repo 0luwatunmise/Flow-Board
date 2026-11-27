@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
 import api from "../lib/api";
 import "./NavBar.css";
+import toast from "react-hot-toast";
 
 export default function NavBar() {
   const user = useAuthStore((state) => state.user);
@@ -30,7 +31,7 @@ export default function NavBar() {
     try {
       await api.post("/auth/logout");
     } catch {
-      // Clear the local session even if the server is unavailable.
+      toast.error("Could not contact the server. You have been logged out on this device.");
     } finally {
       clearAuth();
       navigate("/login", { replace: true });
@@ -47,31 +48,31 @@ export default function NavBar() {
 
   return (
     <header className="app-navbar">
-      <Link className="app-navbar__brand" to="/">
-        <span className="app-navbar__mark">
+      <Link className="app-navbar-brand" to="/">
+        <span className="app-navbar-mark">
           <DiagramSankey size={17} strokeWidth={2} />
         </span>
         <span>FlowBoard</span>
       </Link>
 
       <div
-        className="app-navbar__account"
+        className="app-navbar-account"
         ref={accountRef}
         onMouseEnter={() => setIsMenuOpen(true)}
         onFocus={() => setIsMenuOpen(true)}
       >
         <button
-          className="app-navbar__avatar"
+          className="app-navbar-avatar"
           type="button"
           onClick={() => setIsMenuOpen((open) => !open)}
         >
           {initials || "A"}
         </button>
 
-        <div className={`app-navbar__menu${isMenuOpen ? " is-open" : ""}`}>
-          <span className="app-navbar__name">{displayName}</span>
+        <div className={`app-navbar-menu${isMenuOpen ? " is-open" : ""}`}>
+          <span className="app-navbar-name">{displayName}</span>
           <button
-            className="app-navbar__logout"
+            className="app-navbar-logout"
             type="button"
             onClick={handleLogout}
             disabled={isLoggingOut}

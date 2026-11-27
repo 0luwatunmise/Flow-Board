@@ -15,7 +15,7 @@
   backdrop-filter: saturate(180%) blur(20px);
 }
 
-.app-navbar__brand {
+.app-navbar-brand {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -27,7 +27,7 @@
   transition: color 160ms ease;
 }
 
-.app-navbar__mark {
+.app-navbar-mark {
   display: inline-grid;
   width: 24px;
   height: 24px;
@@ -40,13 +40,13 @@
   letter-spacing: -0.03em;
 }
 
-.app-navbar__account {
+.app-navbar-account {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.app-navbar__avatar {
+.app-navbar-avatar {
   display: inline-grid;
   width: 36px;
   height: 36px;
@@ -63,7 +63,7 @@
   letter-spacing: 0.02em;
 }
 
-.app-navbar__menu {
+.app-navbar-menu {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
@@ -82,13 +82,13 @@
   transition: opacity 140ms ease, transform 140ms ease;
 }
 
-.app-navbar__menu.is-open {
+.app-navbar-menu.is-open {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
 }
 
-.app-navbar__name {
+.app-navbar-name {
   max-width: 220px;
   overflow: hidden;
   padding: 1px 4px 7px;
@@ -100,7 +100,7 @@
   white-space: nowrap;
 }
 
-.app-navbar__logout {
+.app-navbar-logout {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -118,18 +118,18 @@
   transition: background-color 160ms ease, color 160ms ease;
 }
 
-.app-navbar__logout:hover:not(:disabled) {
+.app-navbar-logout:hover:not(:disabled) {
   background: #f5f5f7;
   color: #06c;
 }
 
-.app-navbar__brand:focus-visible,
-.app-navbar__logout:focus-visible {
+.app-navbar-brand:focus-visible,
+.app-navbar-logout:focus-visible {
   outline: 2px solid #0071e3;
   outline-offset: 3px;
 }
 
-.app-navbar__logout:disabled { cursor: wait; opacity: 0.65; }
+.app-navbar-logout:disabled { cursor: wait; opacity: 0.65; }
 
 @media (max-width: 480px) {
   .app-navbar { padding: 0 16px; }

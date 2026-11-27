@@ -8,13 +8,13 @@ function BoardCard({
 }) {
   return (
     <article className="board-card">
-      <h3 className="board-card__name">{name}</h3>
-      <p className="board-card__team">
-        <Users size={15} aria-hidden="true" />
+      <h3 className="board-card-name">{name}</h3>
+      <p className="board-card-team">
+        <Users size={15} />
         <span>{team}</span>
       </p>
-      <p className="board-card__updated">
-        <Clock3 size={14} aria-hidden="true" />
+      <p className="board-card-updated">
+        <Clock3 size={14} />
         <span>{lastUpdated}</span>
       </p>
     </article>

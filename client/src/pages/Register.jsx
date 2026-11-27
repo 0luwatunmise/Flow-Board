@@ -3,6 +3,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../lib/api";
 import "./Auth.css";
+import toast from "react-hot-toast";
 
 const Register = () => {
   const [name, setName] = useState("");
@@ -11,20 +12,16 @@ const Register = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setError("");
-
     if (password.length < 8) {
-      return setError("Password must be at least 8 characters.");
+      return toast.error("Password must be at least 8 characters.");
     }
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
-      return;
+      return toast.error("Passwords do not match.");
     }
 
     setIsSubmitting(true);
@@ -41,7 +38,7 @@ const Register = () => {
         state: { registered: true, email },
       });
     } catch (error) {
-      setError(
+      toast.error(
         error.response?.data?.msg || "Registration failed. Please try again.",
       );
     } finally {
@@ -135,12 +132,6 @@ const Register = () => {
               </button>
             </div>
           </div>
-
-          {error && (
-            <p className="auth-error">
-              {error}
-            </p>
-          )}
 
           <button className="auth-submit" disabled={isSubmitting} type="submit">
             {isSubmitting ? "Creating account…" : "Register"}

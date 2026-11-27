@@ -8,11 +8,17 @@ import {
   UnauthorisedError,
 } from "../errors/errors.js";
 
+const formatAuthUser = (user) => ({
+  userId: user._id,
+  name: user.name,
+  email: user.email,
+});
+
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
   const user = await User.create({ name, email, password });
   res.status(StatusCodes.CREATED).json({
-    user: { userId: user._id, name: user.name, email: user.email },
+    user: formatAuthUser(user),
   });
 };
 
@@ -42,7 +48,7 @@ export const loginUser = async (req, res) => {
   });
 
   res.status(StatusCodes.OK).json({
-    user: { userId: user._id, name: user.name, email: user.email },
+    user: formatAuthUser(user),
     accessToken,
   });
 };
@@ -54,7 +60,7 @@ export const getUser = async (req, res) => {
     throw new NotFoundError("User no longer exists");
   }
 
-  res.status(StatusCodes.OK).json({ user });
+  res.status(StatusCodes.OK).json({ user: formatAuthUser(user) });
 };
 
 export const refreshUser = async (req, res) => {
@@ -76,7 +82,10 @@ export const refreshUser = async (req, res) => {
   }
   const accessToken = user.createAccessToken();
 
-  res.status(StatusCodes.OK).json({user, accessToken });
+  res.status(StatusCodes.OK).json({
+    user: formatAuthUser(user),
+    accessToken,
+  });
 };
 
 export const logoutUser = async (req, res) => {

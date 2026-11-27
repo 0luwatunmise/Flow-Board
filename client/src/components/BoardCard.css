@@ -1,9 +1,9 @@
 .board-card {
   box-sizing: border-box;
   display: flex;
-  min-height: 150px;
+  aspect-ratio: 16 / 9;
   flex-direction: column;
-  padding: 18px;
+  padding: 16px;
   background: #152746;
   color: #f5f5f7;
   transition: background-color 160ms ease, transform 160ms ease;
@@ -14,7 +14,7 @@
   background: #1a2f52;
 }
 
-.board-card__name {
+.board-card-name {
   margin: 4px 0 18px;
   overflow: hidden;
   font-size: 20px;
@@ -24,8 +24,8 @@
   white-space: nowrap;
 }
 
-.board-card__team,
-.board-card__updated {
+.board-card-team,
+.board-card-updated {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -34,7 +34,7 @@
   font-size: 13px;
 }
 
-.board-card__updated {
+.board-card-updated {
   margin-top: auto;
   padding-top: 16px;
   color: #9eabc0;

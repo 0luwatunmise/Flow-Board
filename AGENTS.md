@@ -45,6 +45,8 @@ server/
 - Forward route and controller errors to Express error middleware. Preserve the four-argument error-handler signature `(err, req, res, next)`.
 - Use the existing `http-status-codes` dependency for HTTP status constants and return JSON API errors consistently.
 - Follow the existing naming style in the surrounding directory; use `.js` for server modules and `.jsx` for React components containing JSX.
+- Use hyphens in CSS class names; do not use double underscores (`__`).
+- Do not add ARIA attributes to the client markup.
 
 ## Common commands
 

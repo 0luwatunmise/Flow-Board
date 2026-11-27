@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import api from "../lib/api";
 import { useAuthStore } from "../store/authStore";
 import "./Auth.css";
+import toast from "react-hot-toast";
 
 const Login = () => {
   const location = useLocation();
@@ -12,14 +13,12 @@ const Login = () => {
   const [email, setEmail] = useState(location.state?.email || "");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
   const setAuth = useAuthStore((state) => state.setAuth);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setError("");
     setIsSubmitting(true);
 
     try {
@@ -27,7 +26,7 @@ const Login = () => {
       setAuth(data.user, data.accessToken);
       navigate(location.state?.from?.pathname || "/", { replace: true });
     } catch (requestError) {
-      setError(
+      toast.error(
         requestError.response?.data?.msg ||
           "Unable to log in. Please check your details and try again.",
       );
@@ -88,8 +87,6 @@ const Login = () => {
               </button>
             </div>
           </div>
-
-          {error && <p className="auth-error">{error}</p>}
 
           <button className="auth-submit" disabled={isSubmitting} type="submit">
             {isSubmitting ? "Logging in…" : "Login"}

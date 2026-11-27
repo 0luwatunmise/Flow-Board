@@ -1,94 +1,73 @@
 .team-card {
   box-sizing: border-box;
   display: flex;
-  min-height: 160px;
+  min-height: 108px;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 18px;
-  background: #152746;
-  color: #f5f5f7;
+  align-items: flex-start;
+  padding: 10px;
+  border-radius: 18px;
+  background: #fff;
+  color: #1d1d1f;
   text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .team-card:hover {
-  transform: translateY(-2px);
-  border-color: #496083;
-  background: #1a2f52;
+  transform: translateY(-1px);
+  border-color: #a1a1a6;
+  box-shadow: 0 4px 12px rgba(29, 29, 31, 0.08);
 }
 
 .team-card:focus-visible {
-  outline: 3px solid rgba(67, 112, 180, 0.55);
-  outline-offset: 3px;
+  outline: 3px solid rgba(0, 113, 227, 0.3);
+  outline-offset: 2px;
 }
 
-.team-card__top,
-.team-card__members {
-  display: flex;
-  align-items: center;
-}
-
-.team-card__top {
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.team-card__badge {
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #d8e1f0;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.team-card__members {
-  gap: 6px;
-  color: #c0cada;
-  font-size: 13px;
-}
-
-.team-card__role {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  margin-top: 12px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.team-card__role--owner {
-  background: rgba(0, 113, 227, 0.18);
-  color: #80baff;
-}
-
-.team-card__role--member {
-  background: rgba(255, 255, 255, 0.1);
-  color: #d8e1f0;
-}
-
-.team-card__name {
-  margin: 18px 0 10px;
+.team-card-name {
+  width: 100%;
+  margin: 0;
   overflow: hidden;
-  font-size: 20px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.team-card__action {
-  display: inline-flex;
+.team-card-members {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  color: #c0cada;
-  font-size: 13px;
+  gap: 5px;
+  margin-top: 3px;
+  color: #424245;
+  font-size: 12px;
 }
 
-.team-card:hover .team-card__action {
-  color: #fff;
+.team-card-role {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.team-card-role-owner {
+  background: rgba(0, 113, 227, 0.14);
+  color: #0071e3;
+}
+
+.team-card-role-admin {
+  background: #f0e7ff;
+  color: #6941a5;
+}
+
+.team-card-role-member {
+  background: #e5e5ea;
+  color: #55555b;
 }
 
 @media (prefers-reduced-motion: reduce) {
