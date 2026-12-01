@@ -60,7 +60,7 @@ Flow-Board/
 Create a local environment file for the server configuration, for example `server/.env`:
 
 ```dotenv
-PORT=5000
+PORT=5001
 MONGO_URI=mongodb://127.0.0.1:27017/flow-board
 JWT_SECRET=replace-with-a-long-random-secret
 JWT_LIFETIME=1d
@@ -89,7 +89,7 @@ Start the API server in development mode:
 npm run dev --prefix server
 ```
 
-The client runs on Vite's default local address (`http://localhost:5173`). The API uses port `5000` by default and requires a reachable MongoDB instance.
+The client runs on Vite's default local address (`http://localhost:5173`). The API uses port `5001` by default and requires a reachable MongoDB instance.
 
 ## Available scripts
 

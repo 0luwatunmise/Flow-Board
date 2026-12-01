@@ -7,7 +7,7 @@ import "./NavBar.css";
 import toast from "react-hot-toast";
 
 export default function NavBar() {
-  const { user } = useAuthStore.getState();
+  const user = useAuthStore((state) => state.user);
   const navigate = useNavigate();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);

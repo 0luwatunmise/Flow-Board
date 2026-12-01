@@ -1,0 +1,23 @@
+.route-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #f5f5f7;
+  color: #0071e3;
+}
+
+.route-loading-spinner {
+  animation: route-loading-spin 0.9s linear infinite;
+}
+
+@keyframes route-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loading-spinner {
+    animation: none;
+  }
+}
