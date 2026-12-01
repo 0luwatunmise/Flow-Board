@@ -15,7 +15,6 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
-  const setAuth = useAuthStore((state) => state.setAuth);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -23,7 +22,7 @@ const Login = () => {
 
     try {
       const { data } = await api.post("/auth/login", { email, password });
-      setAuth(data.user, data.accessToken);
+      useAuthStore.getState().setAuth(data.user, data.accessToken);
       navigate(location.state?.from?.pathname || "/", { replace: true });
     } catch (requestError) {
       toast.error(

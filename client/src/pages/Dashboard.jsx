@@ -12,7 +12,7 @@ export default function Dashboard() {
   const [teams, setTeams] = useState([]);
   const [showTeamModal, setShowTeamModal] = useState(false);
   const [query, setQuery] = useState("");
-  const user = useAuthStore((state) => state.user);
+  const { user } = useAuthStore.getState();
 
   useEffect(() => {
     async function loadTeams() {

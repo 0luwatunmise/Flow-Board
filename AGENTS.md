@@ -46,7 +46,8 @@ server/
 - Use the existing `http-status-codes` dependency for HTTP status constants and return JSON API errors consistently.
 - Follow the existing naming style in the surrounding directory; use `.js` for server modules and `.jsx` for React components containing JSX.
 - Use hyphens in CSS class names; do not use double underscores (`__`).
-- Do not add ARIA attributes to the client markup.
+- Do not use ARIA attributes in client markup; remove existing ARIA attributes when editing the project.
+- Read authentication state and actions through `useAuthStore.getState()` across the client instead of calling the store hook with a selector.
 
 ## Common commands
 

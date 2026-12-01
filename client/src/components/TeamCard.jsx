@@ -17,7 +17,7 @@ function initials(name = "") {
 }
 
 export default function TeamCard({ team }) {
-  const user = useAuthStore((state) => state.user);
+  const { user } = useAuthStore.getState();
   const member = team.members.find(
     (teamMember) => String(teamMember.userId) === String(user?.userId),
   );

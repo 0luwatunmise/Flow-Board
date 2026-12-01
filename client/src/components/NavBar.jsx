@@ -7,8 +7,7 @@ import "./NavBar.css";
 import toast from "react-hot-toast";
 
 export default function NavBar() {
-  const user = useAuthStore((state) => state.user);
-  const clearAuth = useAuthStore((state) => state.clearAuth);
+  const { user } = useAuthStore.getState();
   const navigate = useNavigate();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -33,7 +32,7 @@ export default function NavBar() {
     } catch {
       toast.error("Could not contact the server. You have been logged out on this device.");
     } finally {
-      clearAuth();
+      useAuthStore.getState().clearAuth();
       navigate("/login", { replace: true });
     }
   }
