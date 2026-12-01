@@ -7,12 +7,19 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 max(22px, calc((100vw - 1040px) / 2));
-  background: rgba(245, 245, 247, 0.88);
+  background: #f5f5f7;
   
   color: #1d1d1f;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+}
+
+.app-navbar::after {
+  position: absolute;
+  right: max(22px, calc((100vw - 1040px) / 2));
+  bottom: 0;
+  left: max(22px, calc((100vw - 1040px) / 2));
+  border-bottom: 1px solid #e5e5ea;
+  content: "";
 }
 
 .app-navbar-brand {
@@ -33,7 +40,7 @@
   height: 24px;
   place-items: center;
   border-radius: 7px;
-  background: #152746;
+  background: #0071e3;
   color: #fff;
   font-size: 13px;
   font-weight: 650;
@@ -52,9 +59,9 @@
   height: 36px;
   flex: 0 0 auto;
   place-items: center;
-  border: 3px solid #293b5b;
+  border: 3px solid #0077ed;
   border-radius: 50%;
-  background: #152746;
+  background: #0071e3;
   color: #fff;
   cursor: var(--app-cursor), pointer;
   font: inherit;
@@ -72,10 +79,10 @@
   min-width: 188px;
   gap: 8px;
   padding: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  border: 1px solid #e5e5ea;
+  border-radius: 12px;
+  background: #fafaff;
+  box-shadow: 0 10px 28px rgba(29, 29, 31, 0.12);
   opacity: 0;
   pointer-events: none;
   transform: translateY(-4px);
@@ -110,7 +117,7 @@
   border-radius: 7px;
   background: transparent;
   color: #424245;
-  cursor: var(--app-cursor), pointer;
+  cursor: pointer;
   font: inherit;
   font-size: 13px;
   line-height: 1.35;
@@ -120,7 +127,7 @@
 
 .app-navbar-logout:hover:not(:disabled) {
   background: #f5f5f7;
-  color: #06c;
+  color: #0071e3;
 }
 
 .app-navbar-brand:focus-visible,
@@ -133,5 +140,6 @@
 
 @media (max-width: 480px) {
   .app-navbar { padding: 0 16px; }
+  .app-navbar::after { right: 16px; left: 16px; }
 }
 

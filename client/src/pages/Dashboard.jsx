@@ -1,16 +1,18 @@
 import NavBar from "../components/NavBar";
 import TeamCard from "../components/TeamCard";
 import NewTeamModal from "../components/NewTeamModal";
-import { Plus, UsersRound } from "lucide-react";
+import { Plus, Search, UsersRound } from "lucide-react";
 import "./Dashboard.css";
-import BoardCard from "../components/BoardCard";
 import { useEffect, useState } from "react";
 import api from "../lib/axios";
 import toast from "react-hot-toast";
+import { useAuthStore } from "../store/authStore";
 
 export default function Dashboard() {
   const [teams, setTeams] = useState([]);
   const [showTeamModal, setShowTeamModal] = useState(false);
+  const [query, setQuery] = useState("");
+  const user = useAuthStore((state) => state.user);
 
   useEffect(() => {
     async function loadTeams() {
@@ -28,63 +30,79 @@ export default function Dashboard() {
     loadTeams();
   }, []);
 
+  const ownedCount = teams.filter((team) =>
+    team.members.some(
+      (member) =>
+        String(member.userId) === String(user?.userId) && member.role === "owner",
+    ),
+  ).length;
+  const boardCount = teams.reduce((total, team) => total + (team.boardCount || 0), 0);
+  const filteredTeams = teams.filter((team) =>
+    team.name.toLowerCase().includes(query.toLowerCase()),
+  );
+
   return (
     <div className="dashboard-page">
       <NavBar />
 
-      <header className="dashboard-header">
-        <div className="dashboard-header-copy">
-          <h1>Good work starts here.</h1>
-          <p className="dashboard-header-subtitle">
-            Bring your team together and keep every project moving.
+      <main className="dashboard-main">
+        <header className="dashboard-header">
+          <h1>
+            {teams.length > 0 ? "Welcome back" : "Welcome"},{" "}
+            {user?.name?.split(" ")[0] || "there"}
+          </h1>
+          <p>
+            {teams.length === 0
+              ? "Create a team to get started."
+              : `You're in ${teams.length} teams and own ${ownedCount}.`}
           </p>
-        </div>
-      </header>
+        </header>
 
-      <section className="dashboard-teams-section" id="teams">
-        <div className="teams-section-header">
-          <h2>Your teams</h2>
+        <section className="dashboard-summary">
+          <article className="summary-tile"><span>Teams</span><strong>{teams.length}</strong></article>
+          <article className="summary-tile"><span>Boards</span><strong>{boardCount}</strong></article>
+          <article className="summary-tile"><span>Owned</span><strong>{ownedCount}</strong></article>
+        </section>
 
-          <button
-            className="new-team-btn"
-            type="button"
-            onClick={() => setShowTeamModal(true)}
-          >
-            <Plus size={16} strokeWidth={2} />
-            <span>Team</span>
-          </button>
-        </div>
-
-        <div className="team-card-grid">
-          {teams.length === 0 ? (
+        <section className="dashboard-teams-section" id="teams">
+          <div className="teams-toolbar">
+            <label className="team-search">
+              <Search size={16} />
+              <input
+                type="search"
+                placeholder="Search teams"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </label>
+            <button
+              className="new-team-btn"
+              type="button"
+              onClick={() => setShowTeamModal(true)}
+            >
+              <Plus size={16} strokeWidth={2} />
+              <span>New team</span>
+            </button>
+          </div>
+        <div className={`team-card-grid${filteredTeams.length === 0 ? " is-empty" : ""}`}>
+          {filteredTeams.length === 0 ? (
             <div className="team-empty-state">
               <span className="team-empty-state-icon">
                 <UsersRound size={26} strokeWidth={1.8} />
               </span>
               <div className="team-empty-state-copy">
-                <h3>No teams yet</h3>
-                <p>Create your first team.</p>
+                <h3>{teams.length === 0 ? "No teams yet" : "No teams found"}</h3>
+                <p>{teams.length === 0 ? "Create your first team." : "Try another search."}</p>
               </div>
             </div>
           ) : (
-            teams.map((team) => {
+            filteredTeams.map((team) => {
               return <TeamCard key={team.id} team={team} />;
             })
           )}
         </div>
-      </section>
-
-      <section className="dashboard-boards-section" id="boards">
-        <h2>Recent boards</h2>
-        <div className="board-card-grid">
-          <BoardCard />
-          <BoardCard />
-          <BoardCard />
-          <BoardCard />
-          <BoardCard />
-          <BoardCard />
-        </div>
-      </section>
+        </section>
+      </main>
 
       {showTeamModal && (
         <NewTeamModal

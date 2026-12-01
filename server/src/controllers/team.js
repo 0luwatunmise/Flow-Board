@@ -7,12 +7,15 @@ import {
 } from "../errors/errors.js";
 import Team from "../models/Team.js";
 import User from "../models/Auth.js";
+import Board from "../models/Board.js";
 
 const formatTeam = (team) => {
   return {
     id: team._id,
     name: team.name,
     owner: team.owner,
+    updatedAt: team.updatedAt,
+    boardCount: team.boardCount || 0,
     members: team.members.map((member) => ({
       userId: member.user._id,
       name: member.user.name,
@@ -44,6 +47,17 @@ export const getTeams = async (req, res) => {
   const teams = await Team.find({ "members.user": req.user.id })
     .sort("-createdAt")
     .populate("members.user", "name email");
+
+  const boardCounts = await Board.aggregate([
+    { $match: { team: { $in: teams.map((team) => team._id) } } },
+    { $group: { _id: "$team", count: { $sum: 1 } } },
+  ]);
+  const boardCountByTeam = new Map(
+    boardCounts.map(({ _id, count }) => [String(_id), count]),
+  );
+  teams.forEach((team) => {
+    team.boardCount = boardCountByTeam.get(String(team._id)) || 0;
+  });
 
   res.status(StatusCodes.OK).json({ teams: teams.map(formatTeam) });
 };
