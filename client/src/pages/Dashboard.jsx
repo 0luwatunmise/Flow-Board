@@ -1,6 +1,7 @@
 import NavBar from "../components/NavBar";
 import TeamCard from "../components/TeamCard";
 import NewTeamModal from "../components/NewTeamModal";
+import RouteLoading from "../components/RouteLoading";
 import { Plus, Search, UsersRound } from "lucide-react";
 import "./Dashboard.css";
 import { useEffect, useState } from "react";
@@ -10,6 +11,7 @@ import { useAuthStore } from "../store/authStore";
 
 export default function Dashboard() {
   const [teams, setTeams] = useState([]);
+  const [isLoadingTeams, setIsLoadingTeams] = useState(true);
   const [showTeamModal, setShowTeamModal] = useState(false);
   const [query, setQuery] = useState("");
   const user = useAuthStore((state) => state.user);
@@ -24,6 +26,8 @@ export default function Dashboard() {
           error.response?.data?.msg ||
             "Unable to load your teams. Please try again.",
         );
+      } finally {
+        setIsLoadingTeams(false);
       }
     }
 
@@ -33,13 +37,21 @@ export default function Dashboard() {
   const ownedCount = teams.filter((team) =>
     team.members.some(
       (member) =>
-        String(member.userId) === String(user?.userId) && member.role === "owner",
+        String(member.userId) === String(user?.userId) &&
+        member.role === "owner",
     ),
   ).length;
-  const boardCount = teams.reduce((total, team) => total + (team.boardCount || 0), 0);
+
+  let boardCount = 0;
+  for (const team of teams) {
+    boardCount += team.boardCount || 0;
+  }
+
   const filteredTeams = teams.filter((team) =>
     team.name.toLowerCase().includes(query.toLowerCase()),
   );
+
+  if (isLoadingTeams) return <RouteLoading />;
 
   return (
     <div className="dashboard-page">
@@ -47,10 +59,7 @@ export default function Dashboard() {
 
       <main className="dashboard-main">
         <header className="dashboard-header">
-          <h1>
-            {teams.length > 0 ? "Welcome back" : "Welcome"},{" "}
-            {user?.name?.split(" ")[0] || "there"}
-          </h1>
+          <h1>{`Welcome, ${user?.name.split(" ")[0] || "User"}`}</h1>
           <p>
             {teams.length === 0
               ? "Create a team to get started."
@@ -59,9 +68,18 @@ export default function Dashboard() {
         </header>
 
         <section className="dashboard-summary">
-          <article className="summary-tile"><span>Teams</span><strong>{teams.length}</strong></article>
-          <article className="summary-tile"><span>Boards</span><strong>{boardCount}</strong></article>
-          <article className="summary-tile"><span>Owned</span><strong>{ownedCount}</strong></article>
+          <article className="summary-tile">
+            <span>Teams</span>
+            <strong>{teams.length}</strong>
+          </article>
+          <article className="summary-tile">
+            <span>Boards</span>
+            <strong>{boardCount}</strong>
+          </article>
+          <article className="summary-tile">
+            <span>Owned</span>
+            <strong>{ownedCount}</strong>
+          </article>
         </section>
 
         <section className="dashboard-teams-section" id="teams">
@@ -84,23 +102,31 @@ export default function Dashboard() {
               <span>New team</span>
             </button>
           </div>
-        <div className={`team-card-grid${filteredTeams.length === 0 ? " is-empty" : ""}`}>
-          {filteredTeams.length === 0 ? (
-            <div className="team-empty-state">
-              <span className="team-empty-state-icon">
-                <UsersRound size={26} strokeWidth={1.8} />
-              </span>
-              <div className="team-empty-state-copy">
-                <h3>{teams.length === 0 ? "No teams yet" : "No teams found"}</h3>
-                <p>{teams.length === 0 ? "Create your first team." : "Try another search."}</p>
+          <div
+            className={`team-card-grid${filteredTeams.length === 0 ? " is-empty" : ""}`}
+          >
+            {filteredTeams.length === 0 ? (
+              <div className="team-empty-state">
+                <span className="team-empty-state-icon">
+                  <UsersRound size={26} strokeWidth={1.8} />
+                </span>
+                <div className="team-empty-state-copy">
+                  <h3>
+                    {teams.length === 0 ? "No teams yet" : "No teams found"}
+                  </h3>
+                  <p>
+                    {teams.length === 0
+                      ? "Create your first team."
+                      : "Try another search."}
+                  </p>
+                </div>
               </div>
-            </div>
-          ) : (
-            filteredTeams.map((team) => {
-              return <TeamCard key={team.id} team={team} />;
-            })
-          )}
-        </div>
+            ) : (
+              filteredTeams.map((team) => {
+                return <TeamCard key={team.id} team={team} />;
+              })
+            )}
+          </div>
         </section>
       </main>
 

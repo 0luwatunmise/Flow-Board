@@ -1,7 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import api from "../lib/axios";
-import "./NewTeamModal.css";
+import "./Modal.css";
 
 function NewTeamModal({ onClose, onCreated }) {
   const [name, setName] = useState("");
@@ -34,13 +34,13 @@ function NewTeamModal({ onClose, onCreated }) {
 
   return (
     <div
-      className="new-team-modal-backdrop"
+      className="modal-backdrop"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose?.();
       }}
     >
-      <section className="new-team-modal">
-        <div className="new-team-modal-header">
+      <section className="modal-dialog">
+        <div className="modal-header">
           <h2 id="new-team-title">Create a team</h2>
         </div>
         <p>Bring your team together and keep your work moving.</p>
@@ -55,7 +55,7 @@ function NewTeamModal({ onClose, onCreated }) {
             placeholder="e.g. Product team"
             required
           />
-          <div className="new-team-modal-actions">
+          <div className="modal-actions">
             <button type="button" onClick={onClose} disabled={isCreating}>
               Cancel
             </button>

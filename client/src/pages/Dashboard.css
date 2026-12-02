@@ -20,6 +20,7 @@
   font-size: 30px;
   font-weight: 650;
   letter-spacing: -0.045em;
+  text-transform: capitalize;
 }
 
 .dashboard-header p {

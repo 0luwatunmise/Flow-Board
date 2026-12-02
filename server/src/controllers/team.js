@@ -45,19 +45,14 @@ export const createTeam = async (req, res) => {
 
 export const getTeams = async (req, res) => {
   const teams = await Team.find({ "members.user": req.user.id })
-    .sort("-createdAt")
-    .populate("members.user", "name email");
+    .populate("members.user", "name email")
+    .lean();
 
-  const boardCounts = await Board.aggregate([
-    { $match: { team: { $in: teams.map((team) => team._id) } } },
-    { $group: { _id: "$team", count: { $sum: 1 } } },
-  ]);
-  const boardCountByTeam = new Map(
-    boardCounts.map(({ _id, count }) => [String(_id), count]),
+  await Promise.all(
+    teams.map(async (team) => {
+      team.boardCount = await Board.countDocuments({ team: team._id });
+    }),
   );
-  teams.forEach((team) => {
-    team.boardCount = boardCountByTeam.get(String(team._id)) || 0;
-  });
 
   res.status(StatusCodes.OK).json({ teams: teams.map(formatTeam) });
 };

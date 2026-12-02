@@ -42,6 +42,7 @@
   font-size: 29px;
   font-weight: 650;
   letter-spacing: -0.04em;
+  text-transform: capitalize;
 }
 .team-header-actions {
   display: flex;
@@ -107,12 +108,12 @@
   border-color: #e3b0ad;
   background: #fff8f7;
 }
-.leave-team-modal .new-team-modal-actions button.leave-team-confirm {
+.leave-team-modal .modal-actions button.leave-team-confirm {
   border-color: #b42318;
   background: #b42318;
 }
 .leave-team-modal
-  .new-team-modal-actions
+  .modal-actions
   button.leave-team-confirm:hover:not(:disabled) {
   border-color: #912018;
   background: #912018;

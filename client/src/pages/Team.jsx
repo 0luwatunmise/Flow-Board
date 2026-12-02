@@ -233,23 +233,23 @@ export default function Team() {
       )}
       {showLeaveConfirm && (
         <div
-          className="new-team-modal-backdrop"
+          className="modal-backdrop"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !isLeaving)
               setShowLeaveConfirm(false);
           }}
         >
           <section
-            className="new-team-modal leave-team-modal"
+            className="modal-dialog leave-team-modal"
             role="dialog"
             aria-modal="true"
             aria-labelledby="leave-team-title"
           >
-            <div className="new-team-modal-header">
+            <div className="modal-header">
               <h2 id="leave-team-title">Leave team</h2>
             </div>
             <p>Are you sure you want to leave this team?</p>
-            <div className="new-team-modal-actions">
+            <div className="modal-actions">
               <button
                 type="button"
                 onClick={() => setShowLeaveConfirm(false)}
