@@ -29,11 +29,12 @@ export default function NavBar() {
     setIsLoggingOut(true);
     try {
       await api.post("/auth/logout");
-    } catch {
-      toast.error("Could not contact the server. You have been logged out on this device.");
-    } finally {
       useAuthStore.getState().clearAuth();
       navigate("/login", { replace: true });
+    } catch {
+      toast.error("Unable to log out. Please check your connection and try again.");
+    } finally {
+      setIsLoggingOut(false);
     }
   }
 

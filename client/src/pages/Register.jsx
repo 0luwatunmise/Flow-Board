@@ -99,11 +99,7 @@ const Register = () => {
                 onClick={() => setShowPassword((visible) => !visible)}
                 type="button"
               >
-                {showPassword ? (
-                  <EyeOff size={18} />
-                ) : (
-                  <Eye size={18} />
-                )}
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
 
@@ -124,11 +120,7 @@ const Register = () => {
                 onClick={() => setShowConfirmPassword((visible) => !visible)}
                 type="button"
               >
-                {showConfirmPassword ? (
-                  <EyeOff size={18} />
-                ) : (
-                  <Eye size={18} />
-                )}
+                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
           </div>

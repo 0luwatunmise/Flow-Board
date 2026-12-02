@@ -1,0 +1,325 @@
+.team-page {
+  min-height: 100vh;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.team-main {
+  box-sizing: border-box;
+  width: min(100%, 1084px);
+  min-height: calc(100vh - 49px);
+  margin: 0 auto;
+  padding: 28px 22px 48px;
+}
+
+.team-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6e6e73;
+  font-size: 14px;
+  text-decoration: none;
+}
+.team-back-link:hover {
+  color: #0071e3;
+}
+.team-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+.team-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.team-title-group h1 {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.team-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.team-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.role-owner {
+  background: #e8f2ff;
+  color: #0066cc;
+}
+.role-admin {
+  background: #f0e7ff;
+  color: #6941a5;
+}
+.role-member {
+  background: #f0f0f2;
+  color: #55555b;
+}
+.team-board-create-button,
+.team-add-member button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #1d1d1f;
+  border-radius: 9px;
+  background: #1d1d1f;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+.team-leave-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 9px;
+  background: #fff;
+  color: #b42318;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+.team-leave-button:hover {
+  border-color: #e3b0ad;
+  background: #fff8f7;
+}
+.leave-team-modal .new-team-modal-actions button.leave-team-confirm {
+  border-color: #b42318;
+  background: #b42318;
+}
+.leave-team-modal
+  .new-team-modal-actions
+  button.leave-team-confirm:hover:not(:disabled) {
+  border-color: #912018;
+  background: #912018;
+}
+.team-add-member input {
+  min-width: 0;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid #d2d2d7;
+  border-radius: 9px;
+  background: #fff;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 13px;
+}
+.team-add-member button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.team-section {
+  margin-top: 27px;
+}
+.team-section h2 {
+  margin: 0 0 10px;
+  color: #424245;
+  font-size: 17px;
+  font-weight: 600;
+}
+.team-board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.team-board-card,
+.team-board-empty {
+  display: flex;
+  min-height: 76px;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 13px 15px;
+  border: 1px solid #e5e5ea;
+  border-radius: 12px;
+  background: #fff;
+  color: #1d1d1f;
+  text-decoration: none;
+}
+.team-board-card:hover {
+  border-color: #c7c7cc;
+  background: #fafaff;
+}
+.team-board-card strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.team-board-card span,
+.team-board-empty {
+  color: #86868b;
+  font-size: 13px;
+}
+.team-board-empty {
+  align-items: center;
+  grid-column: 1 / -1;
+  border-style: dashed;
+  text-align: center;
+}
+.team-members-section {
+  margin-top: 27px;
+}
+.team-members-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.team-members-heading h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #1d1d1f;
+  font-size: 17px;
+  font-weight: 600;
+}
+.team-members-heading h2 svg {
+  color: #6e6e73;
+}
+.team-members-heading > span {
+  color: #6e6e73;
+  font-size: 13px;
+}
+.team-members-card {
+  overflow: hidden;
+  border: 1px solid #e5e5ea;
+  border-radius: 12px;
+  background: #fff;
+}
+.team-member-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.team-member-row {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e5e5ea;
+}
+.team-member-avatar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0eefe;
+  color: #6254a5;
+  font-size: 12px;
+  font-weight: 550;
+}
+.team-member-row:nth-child(3n + 2) .team-member-avatar:not(.is-current) {
+  background: #e9f4fb;
+  color: #39708c;
+}
+.team-member-row:nth-child(3n) .team-member-avatar:not(.is-current) {
+  background: #fff0e6;
+  color: #a45e2e;
+}
+.team-member-avatar.is-current {
+  background: #e8f2ff;
+  color: #0066cc;
+}
+.team-member-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+.team-member-info strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-member-info span {
+  overflow: hidden;
+  color: #6e6e73;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-add-member {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fafaff;
+}
+.team-add-member input {
+  flex: 1;
+}
+.team-loading-error {
+  padding: 48px 0;
+  color: #6e6e73;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .team-main {
+    padding: 22px 18px 36px;
+  }
+  .team-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .team-title-group h1 {
+    font-size: 25px;
+  }
+  .team-header-actions {
+    flex-wrap: wrap;
+  }
+  .team-board-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .team-main {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .team-member-row {
+    gap: 9px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  .team-member-avatar {
+    width: 34px;
+    height: 34px;
+  }
+  .team-role-badge {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+}

@@ -26,7 +26,7 @@ export default function TeamCard({ team }) {
   const remainingMembers = team.members.length - visibleMembers.length;
 
   return (
-    <Link className="team-card" to={`/boards/${team.id}`}>
+    <Link className="team-card" to={`/teams/${team.id}`}>
       <span className={`team-card-role team-card-role-${memberRole}`}>
         {memberRole}
       </span>
