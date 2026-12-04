@@ -7,7 +7,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Board from "./pages/Board";
-import Team from "./pages/Team";
+//import Team from "./pages/Team";
 import { useAuthStore } from "./store/authStore";
 
 const App = () => {
@@ -24,6 +24,7 @@ const App = () => {
     }
     restoreSession();
   }, []);
+
   return (
     <Routes>
       <Route element={<PublicRoutes />}>
@@ -33,7 +34,7 @@ const App = () => {
 
       <Route element={<ProtectedRoutes />}>
         <Route path="/" element={<Dashboard />} />
-        <Route path="/teams/:id" element={<Team />} />
+        {/* <Route path="/teams/:id" element={<Team />} /> */}
         <Route path="/boards/:id" element={<Board />} />
       </Route>
 

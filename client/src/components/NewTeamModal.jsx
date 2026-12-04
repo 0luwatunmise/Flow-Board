@@ -1,13 +1,14 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import api from "../lib/axios";
+import { useCreateTeam } from "../hooks/useCreateTeam";
 import "./Modal.css";
 
-function NewTeamModal({ onClose, onCreated }) {
+export default function NewTeamModal({ onClose }) {
   const [name, setName] = useState("");
-  const [isCreating, setIsCreating] = useState(false);
+  const createTeam = useCreateTeam();
+  const isCreating = createTeam.isLoading;
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault();
     const teamName = name.trim();
 
@@ -16,20 +17,7 @@ function NewTeamModal({ onClose, onCreated }) {
       return;
     }
 
-    setIsCreating(true);
-    try {
-      const { data } = await api.post("/teams", { name: teamName });
-      onCreated?.(data);
-      toast.success("Team created");
-      onClose?.();
-    } catch (error) {
-      toast.error(
-        error.response?.data?.msg ||
-          "Unable to create your team. Please try again.",
-      );
-    } finally {
-      setIsCreating(false);
-    }
+    createTeam.mutate({ name: teamName }, { onSuccess: () => onClose?.() });
   }
 
   return (
@@ -68,5 +56,3 @@ function NewTeamModal({ onClose, onCreated }) {
     </div>
   );
 }
-
-export default NewTeamModal;

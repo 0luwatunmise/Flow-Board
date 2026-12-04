@@ -4,35 +4,15 @@ import NewTeamModal from "../components/NewTeamModal";
 import RouteLoading from "../components/RouteLoading";
 import { Plus, Search, UsersRound } from "lucide-react";
 import "./Dashboard.css";
-import { useEffect, useState } from "react";
-import api from "../lib/axios";
-import toast from "react-hot-toast";
+import { useState } from "react";
 import { useAuthStore } from "../store/authStore";
+import { useTeams } from "../hooks/useTeams";
 
 export default function Dashboard() {
-  const [teams, setTeams] = useState([]);
-  const [isLoadingTeams, setIsLoadingTeams] = useState(true);
   const [showTeamModal, setShowTeamModal] = useState(false);
   const [query, setQuery] = useState("");
   const user = useAuthStore((state) => state.user);
-
-  useEffect(() => {
-    async function loadTeams() {
-      try {
-        const { data } = await api.get("/teams");
-        setTeams(data.teams);
-      } catch (error) {
-        toast.error(
-          error.response?.data?.msg ||
-            "Unable to load your teams. Please try again.",
-        );
-      } finally {
-        setIsLoadingTeams(false);
-      }
-    }
-
-    loadTeams();
-  }, []);
+  const { teams, isLoading, isError, isFetching, refetch } = useTeams();
 
   const ownedCount = teams.filter((team) =>
     team.members.some(
@@ -51,7 +31,27 @@ export default function Dashboard() {
     team.name.toLowerCase().includes(query.toLowerCase()),
   );
 
-  if (isLoadingTeams) return <RouteLoading />;
+  if (isLoading) return <RouteLoading />;
+
+  if (isError) {
+    return (
+      <div className="dashboard-page">
+        <NavBar />
+        <main className="dashboard-main">
+          <div className="dashboard-error" role="alert">
+            <p>Unable to load your teams. Please try again.</p>
+            <button
+              type="button"
+              onClick={() => refetch()}
+              disabled={isFetching}
+            >
+              {isFetching ? "Retrying…" : "Retry"}
+            </button>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="dashboard-page">
@@ -133,7 +133,6 @@ export default function Dashboard() {
       {showTeamModal && (
         <NewTeamModal
           onClose={() => setShowTeamModal(false)}
-          onCreated={(newTeam) => setTeams((prev) => [newTeam, ...prev])}
         />
       )}
     </div>

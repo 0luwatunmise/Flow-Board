@@ -2,19 +2,10 @@ import { Link } from "react-router-dom";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { useAuthStore } from "../store/authStore";
+import getInitials from "../utils/initials";
 import "./TeamCard.css";
 
 dayjs.extend(relativeTime);
-
-function initials(name = "") {
-  return name
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
-}
 
 export default function TeamCard({ team }) {
   const user = useAuthStore((state) => state.user);
@@ -32,19 +23,20 @@ export default function TeamCard({ team }) {
       </span>
       <h3 className="team-card-name">{team.name}</h3>
       <p className="team-card-summary">
-        {team.members.length} {team.members.length === 1 ? "member" : "members"} · {team.boardCount || 0}{" "}
+        {team.members.length} {team.members.length === 1 ? "member" : "members"}{" "}
+        · {team.boardCount || 0}{" "}
         {(team.boardCount || 0) === 1 ? "board" : "boards"}
       </p>
       <div className="team-card-footer">
         <div className="team-card-avatars">
           {visibleMembers.map((teamMember, index) => (
             <span
-              className={`team-card-avatar${String(teamMember.userId) === String(user?.userId) ? " is-current-user" : ""}`}
+              className={"team-card-avatar"}
               key={teamMember.userId}
               title={teamMember.name}
               style={{ zIndex: visibleMembers.length - index }}
             >
-              {initials(teamMember.name)}
+              {getInitials(teamMember.name)}
             </span>
           ))}
           {remainingMembers > 0 && (

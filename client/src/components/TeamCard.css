@@ -11,7 +11,9 @@
   background: #f5f5f7;
   color: #1d1d1f;
   text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
 }
 
 .team-card:hover {
@@ -100,11 +102,6 @@
   color: #424245;
   font-size: 8px;
   line-height: 1;
-}
-
-.team-card-avatar.is-current-user {
-  background: #e8f2ff;
-  color: #0066cc;
 }
 
 .team-card-avatar-more {

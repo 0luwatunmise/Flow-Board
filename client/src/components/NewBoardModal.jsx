@@ -1,28 +1,21 @@
 import { useState } from "react";
-import toast from "react-hot-toast";
-import api from "../lib/axios";
+import { useCreateBoard } from "../hooks/useBoards";
 import "./Modal.css";
 
-export default function NewBoardModal({ teamId, onClose, onCreated }) {
+export default function NewBoardModal({ teamId, onClose }) {
   const [name, setName] = useState("");
-  const [isCreating, setIsCreating] = useState(false);
+  const createBoardMutation = useCreateBoard(teamId);
+  const isCreating = createBoardMutation.isPending;
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault();
     const boardName = name.trim();
     if (!boardName || isCreating) return;
 
-    setIsCreating(true);
-    try {
-      const { data } = await api.post(`/teams/${teamId}/boards`, { name: boardName });
-      onCreated?.(data.board);
-      toast.success("Board created");
-      onClose?.();
-    } catch (error) {
-      toast.error(error.response?.data?.msg || "Unable to create your board. Please try again.");
-    } finally {
-      setIsCreating(false);
-    }
+    createBoardMutation.mutate(
+      { name: boardName },
+      { onSuccess: () => onClose?.() },
+    );
   }
 
   return (

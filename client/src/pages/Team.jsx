@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+/*
+import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, LogOut, Plus, UsersRound } from "lucide-react";
 import dayjs from "dayjs";
@@ -6,103 +7,65 @@ import relativeTime from "dayjs/plugin/relativeTime";
 import NavBar from "../components/NavBar";
 import NewBoardModal from "../components/NewBoardModal";
 import RouteLoading from "../components/RouteLoading";
-import api from "../lib/axios";
+import { useTeamBoards } from "../hooks/useBoards";
+import {
+  useAddTeamMember,
+  useLeaveTeam,
+  useTeams,
+} from "../hooks/useTeams";
 import { useAuthStore } from "../store/authStore";
+import getInitials from "../utils/initials";
 import toast from "react-hot-toast";
 import "./Team.css";
 
 dayjs.extend(relativeTime);
 
-function initials(name = "") {
-  return name
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
-}
-
 export default function Team() {
   const { id } = useParams();
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
-  const [team, setTeam] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [boards, setBoards] = useState([]);
+  const teamsQuery = useTeams();
+  const { teams, isLoading: isLoadingTeams } = teamsQuery;
+  const boardsQuery = useTeamBoards(id);
+  const { boards } = boardsQuery;
   const [email, setEmail] = useState("");
   const [showBoardModal, setShowBoardModal] = useState(false);
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
-  const [addingMember, setAddingMember] = useState(false);
-  const [isLeaving, setIsLeaving] = useState(false);
+  const addMemberMutation = useAddTeamMember(id);
+  const leaveTeamMutation = useLeaveTeam(id);
 
-  useEffect(() => {
-    let active = true;
-    async function loadTeam() {
-      try {
-        const [{ data: teamsData }, { data: boardsData }] = await Promise.all([
-          api.get("/teams"),
-          api.get(`/teams/${id}/boards`),
-        ]);
-        if (!active) return;
-        setTeam(
-          teamsData.teams.find((item) => String(item.id) === String(id)) ||
-            null,
-        );
-        setBoards(boardsData.boards || []);
-      } catch (error) {
-        toast.error(error.response?.data?.msg || "Unable to load this team.");
-      } finally {
-        if (active) setIsLoading(false);
-      }
-    }
-    loadTeam();
-    return () => {
-      active = false;
-    };
-  }, [id]);
+  const team = teams.find((item) => String(item.id) === String(id)) || null;
 
   const currentMember = team?.members.find(
     (member) => String(member.userId) === String(user?.userId),
   );
   const canManage = ["owner", "admin"].includes(currentMember?.role);
 
-  if (isLoading) return <RouteLoading />;
-
-  async function addMember(event) {
+  function addMember(event) {
     event.preventDefault();
-    if (!email.trim() || addingMember) return;
-    setAddingMember(true);
-    try {
-      const { data } = await api.post(`/teams/${id}/members`, {
-        email: email.trim(),
-      });
-      setTeam(data);
-      setEmail("");
-      toast.success("Member added");
-    } catch (error) {
-      toast.error(error.response?.data?.msg || "Unable to add this member.");
-    } finally {
-      setAddingMember(false);
-    }
+    if (!email.trim() || addMemberMutation.isPending) return;
+    addMemberMutation.mutate(email.trim(), {
+      onSuccess: () => setEmail(""),
+    });
   }
 
-  async function leaveTeam() {
-    const ownerLeaving = currentMember?.role === "owner";
-    setIsLeaving(true);
-    try {
-      await api.post(`/teams/${id}/leave`);
-      toast.success(
-        ownerLeaving && team.members.length === 1
-          ? "Team deleted"
-          : "You left the team",
-      );
-      navigate("/", { replace: true });
-    } catch (error) {
-      toast.error(error.response?.data?.msg || "Unable to leave this team.");
-      setIsLeaving(false);
-    }
+  function leaveTeam() {
+    leaveTeamMutation.mutate(undefined, {
+      onSuccess: () => {
+        toast.success(
+          currentMember?.role === "owner" && team.members.length === 1
+            ? "Team deleted"
+            : "You left the team",
+        );
+        navigate("/", { replace: true });
+      },
+    });
   }
+
+  const isLeaving = leaveTeamMutation.isPending;
+  const addingMember = addMemberMutation.isPending;
+
+  if (isLoadingTeams || boardsQuery.isLoading) return <RouteLoading />;
 
   return (
     <div className="team-page">
@@ -185,7 +148,7 @@ export default function Team() {
                       <span
                         className={`team-member-avatar${String(member.userId) === String(user?.userId) ? " is-current" : ""}`}
                       >
-                        {initials(member.name)}
+                        {getInitials(member.name)}
                       </span>
                       <span className="team-member-info">
                         <strong>
@@ -228,7 +191,6 @@ export default function Team() {
         <NewBoardModal
           teamId={id}
           onClose={() => setShowBoardModal(false)}
-          onCreated={(board) => setBoards((items) => [board, ...items])}
         />
       )}
       {showLeaveConfirm && (
@@ -272,3 +234,4 @@ export default function Team() {
     </div>
   );
 }
+*/

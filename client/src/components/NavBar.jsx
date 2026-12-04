@@ -3,6 +3,7 @@ import { DiagramSankey, LogOut } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
 import api from "../lib/axios";
+import getInitials from "../utils/initials";
 import "./NavBar.css";
 import toast from "react-hot-toast";
 
@@ -39,12 +40,7 @@ export default function NavBar() {
   }
 
   const displayName = user?.name || user?.email || "Account";
-  const initials = displayName
-    .split(/[\s@._-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
+  const initials = getInitials(displayName);
 
   return (
     <header className="app-navbar">
