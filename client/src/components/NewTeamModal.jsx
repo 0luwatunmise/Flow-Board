@@ -6,7 +6,7 @@ import "./Modal.css";
 export default function NewTeamModal({ onClose }) {
   const [name, setName] = useState("");
   const createTeam = useCreateTeam();
-  const isCreating = createTeam.isLoading;
+  const isCreating = createTeam.isPending;
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -17,7 +17,7 @@ export default function NewTeamModal({ onClose }) {
       return;
     }
 
-    createTeam.mutate({ name: teamName }, { onSuccess: () => onClose?.() });
+    createTeam.mutate(teamName, { onSuccess: () => onClose?.() });
   }
 
   return (

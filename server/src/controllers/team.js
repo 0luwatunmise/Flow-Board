@@ -49,8 +49,9 @@ export const createTeam = async (req, res) => {
 
 export const getTeams = async (req, res) => {
   const teams = await Team.find({ "members.user": req.user.id })
+    .sort("-updatedAt")
     .populate("members.user", "name email")
-    .lean();
+    .lean(); //return plain JavaScript objects instead of full Mongoose documents
 
   await Promise.all(
     teams.map(async (team) => {

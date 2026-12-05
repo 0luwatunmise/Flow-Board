@@ -10,7 +10,7 @@ import Board from "./pages/Board";
 //import Team from "./pages/Team";
 import { useAuthStore } from "./store/authStore";
 
-const App = () => {
+export default function App() {
   useEffect(() => {
     async function restoreSession() {
       try {
@@ -41,6 +41,4 @@ const App = () => {
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
-};
-
-export default App;
+}

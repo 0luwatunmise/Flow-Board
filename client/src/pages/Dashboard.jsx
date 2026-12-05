@@ -33,7 +33,7 @@ export default function Dashboard() {
 
   if (isLoading) return <RouteLoading />;
 
-  if (isError) {
+  if (isError && teams.length === 0) {
     return (
       <div className="dashboard-page">
         <NavBar />
@@ -131,9 +131,7 @@ export default function Dashboard() {
       </main>
 
       {showTeamModal && (
-        <NewTeamModal
-          onClose={() => setShowTeamModal(false)}
-        />
+        <NewTeamModal onClose={() => setShowTeamModal(false)} />
       )}
     </div>
   );

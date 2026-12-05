@@ -10,7 +10,7 @@ export function useCreateTeam() {
   return useMutation({
     mutationFn: async (name) => {
       const { data } = await api.post("/teams", { name });
-      return data.team;
+      return data;
     },
     onSuccess: () => {
       toast.success("Team created");
