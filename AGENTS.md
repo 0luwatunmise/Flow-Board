@@ -2,7 +2,7 @@
 
 ## Project Structure & Modules
 
-Flow-Board is a JavaScript MERN application using ES modules. The Vite/React client is in `client/`: pages and styles in `src/pages/`, reusable UI in `src/components/`, API handling in `src/lib/`, and authentication state in `src/store/`. Static assets live in `client/public/`. The Express/Mongoose API is in `server/src/`, organized by `routes/`, `controllers/`, `models/`, `schemas/`, `middleware/`, and `config/`. No automated test suite is configured.
+Flow-Board is a JavaScript MERN application using ES modules. The Vite/React client is in `client/`: pages and styles in `src/pages/`, reusable UI in `src/components/`, TanStack Query hooks in `src/hooks/`, API handling in `src/lib/`, authentication state in `src/store/`, and shared helpers in `src/utils/`. Static assets live in `client/public/`. The Express/Mongoose API is in `server/src/`, organized by `routes/`, `controllers/`, `models/`, `schemas/`, `middleware/`, and `config/`. The dashboard supports team listing and creation. The board UI and team detail UI are not currently connected as complete client flows. No automated test suite is configured.
 
 ## Build, Test & Development
 
@@ -17,7 +17,7 @@ The server's `npm test` script is a placeholder and exits with an error; do not 
 
 ## Coding Style & Naming
 
-Use ES module `import`/`export` syntax. Follow surrounding naming: `.js` for server modules, `.jsx` for React components, PascalCase components/models, camelCase functions/variables, and hyphenated CSS classes. Keep dependencies in the client or server manifest and update lockfiles with them. Read auth state through `useAuthStore.getState()`. Order Express middleware as parsers, routes, not-found handler, then error handler; forward errors and preserve `(err, req, res, next)`.
+Use ES module `import`/`export` syntax. Follow surrounding naming: `.js` for server modules, `.jsx` for React components, PascalCase components/models, camelCase functions/variables, and hyphenated CSS classes. Keep dependencies in the client or server manifest and update lockfiles with them. Use TanStack Query for server-backed client data and keep query keys consistent when reading or invalidating cached data. Read auth state through `useAuthStore.getState()` outside React components and selectors inside components/hooks. Order Express middleware as parsers, routes, not-found handler, then error handler; forward errors and preserve `(err, req, res, next)`.
 
 ## Testing Guidelines
 
