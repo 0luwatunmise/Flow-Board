@@ -1,4 +1,3 @@
-/*
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, LogOut, Plus, UsersRound } from "lucide-react";
@@ -6,13 +5,12 @@ import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import NavBar from "../components/NavBar";
 import NewBoardModal from "../components/NewBoardModal";
+import LeaveTeamModal from "../components/LeaveTeamModal";
 import RouteLoading from "../components/RouteLoading";
-import { useTeamBoards } from "../hooks/useBoards";
-import {
-  useAddTeamMember,
-  useLeaveTeam,
-  useTeams,
-} from "../hooks/useTeams";
+import { useBoards } from "../hooks/useBoards";
+import { useAddTeamMember } from "../hooks/useAddTeamMember";
+import { useLeaveTeam } from "../hooks/useLeaveTeam";
+import { useTeams } from "../hooks/useTeams";
 import { useAuthStore } from "../store/authStore";
 import getInitials from "../utils/initials";
 import toast from "react-hot-toast";
@@ -21,36 +19,35 @@ import "./Team.css";
 dayjs.extend(relativeTime);
 
 export default function Team() {
-  const { id } = useParams();
+  const { teams, isLoading } = useTeams();
+  const { teamId } = useParams();
+  const { boards } = useBoards(teamId);
+  const addMember = useAddTeamMember(teamId);
+  const leaveTeam = useLeaveTeam(teamId);
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
-  const teamsQuery = useTeams();
-  const { teams, isLoading: isLoadingTeams } = teamsQuery;
-  const boardsQuery = useTeamBoards(id);
-  const { boards } = boardsQuery;
+
   const [email, setEmail] = useState("");
   const [showBoardModal, setShowBoardModal] = useState(false);
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
-  const addMemberMutation = useAddTeamMember(id);
-  const leaveTeamMutation = useLeaveTeam(id);
 
-  const team = teams.find((item) => String(item.id) === String(id)) || null;
+  const team = teams.find((team) => String(team.id) === String(teamId)) || null;
 
   const currentMember = team?.members.find(
     (member) => String(member.userId) === String(user?.userId),
   );
   const canManage = ["owner", "admin"].includes(currentMember?.role);
 
-  function addMember(event) {
+  function addMemberFn(event) {
     event.preventDefault();
-    if (!email.trim() || addMemberMutation.isPending) return;
-    addMemberMutation.mutate(email.trim(), {
+    if (!email.trim() || addMember.isPending) return;
+    addMember.mutate(email.trim(), {
       onSuccess: () => setEmail(""),
     });
   }
 
-  function leaveTeam() {
-    leaveTeamMutation.mutate(undefined, {
+  function leaveTeamFn() {
+    leaveTeam.mutate(undefined, {
       onSuccess: () => {
         toast.success(
           currentMember?.role === "owner" && team.members.length === 1
@@ -62,10 +59,10 @@ export default function Team() {
     });
   }
 
-  const isLeaving = leaveTeamMutation.isPending;
-  const addingMember = addMemberMutation.isPending;
+  const isLeaving = leaveTeam.isPending;
+  const addingMember = addMember.isPending;
 
-  if (isLoadingTeams || boardsQuery.isLoading) return <RouteLoading />;
+  if (isLoading || boards.isLoading) return <RouteLoading />;
 
   return (
     <div className="team-page">
@@ -166,7 +163,7 @@ export default function Team() {
                   ))}
                 </ul>
                 {canManage && (
-                  <form className="team-add-member" onSubmit={addMember}>
+                  <form className="team-add-member" onSubmit={addMemberFn}>
                     <input
                       type="email"
                       aria-label="Member email"
@@ -189,49 +186,17 @@ export default function Team() {
       </main>
       {showBoardModal && (
         <NewBoardModal
-          teamId={id}
+          teamId={teamId}
           onClose={() => setShowBoardModal(false)}
         />
       )}
       {showLeaveConfirm && (
-        <div
-          className="modal-backdrop"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget && !isLeaving)
-              setShowLeaveConfirm(false);
-          }}
-        >
-          <section
-            className="modal-dialog leave-team-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="leave-team-title"
-          >
-            <div className="modal-header">
-              <h2 id="leave-team-title">Leave team</h2>
-            </div>
-            <p>Are you sure you want to leave this team?</p>
-            <div className="modal-actions">
-              <button
-                type="button"
-                onClick={() => setShowLeaveConfirm(false)}
-                disabled={isLeaving}
-              >
-                No
-              </button>
-              <button
-                className="leave-team-confirm"
-                type="button"
-                onClick={leaveTeam}
-                disabled={isLeaving}
-              >
-                {isLeaving ? "Leaving…" : "Yes"}
-              </button>
-            </div>
-          </section>
-        </div>
+        <LeaveTeamModal
+          onClose={() => setShowLeaveConfirm(false)}
+          onConfirm={leaveTeamFn}
+          isLeaving={isLeaving}
+        />
       )}
     </div>
   );
 }
-*/

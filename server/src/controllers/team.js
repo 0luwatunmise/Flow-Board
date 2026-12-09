@@ -44,7 +44,7 @@ export const createTeam = async (req, res) => {
   });
 
   await team.populate("members.user", "name email");
-  res.status(StatusCodes.CREATED).json(formatTeam(team));
+  res.status(StatusCodes.CREATED).json({ team: formatTeam(team) });
 };
 
 export const getTeams = async (req, res) => {
@@ -80,7 +80,7 @@ export const addMember = async (req, res) => {
   await team.save();
   await team.populate("members.user", "name email");
 
-  res.status(StatusCodes.CREATED).json(formatTeam(team));
+  res.status(StatusCodes.CREATED).json({ team: formatTeam(team) });
 };
 
 export const updateMemberRole = async (req, res) => {
@@ -109,7 +109,7 @@ export const updateMemberRole = async (req, res) => {
   await team.save();
   await team.populate("members.user", "name email");
 
-  res.status(StatusCodes.OK).json(formatTeam(team));
+  res.status(StatusCodes.OK).json({ team: formatTeam(team) });
 };
 
 export const removeMember = async (req, res) => {
@@ -138,7 +138,7 @@ export const removeMember = async (req, res) => {
   await team.save();
   await team.populate("members.user", "name email");
 
-  res.status(StatusCodes.OK).json(formatTeam(team));
+  res.status(StatusCodes.OK).json({ team: formatTeam(team) });
 };
 
 export const leaveTeam = async (req, res) => {

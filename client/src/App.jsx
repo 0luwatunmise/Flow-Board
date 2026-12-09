@@ -7,7 +7,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Board from "./pages/Board";
-//import Team from "./pages/Team";
+import Team from "./pages/Team";
 import { useAuthStore } from "./store/authStore";
 
 export default function App() {
@@ -34,8 +34,8 @@ export default function App() {
 
       <Route element={<ProtectedRoutes />}>
         <Route path="/" element={<Dashboard />} />
-        {/* <Route path="/teams/:id" element={<Team />} /> */}
-        <Route path="/boards/:id" element={<Board />} />
+        {<Route path="/teams/:teamId" element={<Team />} />}
+        <Route path="/boards/:boardId" element={<Board />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />

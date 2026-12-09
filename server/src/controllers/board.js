@@ -15,7 +15,9 @@ export const createBoard = async (req, res) => {
 };
 
 export const getAllBoards = async (req, res) => {
-  const boards = await Board.find({ team: req.params.teamId }).sort("-createdAt");
+  const boards = await Board.find({ team: req.params.teamId }).sort(
+    "-updatedAt",
+  );
   res.status(StatusCodes.OK).json({ boards });
 };
 

@@ -63,7 +63,7 @@ export default function Dashboard() {
           <p>
             {teams.length === 0
               ? "Create a team to get started."
-              : `You're in ${teams.length} teams and own ${ownedCount}.`}
+              : `You're in ${teams.length} ${teams.length === 1 ? "team" : "teams"} and own ${ownedCount}.`}
           </p>
         </header>
 
