@@ -6,6 +6,7 @@ import relativeTime from "dayjs/plugin/relativeTime";
 import NavBar from "../components/NavBar";
 import NewBoardModal from "../components/NewBoardModal";
 import LeaveTeamModal from "../components/LeaveTeamModal";
+import MemberModal from "../components/MemberModal";
 import RouteLoading from "../components/RouteLoading";
 import { useBoards } from "../hooks/useBoards";
 import { useAddTeamMember } from "../hooks/useAddTeamMember";
@@ -19,9 +20,15 @@ import "./Team.css";
 dayjs.extend(relativeTime);
 
 export default function Team() {
-  const { teams, isLoading } = useTeams();
+  const { teams, isLoading: isTeamsLoading } = useTeams();
   const { teamId } = useParams();
-  const { boards } = useBoards(teamId);
+  const {
+    boards,
+    isLoading: isBoardsLoading,
+    isError: isBoardsError,
+    isFetching: isBoardsFetching,
+    refetch: refetchBoards,
+  } = useBoards(teamId);
   const addMember = useAddTeamMember(teamId);
   const leaveTeam = useLeaveTeam(teamId);
   const navigate = useNavigate();
@@ -30,6 +37,7 @@ export default function Team() {
   const [email, setEmail] = useState("");
   const [showBoardModal, setShowBoardModal] = useState(false);
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
+  const [selectedMember, setSelectedMember] = useState(null);
 
   const team = teams.find((team) => String(team.id) === String(teamId)) || null;
 
@@ -62,7 +70,7 @@ export default function Team() {
   const isLeaving = leaveTeam.isPending;
   const addingMember = addMember.isPending;
 
-  if (isLoading || boards.isLoading) return <RouteLoading />;
+  if (isTeamsLoading || isBoardsLoading) return <RouteLoading />;
 
   return (
     <div className="team-page">
@@ -120,11 +128,22 @@ export default function Team() {
                     </span>
                   </Link>
                 ))}
-                {boards.length === 0 && (
+                {isBoardsError && boards.length === 0 ? (
+                  <div className="team-board-error" role="alert">
+                    <p>Unable to load boards. Please try again.</p>
+                    <button
+                      type="button"
+                      onClick={() => refetchBoards()}
+                      disabled={isBoardsFetching}
+                    >
+                      {isBoardsFetching ? "Retrying…" : "Retry"}
+                    </button>
+                  </div>
+                ) : boards.length === 0 ? (
                   <div className="team-board-empty">
                     No boards yet. Create one to get started.
                   </div>
-                )}
+                ) : null}
               </div>
             </section>
 
@@ -142,23 +161,29 @@ export default function Team() {
                 <ul className="team-member-list">
                   {team.members.map((member) => (
                     <li className="team-member-row" key={member.userId}>
-                      <span
-                        className={`team-member-avatar${String(member.userId) === String(user?.userId) ? " is-current" : ""}`}
+                      <button
+                        className="team-member-row-button"
+                        type="button"
+                        onClick={() => setSelectedMember(member)}
                       >
-                        {getInitials(member.name)}
-                      </span>
-                      <span className="team-member-info">
-                        <strong>
-                          {member.name}
-                          {String(member.userId) === String(user?.userId)
-                            ? " (you)"
-                            : ""}
-                        </strong>
-                        <span>{member.email}</span>
-                      </span>
-                      <span className={`team-role-badge role-${member.role}`}>
-                        {member.role}
-                      </span>
+                        <span
+                          className={`team-member-avatar${String(member.userId) === String(user?.userId) ? " is-current" : ""}`}
+                        >
+                          {getInitials(member.name)}
+                        </span>
+                        <span className="team-member-info">
+                          <strong>
+                            {member.name}
+                            {String(member.userId) === String(user?.userId)
+                              ? " (you)"
+                              : ""}
+                          </strong>
+                          <span>{member.email}</span>
+                        </span>
+                        <span className={`team-role-badge role-${member.role}`}>
+                          {member.role}
+                        </span>
+                      </button>
                     </li>
                   ))}
                 </ul>
@@ -195,6 +220,14 @@ export default function Team() {
           onClose={() => setShowLeaveConfirm(false)}
           onConfirm={leaveTeamFn}
           isLeaving={isLeaving}
+        />
+      )}
+      {selectedMember && (
+        <MemberModal
+          teamId={teamId}
+          member={selectedMember}
+          currentMemberRole={currentMember?.role}
+          onClose={() => setSelectedMember(null)}
         />
       )}
     </div>

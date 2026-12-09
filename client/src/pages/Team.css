@@ -220,12 +220,33 @@
   list-style: none;
 }
 .team-member-row {
+  border-bottom: 1px solid #e5e5ea;
+}
+.team-member-row:last-child {
+  border-bottom: 0;
+}
+.team-member-row-button {
   display: flex;
+  width: 100%;
   min-height: 66px;
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
-  border-bottom: 1px solid #e5e5ea;
+  border: 0;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.team-member-row-button:hover {
+  background: #fafaff;
+}
+.team-member-row-button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid rgba(0, 113, 227, 0.28);
+  outline-offset: -3px;
 }
 .team-member-avatar {
   display: grid;
@@ -272,6 +293,113 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.member-modal-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 22px 0 24px;
+  text-align: center;
+}
+.member-modal-avatar {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 7px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f2ff;
+  color: #0066cc;
+  font-size: 22px;
+  font-weight: 650;
+}
+.member-modal-profile strong {
+  font-size: 17px;
+}
+.member-modal-profile .member-modal-email {
+  color: #6e6e73;
+  font-size: 13px;
+}
+.member-modal-profile .member-modal-profile-role {
+  color: #6e6e73;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.member-modal-role-form {
+  display: grid;
+  gap: 9px;
+}
+.member-modal-role-form select {
+  appearance: none;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 36px 0 11px;
+  border: 1px solid #d2d2d7;
+  border-radius: 9px;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  color: #1d1d1f;
+  font: inherit;
+}
+.member-modal-role-form > button {
+  min-height: 40px;
+  border: 1px solid #1d1d1f;
+  border-radius: 9px;
+  background: #1d1d1f;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.member-modal-role-form > button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.member-modal-remove {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e5ea;
+}
+.member-modal-remove > p {
+  margin: 0;
+  color: #6e6e73;
+  font-size: 13px;
+  text-align: center;
+}
+.member-remove-button,
+.member-modal-remove .modal-actions button.member-remove-confirm {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #b42318;
+  border-radius: 9px;
+  background: #fff;
+  color: #b42318;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.member-remove-button {
+  width: 100%;
+}
+.member-modal-remove .modal-actions button.member-remove-confirm {
+  background: #b42318;
+  color: #fff;
+}
+.member-modal-remove .modal-actions button.member-remove-confirm:hover:not(:disabled) {
+  border-color: #912018;
+  background: #912018;
+}
+.member-remove-button:disabled,
+.member-modal-remove .modal-actions button.member-remove-confirm:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
 .team-add-member {
   display: flex;
   gap: 8px;
@@ -285,6 +413,41 @@
   padding: 48px 0;
   color: #6e6e73;
   font-size: 14px;
+}
+.team-board-error {
+  box-sizing: border-box;
+  width: min(100%, 420px);
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid #f0c4c4;
+  border-radius: 10px;
+  background: #fff8f8;
+  color: #8b1e1e;
+}
+.team-board-error p {
+  margin: 0;
+  font-size: 14px;
+}
+.team-board-error button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d1d1f;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.team-board-error button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 @media (max-width: 600px) {
@@ -310,7 +473,7 @@
     padding-right: 16px;
     padding-left: 16px;
   }
-  .team-member-row {
+  .team-member-row-button {
     gap: 9px;
     padding-right: 10px;
     padding-left: 10px;
