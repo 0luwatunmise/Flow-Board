@@ -1,14 +1,15 @@
 # Flow Board
 
-Flow Board is a JavaScript MERN application for organizing work with teams, boards, columns, and cards. The current client supports account registration and login, session restoration, a team dashboard, and team creation. The board screen and team detail screen are placeholders or not yet connected to routing. The API already provides team membership, board, column, and card endpoints.
+Flow Board is a JavaScript MERN application for organizing work with teams, boards, columns, and cards. The client supports account registration and login, session restoration, a team dashboard, team detail pages, and team member management. Team pages list their boards, but the board detail screen is still a placeholder. The API provides team, board, column, and card endpoints, including card movement.
 
 ## Features
 
 - Account registration and login with short-lived access tokens and HTTP-only refresh-token cookies
 - Protected client routes and automatic access-token refresh
 - Team dashboard with team, board, and ownership summaries
-- Team creation and team membership/role management endpoints
-- Board, column, and card API endpoints, including card movement
+- Team detail pages with board listings, member addition, role updates, member removal, and leave-team flow
+- Board creation from team pages
+- Board, column, and card API endpoints, including card movement; the client board detail screen is not implemented yet
 - Request validation with Zod and MongoDB persistence with Mongoose
 - Client data fetching and caching with TanStack Query
 
@@ -61,11 +62,11 @@ All API routes are prefixed with `/api`.
 
 | Area | Routes | Access |
 | --- | --- | --- |
-| Authentication | `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/me` | Public or authenticated as appropriate |
-| Teams | `/teams`, `/teams/:teamId/members`, `/teams/:teamId/members/:userId`, `/teams/:teamId/leave` | Authenticated; membership and role rules apply per action |
-| Boards | `/teams/:teamId/boards` | Authenticated team members; management actions require owner/admin |
-| Columns | `/teams/:teamId/boards/:boardId/columns` | Authenticated team members; management actions require owner/admin |
-| Cards | `/teams/:teamId/boards/:boardId/columns/:columnId/cards` and `/teams/:teamId/boards/:boardId/cards` | Authenticated team members |
+| Authentication | `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `GET /auth/me` | Public or authenticated as appropriate |
+| Teams | `GET/POST /teams`, `POST /teams/:teamId/members`, `PATCH/DELETE /teams/:teamId/members/:userId`, `POST /teams/:teamId/leave` | Authenticated; membership and role rules apply per action |
+| Boards | `GET/POST /teams/:teamId/boards`, `GET/DELETE /teams/:teamId/boards/:boardId` | Team members can read; owner/admin required for create and delete |
+| Columns | `GET/POST /teams/:teamId/boards/:boardId/columns`, `PATCH/DELETE /teams/:teamId/boards/:boardId/columns/:columnId`, `PATCH /teams/:teamId/boards/:boardId/columns/:columnId/move` | Team members can read; owner/admin required for changes |
+| Cards | `GET/POST /teams/:teamId/boards/:boardId/columns/:columnId/cards`, `PATCH/DELETE /teams/:teamId/boards/:boardId/cards/:cardId`, `PATCH /teams/:teamId/boards/:boardId/cards/:cardId/move` | Authenticated team members |
 
 Protected API requests use `Authorization: Bearer <access-token>`. The refresh token is stored in an HTTP-only cookie.
 

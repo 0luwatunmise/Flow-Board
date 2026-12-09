@@ -2,7 +2,7 @@
 
 ## Project Structure & Modules
 
-Flow-Board is a JavaScript MERN application using ES modules. The Vite/React client is in `client/`: pages and styles in `src/pages/`, reusable UI in `src/components/`, TanStack Query hooks in `src/hooks/`, API handling in `src/lib/`, authentication state in `src/store/`, and shared helpers in `src/utils/`. Static assets live in `client/public/`. The Express/Mongoose API is in `server/src/`, organized by `routes/`, `controllers/`, `models/`, `schemas/`, `middleware/`, and `config/`. The dashboard supports team listing and creation. The board UI and team detail UI are not currently connected as complete client flows. No automated test suite is configured.
+Flow-Board is a JavaScript MERN application using ES modules. The Vite/React client is in `client/`: pages and styles in `src/pages/`, reusable UI in `src/components/`, TanStack Query hooks in `src/hooks/`, API handling in `src/lib/`, authentication state in `src/store/`, and shared helpers in `src/utils/`. Static assets live in `client/public/`. The Express/Mongoose API is in `server/src/`, organized by `routes/`, `controllers/`, `models/`, `schemas/`, `middleware/`, and `config/`. The dashboard supports team listing and creation. Team detail pages support board listing/creation and member addition, role updates, removal, and leaving a team. The board detail page is still a placeholder; the server has board, column, and card APIs, but these are not connected to a complete board client flow. No automated test suite is configured.
 
 ## Build, Test & Development
 
