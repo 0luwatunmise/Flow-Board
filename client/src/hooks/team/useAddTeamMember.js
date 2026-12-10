@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import api from "../../lib/axios";
 import { useAuthStore } from "../../store/authStore";
-import { teamKeys } from "../shared/useTeams";
+import { queryKeys } from "../../utils/queryKeys";
 
 export function useAddTeamMember(teamId) {
   const queryClient = useQueryClient();
@@ -14,7 +14,7 @@ export function useAddTeamMember(teamId) {
       return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: teamKeys.all(userId) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.teams(userId) });
       toast.success("Member added");
     },
     onError: (error) => {

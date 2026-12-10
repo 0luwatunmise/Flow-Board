@@ -1,6 +1,31 @@
+import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
+import { useLeaveTeam } from "../../hooks/team/useLeaveTeam";
 import "../shared/Modal.css";
 
-export default function LeaveTeamModal({ onClose, onConfirm, isLeaving }) {
+export default function LeaveTeamModal({
+  teamId,
+  isOwner,
+  isLastMember,
+  onClose,
+}) {
+  const leaveTeam = useLeaveTeam(teamId);
+  const navigate = useNavigate();
+  const isLeaving = leaveTeam.isPending;
+
+  function handleConfirm() {
+    if (isLeaving) return;
+
+    leaveTeam.mutate(undefined, {
+      onSuccess: () => {
+        toast.success(
+          isOwner && isLastMember ? "Team deleted" : "You left the team",
+        );
+        navigate("/", { replace: true });
+      },
+    });
+  }
+
   return (
     <div
       className="modal-backdrop"
@@ -25,7 +50,7 @@ export default function LeaveTeamModal({ onClose, onConfirm, isLeaving }) {
           <button
             className="leave-team-confirm"
             type="button"
-            onClick={onConfirm}
+            onClick={handleConfirm}
             disabled={isLeaving}
           >
             {isLeaving ? "Leaving…" : "Yes"}

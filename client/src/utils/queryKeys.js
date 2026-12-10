@@ -1,0 +1,13 @@
+export const queryKeys = {
+  teams: (userId) => ["teams", userId],
+  boards: (userId, teamId) => [...queryKeys.teams(userId), "boards", teamId],
+  board: (userId, teamId, boardId) => [
+    ...queryKeys.boards(userId, teamId),
+    "board",
+    boardId,
+  ],
+  columns: (userId, teamId, boardId) => [
+    ...queryKeys.board(userId, teamId, boardId),
+    "columns",
+  ],
+};

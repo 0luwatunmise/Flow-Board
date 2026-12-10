@@ -1,16 +1,18 @@
+import { useState } from "react";
+import { Plus, Search, UsersRound } from "lucide-react";
 import NavBar from "../../components/shared/NavBar";
+import RouteLoading from "../../components/shared/RouteLoading";
 import TeamCard from "../../components/dashboard/TeamCard";
 import NewTeamModal from "../../components/dashboard/NewTeamModal";
-import RouteLoading from "../../components/shared/RouteLoading";
-import { Plus, Search, UsersRound } from "lucide-react";
-import "./Dashboard.css";
-import { useState } from "react";
 import { useAuthStore } from "../../store/authStore";
 import { useTeams } from "../../hooks/shared/useTeams";
+import "./Dashboard.css";
 
 export default function Dashboard() {
   const [showTeamModal, setShowTeamModal] = useState(false);
   const [query, setQuery] = useState("");
+
+  // Load the current user and their teams before deriving dashboard totals.
   const user = useAuthStore((state) => state.user);
   const { teams, isLoading, isError, isFetching, refetch } = useTeams();
 

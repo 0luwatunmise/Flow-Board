@@ -1,10 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import api from "../../lib/axios";
-import { teamKeys } from "../shared/useTeams";
+import { queryKeys } from "../../utils/queryKeys";
+import { useAuthStore } from "../../store/authStore";
 
 export function useBoards(teamId) {
+  const userId = useAuthStore((state) => state.user?.userId);
+
   const query = useQuery({
-    queryKey: teamKeys.boards(teamId),
+    queryKey: queryKeys.boards(userId, teamId),
     queryFn: async () => {
       const { data } = await api.get(`/teams/${teamId}/boards`);
       return data.boards || [];

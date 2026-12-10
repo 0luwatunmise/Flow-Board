@@ -1,51 +1,49 @@
+import { Link, useParams } from "react-router-dom";
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, LogOut, Plus, UsersRound } from "lucide-react";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import NavBar from "../../components/shared/NavBar";
-import BoardCard from "../../components/board/BoardCard";
+import BoardCard from "../../components/team/BoardCard";
+import MemberCard from "../../components/team/MemberCard";
 import NewBoardModal from "../../components/team/NewBoardModal";
 import LeaveTeamModal from "../../components/team/LeaveTeamModal";
 import MemberModal from "../../components/team/MemberModal";
 import RouteLoading from "../../components/shared/RouteLoading";
-import { useBoards } from "../../hooks/team/useBoards";
 import { useAddTeamMember } from "../../hooks/team/useAddTeamMember";
-import { useLeaveTeam } from "../../hooks/team/useLeaveTeam";
+import { useBoards } from "../../hooks/team/useBoards";
 import { useTeams } from "../../hooks/shared/useTeams";
 import { useAuthStore } from "../../store/authStore";
-import getInitials from "../../utils/initials";
-import toast from "react-hot-toast";
 import "./Team.css";
 
 dayjs.extend(relativeTime);
 
 export default function Team() {
-  const { teams, isLoading: isTeamsLoading } = useTeams();
   const { teamId } = useParams();
+
+  // Resolve the team and current member before requesting team boards.
+  const { teams, isLoading: isTeamsLoading } = useTeams();
+  const team = teams.find((team) => String(team.id) === String(teamId)) || null;
+  const user = useAuthStore((state) => state.user);
+  const currentMember = team?.members.find(
+    (member) => String(member.userId) === String(user?.userId),
+  );
+  const canManage = ["owner", "admin"].includes(currentMember?.role);
+
   const {
     boards,
     isLoading: isBoardsLoading,
     isError: isBoardsError,
     isFetching: isBoardsFetching,
     refetch: refetchBoards,
-  } = useBoards(teamId);
-  const addMember = useAddTeamMember(teamId);
-  const leaveTeam = useLeaveTeam(teamId);
-  const navigate = useNavigate();
-  const user = useAuthStore((state) => state.user);
+  } = useBoards(team?.id);
 
+  const addMember = useAddTeamMember(teamId);
+  const addingMember = addMember.isPending;
   const [email, setEmail] = useState("");
   const [showBoardModal, setShowBoardModal] = useState(false);
   const [showLeaveConfirm, setShowLeaveConfirm] = useState(false);
   const [selectedMember, setSelectedMember] = useState(null);
-
-  const team = teams.find((team) => String(team.id) === String(teamId)) || null;
-
-  const currentMember = team?.members.find(
-    (member) => String(member.userId) === String(user?.userId),
-  );
-  const canManage = ["owner", "admin"].includes(currentMember?.role);
 
   function addMemberFn(event) {
     event.preventDefault();
@@ -54,22 +52,6 @@ export default function Team() {
       onSuccess: () => setEmail(""),
     });
   }
-
-  function leaveTeamFn() {
-    leaveTeam.mutate(undefined, {
-      onSuccess: () => {
-        toast.success(
-          currentMember?.role === "owner" && team.members.length === 1
-            ? "Team deleted"
-            : "You left the team",
-        );
-        navigate("/", { replace: true });
-      },
-    });
-  }
-
-  const isLeaving = leaveTeam.isPending;
-  const addingMember = addMember.isPending;
 
   if (isTeamsLoading || isBoardsLoading) return <RouteLoading />;
 
@@ -156,31 +138,12 @@ export default function Team() {
               <div className="team-members-card">
                 <ul className="team-member-list">
                   {team.members.map((member) => (
-                    <li className="team-member-row" key={member.userId}>
-                      <button
-                        className="team-member-row-button"
-                        type="button"
-                        onClick={() => setSelectedMember(member)}
-                      >
-                        <span
-                          className={`team-member-avatar${String(member.userId) === String(user?.userId) ? " is-current" : ""}`}
-                        >
-                          {getInitials(member.name)}
-                        </span>
-                        <span className="team-member-info">
-                          <strong>
-                            {member.name}
-                            {String(member.userId) === String(user?.userId)
-                              ? " (you)"
-                              : ""}
-                          </strong>
-                          <span>{member.email}</span>
-                        </span>
-                        <span className={`team-role-badge role-${member.role}`}>
-                          {member.role}
-                        </span>
-                      </button>
-                    </li>
+                    <MemberCard
+                      key={member.userId}
+                      member={member}
+                      currentUserId={user?.userId}
+                      onClick={() => setSelectedMember(member)}
+                    />
                   ))}
                 </ul>
                 {canManage && (
@@ -211,11 +174,12 @@ export default function Team() {
           onClose={() => setShowBoardModal(false)}
         />
       )}
-      {showLeaveConfirm && (
+      {showLeaveConfirm && team && (
         <LeaveTeamModal
+          teamId={team.id}
+          isOwner={currentMember?.role === "owner"}
+          isLastMember={team.members.length === 1}
           onClose={() => setShowLeaveConfirm(false)}
-          onConfirm={leaveTeamFn}
-          isLeaving={isLeaving}
         />
       )}
       {selectedMember && (

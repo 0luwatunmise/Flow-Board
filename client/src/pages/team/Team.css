@@ -209,80 +209,6 @@
   padding: 0;
   list-style: none;
 }
-.team-member-row {
-  border-bottom: 1px solid #e5e5ea;
-}
-.team-member-row:last-child {
-  border-bottom: 0;
-}
-.team-member-row-button {
-  display: flex;
-  width: 100%;
-  min-height: 66px;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  border: 0;
-  background: #fff;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
-}
-.team-member-row-button:hover {
-  background: #fafaff;
-}
-.team-member-row-button:focus-visible {
-  position: relative;
-  z-index: 1;
-  outline: 3px solid rgba(0, 113, 227, 0.28);
-  outline-offset: -3px;
-}
-.team-member-avatar {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 50%;
-  background: #f0eefe;
-  color: #6254a5;
-  font-size: 12px;
-  font-weight: 550;
-}
-.team-member-row:nth-child(3n + 2) .team-member-avatar:not(.is-current) {
-  background: #e9f4fb;
-  color: #39708c;
-}
-.team-member-row:nth-child(3n) .team-member-avatar:not(.is-current) {
-  background: #fff0e6;
-  color: #a45e2e;
-}
-.team-member-avatar.is-current {
-  background: #e8f2ff;
-  color: #0066cc;
-}
-.team-member-info {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-}
-.team-member-info strong {
-  overflow: hidden;
-  font-size: 14px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.team-member-info span {
-  overflow: hidden;
-  color: #6e6e73;
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .member-modal-profile {
   display: flex;
   flex-direction: column;
@@ -462,15 +388,6 @@
   .team-main {
     padding-right: 16px;
     padding-left: 16px;
-  }
-  .team-member-row-button {
-    gap: 9px;
-    padding-right: 10px;
-    padding-left: 10px;
-  }
-  .team-member-avatar {
-    width: 34px;
-    height: 34px;
   }
   .team-role-badge {
     padding: 4px 7px;

@@ -2,10 +2,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import api from "../../lib/axios";
 import { useAuthStore } from "../../store/authStore";
-import { teamKeys } from "../shared/useTeams";
+import { queryKeys } from "../../utils/queryKeys";
 
 export function useCreateBoard(teamId) {
   const queryClient = useQueryClient();
+  const userId = useAuthStore((state) => state.user?.userId);
 
   return useMutation({
     mutationFn: async (boardName) => {
@@ -15,9 +16,10 @@ export function useCreateBoard(teamId) {
       return data.board;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: teamKeys.boards(teamId) });
-      const userId = useAuthStore.getState().user?.userId;
-      queryClient.invalidateQueries({ queryKey: teamKeys.all(userId) });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.boards(userId, teamId),
+      });
+      queryClient.invalidateQueries({ queryKey: queryKeys.teams(userId) });
       toast.success("Board created");
     },
     onError: (error) => {

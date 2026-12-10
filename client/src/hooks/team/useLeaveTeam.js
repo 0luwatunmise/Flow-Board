@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import api from "../../lib/axios";
 import { useAuthStore } from "../../store/authStore";
-import { teamKeys } from "../shared/useTeams";
+import { queryKeys } from "../../utils/queryKeys";
 
 export function useLeaveTeam(teamId) {
   const queryClient = useQueryClient();
@@ -13,9 +13,9 @@ export function useLeaveTeam(teamId) {
       await api.post(`/teams/${teamId}/leave`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: teamKeys.all(userId) });
+      queryClient.invalidateQueries({ queryKey: queryKeys.teams(userId) });
       queryClient.removeQueries({
-        queryKey: teamKeys.boards(teamId),
+        queryKey: queryKeys.boards(userId, teamId),
       });
     },
     onError: (error) => {

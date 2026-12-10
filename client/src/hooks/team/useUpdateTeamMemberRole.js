@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import api from "../../lib/axios";
 import { useAuthStore } from "../../store/authStore";
-import { teamKeys } from "../shared/useTeams";
+import { queryKeys } from "../../utils/queryKeys";
 
 export function useUpdateTeamMemberRole(teamId, userId) {
   const queryClient = useQueryClient();
@@ -10,14 +10,15 @@ export function useUpdateTeamMemberRole(teamId, userId) {
 
   return useMutation({
     mutationFn: async (role) => {
-      const { data } = await api.patch(
-        `/teams/${teamId}/members/${userId}`,
-        { role },
-      );
+      const { data } = await api.patch(`/teams/${teamId}/members/${userId}`, {
+        role,
+      });
       return data.team;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: teamKeys.all(currentUserId) });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.teams(currentUserId),
+      });
       toast.success("Member role updated");
     },
     onError: (error) => {

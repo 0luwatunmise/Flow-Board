@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import api from "../../lib/axios";
 import { useAuthStore } from "../../store/authStore";
-import { teamKeys } from "../shared/useTeams";
+import { queryKeys } from "../../utils/queryKeys";
 
 export function useRemoveTeamMember(teamId, userId) {
   const queryClient = useQueryClient();
@@ -13,7 +13,9 @@ export function useRemoveTeamMember(teamId, userId) {
       await api.delete(`/teams/${teamId}/members/${userId}`);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: teamKeys.all(currentUserId) });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.teams(currentUserId),
+      });
       toast.success("Member removed");
     },
     onError: (error) => {
