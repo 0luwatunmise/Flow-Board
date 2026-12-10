@@ -1,43 +1,37 @@
 .board-card {
   box-sizing: border-box;
   display: flex;
-  aspect-ratio: 16 / 9;
   flex-direction: column;
-  padding: 16px;
-  background: #152746;
-  color: #f5f5f7;
+  justify-content: center;
+  gap: 5px;
+  min-height: 76px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #e8f2ff;
+  color: #1d1d1f;
+  text-decoration: none;
   transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .board-card:hover {
   transform: translateY(-2px);
-  background: #1a2f52;
+  background: #f0f6ff;
 }
 
 .board-card-name {
-  margin: 4px 0 18px;
+  margin: 0;
   overflow: hidden;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.board-card-team,
 .board-card-updated {
-  display: flex;
-  align-items: center;
-  gap: 7px;
   margin: 0;
-  color: #c0cada;
+  color: #86868b;
   font-size: 13px;
-}
-
-.board-card-updated {
-  margin-top: auto;
-  padding-top: 16px;
-  color: #9eabc0;
 }
 
 @media (prefers-reduced-motion: reduce) {

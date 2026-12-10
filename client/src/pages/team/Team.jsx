@@ -4,6 +4,7 @@ import { ArrowLeft, LogOut, Plus, UsersRound } from "lucide-react";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import NavBar from "../../components/shared/NavBar";
+import BoardCard from "../../components/board/BoardCard";
 import NewBoardModal from "../../components/team/NewBoardModal";
 import LeaveTeamModal from "../../components/team/LeaveTeamModal";
 import MemberModal from "../../components/team/MemberModal";
@@ -116,17 +117,12 @@ export default function Team() {
               <h2>Boards</h2>
               <div className="team-board-grid">
                 {boards.map((board) => (
-                  <Link
-                    className="team-board-card"
+                  <BoardCard
                     key={board._id}
+                    name={board.name}
+                    lastUpdated={`Updated ${dayjs(board.updatedAt || board.createdAt).fromNow()}`}
                     to={`/teams/${team.id}/boards/${board._id}`}
-                  >
-                    <strong>{board.name}</strong>
-                    <span>
-                      Updated{" "}
-                      {dayjs(board.updatedAt || board.createdAt).fromNow()}
-                    </span>
-                  </Link>
+                  />
                 ))}
                 {isBoardsError && boards.length === 0 ? (
                   <div className="team-board-error" role="alert">
