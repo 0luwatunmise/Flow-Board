@@ -1,15 +1,15 @@
 # Flow Board
 
-Flow Board is a JavaScript MERN application for organizing work with teams, boards, columns, and cards. The client supports account registration and login, session restoration, a team dashboard, team detail pages, and team member management. Team pages list their boards, but the board detail screen is still a placeholder. The API provides team, board, column, and card endpoints, including card movement.
+Flow Board is a JavaScript MERN application for organizing work with teams, boards, columns, and cards. The client supports account registration and login, session restoration, a team dashboard, team detail pages, and team member management. Team pages list and create boards. The board detail client is in progress; the API provides board, column, and card endpoints, including card movement, but the client does not yet provide a complete board and card workflow.
 
 ## Features
 
 - Account registration and login with short-lived access tokens and HTTP-only refresh-token cookies
 - Protected client routes and automatic access-token refresh
-- Team dashboard with team, board, and ownership summaries
+- Team dashboard with searchable teams and team, board, and ownership summaries
 - Team detail pages with board listings, member addition, role updates, member removal, and leave-team flow
 - Board creation from team pages
-- Board, column, and card API endpoints, including card movement; the client board detail screen is not implemented yet
+- Board, column, and card API endpoints, including card movement; the complete client board-detail workflow is still in progress
 - Request validation with Zod and MongoDB persistence with Mongoose
 - Client data fetching and caching with TanStack Query
 
@@ -77,12 +77,12 @@ Flow-Board/
 ├── client/
 │   ├── public/            # Static assets
 │   └── src/
-│       ├── components/    # Navigation, route guards, cards, and dialogs
+│       ├── components/    # Navigation, route guards, team/dashboard cards, and dialogs
 │       ├── hooks/         # TanStack Query data hooks
 │       ├── lib/           # Axios API client
 │       ├── pages/         # Authentication, dashboard, and board/team screens
 │       ├── store/         # Authentication state
-│       └── utils/         # Shared client helpers
+│       └── utils/         # Shared helpers and query-key definitions
 ├── server/
 │   └── src/
 │       ├── config/        # MongoDB connection
