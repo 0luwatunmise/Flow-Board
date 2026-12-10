@@ -1,7 +1,7 @@
 import { Clock3, Users } from 'lucide-react';
 import './BoardCard.css';
 
-function BoardCard({
+export default function BoardCard({
   name = 'Product Roadmap',
   team = 'Product Team',
   lastUpdated = 'Updated 2 hours ago',
@@ -20,5 +20,3 @@ function BoardCard({
     </article>
   );
 }
-
-export default BoardCard;

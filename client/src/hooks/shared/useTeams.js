@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import api from "../lib/axios";
-import { useAuthStore } from "../store/authStore";
+import api from "../../lib/axios";
+import { useAuthStore } from "../../store/authStore";
 
 export const teamKeys = {
   all: (userId) => ["teams", userId],

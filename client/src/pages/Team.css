@@ -163,9 +163,12 @@
   color: #1d1d1f;
   text-decoration: none;
 }
+.team-board-card {
+  border: 0;
+  background: #e8f2ff;
+}
 .team-board-card:hover {
-  border-color: #c7c7cc;
-  background: #fafaff;
+  background: #f0f6ff;
 }
 .team-board-card strong {
   font-size: 16px;

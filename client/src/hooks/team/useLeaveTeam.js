@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import api from "../lib/axios";
-import { useAuthStore } from "../store/authStore";
-import { teamKeys } from "./useTeams";
+import api from "../../lib/axios";
+import { useAuthStore } from "../../store/authStore";
+import { teamKeys } from "../shared/useTeams";
 
 export function useLeaveTeam(teamId) {
   const queryClient = useQueryClient();

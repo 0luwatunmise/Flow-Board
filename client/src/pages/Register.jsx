@@ -5,7 +5,7 @@ import api from "../lib/axios";
 import "./Auth.css";
 import toast from "react-hot-toast";
 
-const Register = () => {
+export default function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -136,6 +136,4 @@ const Register = () => {
       </section>
     </main>
   );
-};
-
-export default Register;
+}

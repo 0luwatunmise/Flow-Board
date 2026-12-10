@@ -35,6 +35,7 @@ export default function App() {
       <Route element={<ProtectedRoutes />}>
         <Route path="/" element={<Dashboard />} />
         {<Route path="/teams/:teamId" element={<Team />} />}
+        <Route path="/teams/:teamId/boards/:boardId" element={<Board />} />
         <Route path="/boards/:boardId" element={<Board />} />
       </Route>
 

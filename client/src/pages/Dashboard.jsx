@@ -6,7 +6,7 @@ import { Plus, Search, UsersRound } from "lucide-react";
 import "./Dashboard.css";
 import { useState } from "react";
 import { useAuthStore } from "../store/authStore";
-import { useTeams } from "../hooks/useTeams";
+import { useTeams } from "../hooks/shared/useTeams";
 
 export default function Dashboard() {
   const [showTeamModal, setShowTeamModal] = useState(false);

@@ -6,7 +6,7 @@ import { useAuthStore } from "../store/authStore";
 import "./Auth.css";
 import toast from "react-hot-toast";
 
-const Login = () => {
+export default function Login() {
   const location = useLocation();
   const justRegistered = location.state?.registered;
 
@@ -94,6 +94,4 @@ const Login = () => {
       </section>
     </main>
   );
-};
-
-export default Login;
+}

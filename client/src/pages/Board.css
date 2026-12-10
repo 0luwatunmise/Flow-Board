@@ -1,0 +1,324 @@
+.board-page {
+  min-height: 100vh;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.board-main {
+  box-sizing: border-box;
+  width: min(100%, 1084px);
+  min-height: calc(100vh - 49px);
+  margin: 0 auto;
+  padding: 28px 22px 48px;
+}
+
+.board-shell {
+  overflow: hidden;
+  border: 1px solid #e5e5ea;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(29, 29, 31, 0.04);
+}
+
+.board-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6e6e73;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.board-back-link:hover {
+  color: #0071e3;
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 0 18px;
+}
+
+.board-heading h1,
+.board-heading p {
+  margin: 0;
+}
+
+.board-heading h1 {
+  color: #1d1d1f;
+  font-size: 29px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.board-heading p {
+  margin-top: 4px;
+  color: #6e6e73;
+  font-size: 15px;
+}
+
+.board-header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: auto;
+}
+
+.board-avatar {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.board-avatar.blue {
+  background: #e8f2ff;
+  color: #0066cc;
+}
+
+.board-avatar.green {
+  background: #e9f7ec;
+  color: #27833a;
+}
+
+.board-delete {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 9px;
+  background: #fff;
+  color: #b42318;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.board-delete:hover {
+  border-color: #e3b0ad;
+  background: #fff8f7;
+}
+
+.board-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(230px, 1fr)) 42px;
+  align-items: start;
+  gap: 12px;
+  min-height: 380px;
+  padding: 18px;
+  overflow-x: auto;
+  background: #fafaff;
+}
+
+.board-add-column {
+  display: inline-flex;
+  min-height: 240px;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 1px dashed #c7c7cc;
+  border-radius: 11px;
+  background: #fff;
+  color: #6e6e73;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  writing-mode: vertical-rl;
+}
+
+.board-add-column:hover {
+  border-color: #0071e3;
+  background: #f0f6ff;
+  color: #0066cc;
+}
+
+.board-column {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e5e5ea;
+  border-radius: 12px;
+  background: #f5f5f7;
+}
+
+.board-column-heading {
+  display: flex;
+  min-height: 27px;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.board-column-heading h2 {
+  overflow: hidden;
+  margin: 0;
+  color: #1d1d1f;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-column-count {
+  margin-left: auto;
+  color: #86868b;
+  font-size: 13px;
+}
+
+.board-column-heading button,
+.task-card-title-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #86868b;
+  cursor: pointer;
+}
+
+.board-column-heading button:hover,
+.task-card-title-row button:hover {
+  background: #e8e8ed;
+  color: #1d1d1f;
+}
+
+.board-column-heading button:last-child {
+  color: #b42318;
+}
+
+.board-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-card {
+  padding: 12px;
+  border: 1px solid #e5e5ea;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(29, 29, 31, 0.035);
+}
+
+.task-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.task-card-title-row h3 {
+  overflow-wrap: anywhere;
+  margin: 0 auto 0 0;
+  color: #1d1d1f;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.task-card-meta {
+  display: flex;
+  min-height: 27px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.task-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6e6e73;
+  font-size: 13px;
+}
+
+.task-card-meta .board-avatar {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  font-size: 11px;
+}
+
+.board-add-card {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6e6e73;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+.board-add-card:hover {
+  background: #e8e8ed;
+  color: #1d1d1f;
+}
+
+@media (max-width: 760px) {
+  .board-main {
+    padding: 20px 16px 36px;
+  }
+
+  .board-header {
+    align-items: flex-start;
+    gap: 11px;
+    margin: 12px 0 14px;
+  }
+
+  .board-heading h1 {
+    font-size: 24px;
+  }
+
+  .board-header-right {
+    gap: 8px;
+  }
+
+  .board-columns {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .board-add-column {
+    min-height: 42px;
+    justify-content: flex-start;
+    padding: 0 12px;
+    writing-mode: horizontal-tb;
+  }
+
+  .board-column {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .board-main {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}

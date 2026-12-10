@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import api from "../lib/axios";
-import { teamKeys } from "./useTeams";
+import api from "../../lib/axios";
+import { teamKeys } from "../shared/useTeams";
 
 export function useBoards(teamId) {
   const query = useQuery({

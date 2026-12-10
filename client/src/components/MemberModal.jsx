@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useAuthStore } from "../store/authStore";
 import getInitials from "../utils/initials";
-import { useRemoveTeamMember } from "../hooks/useRemoveTeamMember";
-import { useUpdateTeamMemberRole } from "../hooks/useUpdateTeamMemberRole";
+import { useRemoveTeamMember } from "../hooks/team/useRemoveTeamMember";
+import { useUpdateTeamMemberRole } from "../hooks/team/useUpdateTeamMemberRole";
 import "./Modal.css";
 
 export default function MemberModal({

@@ -8,10 +8,10 @@ import NewBoardModal from "../components/NewBoardModal";
 import LeaveTeamModal from "../components/LeaveTeamModal";
 import MemberModal from "../components/MemberModal";
 import RouteLoading from "../components/RouteLoading";
-import { useBoards } from "../hooks/useBoards";
-import { useAddTeamMember } from "../hooks/useAddTeamMember";
-import { useLeaveTeam } from "../hooks/useLeaveTeam";
-import { useTeams } from "../hooks/useTeams";
+import { useBoards } from "../hooks/team/useBoards";
+import { useAddTeamMember } from "../hooks/team/useAddTeamMember";
+import { useLeaveTeam } from "../hooks/team/useLeaveTeam";
+import { useTeams } from "../hooks/shared/useTeams";
 import { useAuthStore } from "../store/authStore";
 import getInitials from "../utils/initials";
 import toast from "react-hot-toast";
@@ -119,7 +119,7 @@ export default function Team() {
                   <Link
                     className="team-board-card"
                     key={board._id}
-                    to={`/boards/${board._id}`}
+                    to={`/teams/${team.id}/boards/${board._id}`}
                   >
                     <strong>{board.name}</strong>
                     <span>
