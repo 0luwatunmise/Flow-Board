@@ -16,8 +16,8 @@ const ColumnSchema = new mongoose.Schema(
     },
     position: {
       type: Number,
-      required: [true, "Card position is required"],
-      min: [0, "Card position cannot be negative"],
+      required: [true, "Column position is required"],
+      min: [0, "Column position cannot be negative"],
     },
   },
   { timestamps: true },

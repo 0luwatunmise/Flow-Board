@@ -24,7 +24,7 @@ export default function NewTeamModal({ onClose }) {
     <div
       className="modal-backdrop"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose?.();
+        if (event.target === event.currentTarget && !isCreating) onClose?.();
       }}
     >
       <section className="modal-dialog">
