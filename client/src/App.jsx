@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import axios from "axios";
-import ProtectedRoutes from "./components/ProtectedRoutes";
-import PublicRoutes from "./components/PublicRoutes";
-import Register from "./pages/Register";
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import Board from "./pages/Board";
-import Team from "./pages/Team";
+import ProtectedRoutes from "./components/shared/ProtectedRoutes";
+import PublicRoutes from "./components/shared/PublicRoutes";
+import Register from "./pages/auth/Register";
+import Login from "./pages/auth/Login";
+import Dashboard from "./pages/dashboard/Dashboard";
+import Board from "./pages/board/Board";
+import Team from "./pages/team/Team";
 import { useAuthStore } from "./store/authStore";
 
 export default function App() {

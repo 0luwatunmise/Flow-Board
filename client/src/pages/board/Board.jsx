@@ -5,7 +5,7 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
-import NavBar from "../components/NavBar";
+import NavBar from "../../components/shared/NavBar";
 import "./Board.css";
 
 const columns = [

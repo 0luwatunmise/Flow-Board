@@ -1,4 +1,4 @@
-import "./Modal.css";
+import "../shared/Modal.css";
 
 export default function LeaveTeamModal({ onClose, onConfirm, isLeaving }) {
   return (

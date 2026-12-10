@@ -1,7 +1,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { useCreateTeam } from "../hooks/dashboard/useCreateTeam";
-import "./Modal.css";
+import { useCreateTeam } from "../../hooks/dashboard/useCreateTeam";
+import "../shared/Modal.css";
 
 export default function NewTeamModal({ onClose }) {
   const [name, setName] = useState("");

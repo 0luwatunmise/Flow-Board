@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
-import { useAuthStore } from "../store/authStore";
-import getInitials from "../utils/initials";
+import { useAuthStore } from "../../store/authStore";
+import getInitials from "../../utils/initials";
 import "./TeamCard.css";
 
 dayjs.extend(relativeTime);

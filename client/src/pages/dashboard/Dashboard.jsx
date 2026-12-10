@@ -1,12 +1,12 @@
-import NavBar from "../components/NavBar";
-import TeamCard from "../components/TeamCard";
-import NewTeamModal from "../components/NewTeamModal";
-import RouteLoading from "../components/RouteLoading";
+import NavBar from "../../components/shared/NavBar";
+import TeamCard from "../../components/dashboard/TeamCard";
+import NewTeamModal from "../../components/dashboard/NewTeamModal";
+import RouteLoading from "../../components/shared/RouteLoading";
 import { Plus, Search, UsersRound } from "lucide-react";
 import "./Dashboard.css";
 import { useState } from "react";
-import { useAuthStore } from "../store/authStore";
-import { useTeams } from "../hooks/shared/useTeams";
+import { useAuthStore } from "../../store/authStore";
+import { useTeams } from "../../hooks/shared/useTeams";
 
 export default function Dashboard() {
   const [showTeamModal, setShowTeamModal] = useState(false);

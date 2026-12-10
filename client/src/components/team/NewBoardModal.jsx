@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useCreateBoard } from "../hooks/team/useCreateBoard";
-import "./Modal.css";
+import { useCreateBoard } from "../../hooks/team/useCreateBoard";
+import "../shared/Modal.css";
 
 export default function NewBoardModal({ teamId, onClose }) {
   const [name, setName] = useState("");
