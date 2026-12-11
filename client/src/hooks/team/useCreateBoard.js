@@ -6,7 +6,6 @@ import { queryKeys } from "../../utils/queryKeys";
 
 export function useCreateBoard(teamId) {
   const queryClient = useQueryClient();
-  const userId = useAuthStore((state) => state.user?.userId);
 
   return useMutation({
     mutationFn: async (boardName) => {
@@ -16,6 +15,7 @@ export function useCreateBoard(teamId) {
       return data.board;
     },
     onSuccess: () => {
+      const userId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({
         queryKey: queryKeys.boards(userId, teamId),
       });

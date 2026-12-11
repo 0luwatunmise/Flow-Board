@@ -1,6 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import api from "../../lib/axios";
+import { useAuthStore } from "../../store/authStore";
+import { queryKeys } from "../../utils/queryKeys";
 
 export function useDeleteColumn(teamId, boardId, columnId) {
   const queryClient = useQueryClient();
@@ -12,7 +14,10 @@ export function useDeleteColumn(teamId, boardId, columnId) {
       );
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
+      const userId = useAuthStore.getState().user?.userId;
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.columns(userId, teamId, boardId),
+      });
       toast.success("Column deleted");
     },
     onError: (error) => {

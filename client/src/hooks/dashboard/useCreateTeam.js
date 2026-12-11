@@ -6,7 +6,6 @@ import { queryKeys } from "../../utils/queryKeys";
 
 export function useCreateTeam() {
   const queryClient = useQueryClient();
-  const userId = useAuthStore((state) => state.user?.userId);
 
   return useMutation({
     mutationFn: async (name) => {
@@ -14,6 +13,7 @@ export function useCreateTeam() {
       return data;
     },
     onSuccess: () => {
+      const userId = useAuthStore.getState().user?.userId;
       toast.success("Team created");
       queryClient.invalidateQueries({ queryKey: queryKeys.teams(userId) });
     },

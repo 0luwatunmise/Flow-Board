@@ -2,6 +2,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import api from "../../lib/axios";
+import { useAuthStore } from "../../store/authStore";
+import { queryKeys } from "../../utils/queryKeys";
 
 export function useCreateColumn(teamId, boardId) {
   const queryClient = useQueryClient();
@@ -15,7 +17,10 @@ export function useCreateColumn(teamId, boardId) {
       return data.column;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
+      const userId = useAuthStore.getState().user?.userId;
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.columns(userId, teamId, boardId),
+      });
       toast.success("Column created");
     },
     onError: (error) => {

@@ -6,7 +6,6 @@ import { queryKeys } from "../../utils/queryKeys";
 
 export function useUpdateTeamMemberRole(teamId, userId) {
   const queryClient = useQueryClient();
-  const currentUserId = useAuthStore((state) => state.user?.userId);
 
   return useMutation({
     mutationFn: async (role) => {
@@ -16,6 +15,7 @@ export function useUpdateTeamMemberRole(teamId, userId) {
       return data.team;
     },
     onSuccess: () => {
+      const currentUserId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({
         queryKey: queryKeys.teams(currentUserId),
       });

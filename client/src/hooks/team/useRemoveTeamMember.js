@@ -6,13 +6,13 @@ import { queryKeys } from "../../utils/queryKeys";
 
 export function useRemoveTeamMember(teamId, userId) {
   const queryClient = useQueryClient();
-  const currentUserId = useAuthStore((state) => state.user?.userId);
 
   return useMutation({
     mutationFn: async () => {
       await api.delete(`/teams/${teamId}/members/${userId}`);
     },
     onSuccess: () => {
+      const currentUserId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({
         queryKey: queryKeys.teams(currentUserId),
       });

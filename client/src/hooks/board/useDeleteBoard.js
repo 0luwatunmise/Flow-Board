@@ -6,13 +6,13 @@ import { queryKeys } from "../../utils/queryKeys";
 
 export function useDeleteBoard(teamId, boardId) {
   const queryClient = useQueryClient();
-  const userId = useAuthStore((state) => state.user?.userId);
 
   return useMutation({
     mutationFn: async () => {
       await api.delete(`/teams/${teamId}/boards/${boardId}`);
     },
     onSuccess: () => {
+      const userId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({
         queryKey: queryKeys.boards(userId, teamId),
       });

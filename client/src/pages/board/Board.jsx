@@ -5,6 +5,7 @@ import NavBar from "../../components/shared/NavBar";
 import RouteLoading from "../../components/shared/RouteLoading";
 import NewColumnModal from "../../components/board/NewColumnModal";
 import DeleteBoardModal from "../../components/board/DeleteBoardModal";
+import ColumnCard from "../../components/board/ColumnCard";
 import { useBoard } from "../../hooks/board/useBoard";
 import { useColumns } from "../../hooks/board/useColumns";
 import { useTeams } from "../../hooks/shared/useTeams";
@@ -13,8 +14,8 @@ import "./Board.css";
 
 export default function Board() {
   const { teamId, boardId } = useParams();
-  const [showColumnModal, setShowColumnModal] = useState(false);
   const [showDeleteBoardModal, setShowDeleteBoardModal] = useState(false);
+  const [showAddColumnModal, setShowAddColumnModal] = useState(false);
 
   // Resolve the team and current member before requesting board.
   const { teams, isLoading: isTeamsLoading } = useTeams();
@@ -69,7 +70,7 @@ export default function Board() {
                   className="board-add-column"
                   type="button"
                   disabled={!team || !board}
-                  onClick={() => setShowColumnModal(true)}
+                  onClick={() => setShowAddColumnModal(true)}
                 >
                   <Plus size={16} /> Add column
                 </button>
@@ -121,35 +122,23 @@ export default function Board() {
           ) : (
             <div className="board-columns">
               {columns.map((column) => (
-                <section className="board-column" key={column._id}>
-                  <div className="board-column-heading">
-                    <h2>{column.name}</h2>
-                    <span className="board-column-count">0</span>
-                    {canManageBoard && (
-                      <button
-                        type="button"
-                        aria-label={`Delete ${column.name} column`}
-                      >
-                        <Trash2 size={20} />
-                      </button>
-                    )}
-                  </div>
-                  <div className="board-card-list">
-                    <button className="board-add-card" type="button">
-                      <Plus size={22} /> Add card
-                    </button>
-                  </div>
-                </section>
+                <ColumnCard
+                  key={column._id}
+                  column={column}
+                  teamId={team.id}
+                  boardId={board._id}
+                  canManageBoard={canManageBoard}
+                />
               ))}
             </div>
           )}
         </section>
       </main>
-      {showColumnModal && team && board && (
+      {showAddColumnModal && team && board && (
         <NewColumnModal
           teamId={team.id}
           boardId={board._id}
-          onClose={() => setShowColumnModal(false)}
+          onClose={() => setShowAddColumnModal(false)}
         />
       )}
       {showDeleteBoardModal && team && board && (

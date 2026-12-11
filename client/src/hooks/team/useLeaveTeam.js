@@ -6,13 +6,13 @@ import { queryKeys } from "../../utils/queryKeys";
 
 export function useLeaveTeam(teamId) {
   const queryClient = useQueryClient();
-  const userId = useAuthStore((state) => state.user?.userId);
 
   return useMutation({
     mutationFn: async () => {
       await api.post(`/teams/${teamId}/leave`);
     },
     onSuccess: () => {
+      const userId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({ queryKey: queryKeys.teams(userId) });
       queryClient.removeQueries({
         queryKey: queryKeys.boards(userId, teamId),
