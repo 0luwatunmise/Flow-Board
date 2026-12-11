@@ -46,11 +46,9 @@ export default function MemberModal({
       <section
         className="modal-dialog member-modal"
         role="dialog"
-        aria-modal="true"
-        aria-labelledby="member-modal-title"
       >
         <div className="modal-header">
-          <h2 id="member-modal-title">Team member</h2>
+          <h2>Team member</h2>
         </div>
         <div className="member-modal-profile">
           <span className="member-modal-avatar" aria-hidden="true">

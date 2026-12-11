@@ -100,7 +100,7 @@ export default function Board() {
           </div>
         )}
 
-        <section className="board-shell" aria-label="Sprint planning board">
+        <section className="board-shell">
           {areColumnsError ? (
             <div className="board-columns-error" role="alert">
               <p>Unable to load columns. Please try again.</p>

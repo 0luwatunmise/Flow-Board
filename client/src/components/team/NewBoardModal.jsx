@@ -25,11 +25,9 @@ export default function NewBoardModal({ teamId, onClose }) {
       <section
         className="modal-dialog"
         role="dialog"
-        aria-modal="true"
-        aria-labelledby="new-board-title"
       >
         <div className="modal-header">
-          <h2 id="new-board-title">Create a board</h2>
+          <h2>Create a board</h2>
         </div>
         <p>Give your team a place to organize its work.</p>
         <form onSubmit={handleSubmit}>

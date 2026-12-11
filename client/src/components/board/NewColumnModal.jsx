@@ -25,11 +25,9 @@ export default function NewColumnModal({ teamId, boardId, onClose }) {
       <section
         className="modal-dialog"
         role="dialog"
-        aria-modal="true"
-        aria-labelledby="new-column-title"
       >
         <div className="modal-header">
-          <h2 id="new-column-title">Create a column</h2>
+          <h2>Create a column</h2>
         </div>
         <p>Add a column to organize work on this board.</p>
         <form onSubmit={handleSubmit}>

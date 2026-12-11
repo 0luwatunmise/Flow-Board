@@ -150,7 +150,6 @@ export default function Team() {
                   <form className="team-add-member" onSubmit={addMemberFn}>
                     <input
                       type="email"
-                      aria-label="Member email"
                       placeholder="Add member by email"
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}

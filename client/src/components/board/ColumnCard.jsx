@@ -63,7 +63,6 @@ export default function ColumnCard({
         {isEditing ? (
           <input
             className="board-column-name-input"
-            aria-label={`Rename ${column.name} column`}
             autoFocus
             maxLength={100}
             value={name}
@@ -80,7 +79,6 @@ export default function ColumnCard({
           <>
             <button
               type="button"
-              aria-label={`Rename ${column.name} column`}
               onClick={startEditing}
               disabled={isEditing || renameColumn.isPending}
             >
@@ -88,7 +86,6 @@ export default function ColumnCard({
             </button>
             <button
               type="button"
-              aria-label={`Delete ${column.name} column`}
               onClick={handleDelete}
               disabled={isDeleting}
             >
