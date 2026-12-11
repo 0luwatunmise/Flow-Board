@@ -4,6 +4,7 @@ import { ArrowLeft, Plus, Trash2 } from "lucide-react";
 import NavBar from "../../components/shared/NavBar";
 import RouteLoading from "../../components/shared/RouteLoading";
 import NewColumnModal from "../../components/board/NewColumnModal";
+import DeleteBoardModal from "../../components/board/DeleteBoardModal";
 import { useBoard } from "../../hooks/board/useBoard";
 import { useColumns } from "../../hooks/board/useColumns";
 import { useTeams } from "../../hooks/shared/useTeams";
@@ -13,6 +14,7 @@ import "./Board.css";
 export default function Board() {
   const { teamId, boardId } = useParams();
   const [showColumnModal, setShowColumnModal] = useState(false);
+  const [showDeleteBoardModal, setShowDeleteBoardModal] = useState(false);
 
   // Resolve the team and current member before requesting board.
   const { teams, isLoading: isTeamsLoading } = useTeams();
@@ -71,7 +73,12 @@ export default function Board() {
                 >
                   <Plus size={16} /> Add column
                 </button>
-                <button className="board-delete" type="button">
+                <button
+                  className="board-delete"
+                  type="button"
+                  disabled={!team || !board}
+                  onClick={() => setShowDeleteBoardModal(true)}
+                >
                   <Trash2 size={16} /> Delete
                 </button>
               </>
@@ -143,6 +150,13 @@ export default function Board() {
           teamId={team.id}
           boardId={board._id}
           onClose={() => setShowColumnModal(false)}
+        />
+      )}
+      {showDeleteBoardModal && team && board && (
+        <DeleteBoardModal
+          teamId={team.id}
+          boardId={board._id}
+          onClose={() => setShowDeleteBoardModal(false)}
         />
       )}
     </div>
