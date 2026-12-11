@@ -287,6 +287,28 @@
   white-space: nowrap;
 }
 
+.board-column-name-input {
+  box-sizing: border-box;
+  width: 180px;
+  min-width: 0;
+  height: 27px;
+  padding: 3px 7px;
+  border: 1px solid #0071e3;
+  border-radius: 6px;
+  background: #fff;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
+  text-transform: capitalize;
+}
+
+.board-column-name-input:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .board-column-count {
   margin-left: auto;
   color: #86868b;
