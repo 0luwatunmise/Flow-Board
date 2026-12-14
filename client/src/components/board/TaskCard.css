@@ -35,6 +35,39 @@
   white-space: pre-wrap;
 }
 
+.task-card-description {
+  border-radius: 5px;
+  cursor: text;
+}
+
+.task-card-description:focus-visible {
+  outline: 2px solid rgba(0, 113, 227, 0.45);
+  outline-offset: 3px;
+}
+
+.task-card-description-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 58px;
+  resize: vertical;
+  margin: 0 auto 0 0;
+  padding: 7px 8px;
+  border: 1px solid #0071e3;
+  border-radius: 7px;
+  background: #fff;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  outline: none;
+}
+
+.task-card-description-input:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
 .task-card-title-row button {
   display: inline-flex;
   width: 28px;
@@ -56,7 +89,7 @@
 }
 
 .task-card-title-row button:disabled {
-  cursor: wait;
+  cursor: default;
   opacity: 0.65;
 }
 
@@ -95,19 +128,8 @@
   color: #0066cc;
 }
 
-.task-card-spinner {
-  animation: task-card-spin 0.9s linear infinite;
-}
-
-@keyframes task-card-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .task-card,
-  .task-card-spinner {
+  .task-card {
     animation: none;
     transition: none;
   }

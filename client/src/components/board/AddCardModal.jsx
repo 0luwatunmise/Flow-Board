@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { LoaderCircle } from "lucide-react";
 import { useCreateCard } from "../../hooks/board/useCreateCard";
 import "../shared/Modal.css";
 
@@ -56,14 +55,6 @@ export default function AddCardModal({
               Cancel
             </button>
             <button type="submit" disabled={isCreating || !description.trim()}>
-              {isCreating && (
-                <LoaderCircle
-                  className="board-cards-spinner"
-                  size={16}
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-              )}
               {isCreating ? "Creating…" : "Create card"}
             </button>
           </div>

@@ -120,14 +120,6 @@ export default function ColumnCard({
               onClick={() => refetchCards()}
               disabled={areCardsFetching}
             >
-              {areCardsFetching && (
-                <LoaderCircle
-                  className="board-cards-spinner"
-                  size={14}
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-              )}
               {areCardsFetching ? "Retrying…" : "Retry"}
             </button>
           </div>

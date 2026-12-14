@@ -47,7 +47,7 @@
 }
 
 .board-column-name-input:disabled {
-  cursor: wait;
+  cursor: default;
   opacity: 0.65;
 }
 

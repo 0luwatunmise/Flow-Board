@@ -362,7 +362,7 @@
   font: inherit;
 }
 .team-board-error button:disabled {
-  cursor: wait;
+  cursor: default;
   opacity: 0.65;
 }
 

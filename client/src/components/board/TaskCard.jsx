@@ -1,6 +1,8 @@
-import { CalendarDays, LoaderCircle, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { CalendarDays, Trash2 } from "lucide-react";
 import dayjs from "dayjs";
 import { useDeleteCard } from "../../hooks/board/useDeleteCard";
+import { useUpdateCard } from "../../hooks/board/useUpdateCard";
 import { useAuthStore } from "../../store/authStore";
 import getInitials from "../../utils/initials";
 import "./TaskCard.css";
@@ -12,8 +14,11 @@ export default function TaskCard({
   columnId,
 }) {
   const deleteCard = useDeleteCard(teamId, boardId, columnId, card._id);
+  const updateCard = useUpdateCard(teamId, boardId, columnId, card._id);
   const currentUserId = useAuthStore((state) => state.user?.userId);
   const creatorName = card.createdBy.name;
+  const [isEditing, setIsEditing] = useState(false);
+  const [description, setDescription] = useState(card.description);
   const isCurrentUser =
     String(card.createdBy._id) === String(currentUserId);
   const createdDate = card.createdAt
@@ -26,10 +31,72 @@ export default function TaskCard({
     }
   }
 
+  function startEditing() {
+    if (!updateCard.isPending) {
+      setDescription(card.description);
+      setIsEditing(true);
+    }
+  }
+
+  function saveDescription() {
+    const cardDescription = description.trim();
+
+    if (!cardDescription || cardDescription === card.description) {
+      setDescription(card.description);
+      setIsEditing(false);
+      return;
+    }
+
+    updateCard.mutate(cardDescription, {
+      onSuccess: () => setIsEditing(false),
+    });
+  }
+
+  function cancelEditing() {
+    setDescription(card.description);
+    setIsEditing(false);
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      cancelEditing();
+    } else if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      event.currentTarget.blur();
+    }
+  }
+
   return (
     <article className="task-card">
       <div className="task-card-title-row">
-        <h3>{card.description}</h3>
+        {isEditing ? (
+          <textarea
+            className="task-card-description-input"
+            autoFocus
+            maxLength={5000}
+            value={description}
+            disabled={updateCard.isPending}
+            onChange={(event) => setDescription(event.target.value)}
+            onKeyDown={handleKeyDown}
+            onBlur={saveDescription}
+          />
+        ) : (
+          <h3
+            className="task-card-description"
+            role="button"
+            tabIndex={0}
+            onClick={startEditing}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                startEditing();
+              }
+            }}
+          >
+            {card.description}
+          </h3>
+        )}
         <button
           type="button"
           onClick={handleDelete}
@@ -37,15 +104,7 @@ export default function TaskCard({
           aria-label="Delete card"
           title="Delete card"
         >
-          {deleteCard.isPending ? (
-            <LoaderCircle
-              className="task-card-spinner"
-              size={16}
-              strokeWidth={2}
-            />
-          ) : (
-            <Trash2 size={16} />
-          )}
+          <Trash2 size={16} />
         </button>
       </div>
       <div className="task-card-meta">

@@ -26,6 +26,7 @@ export const updateCard = async (req, res) => {
   );
 
   if (!card) throw new NotFoundError("Card not found");
+  await card.populate("createdBy", "name");
   res.status(StatusCodes.OK).json({ card });
 };
 
