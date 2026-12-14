@@ -109,11 +109,7 @@ export const reorderColumn = async (req, res) => {
     throw new BadRequestError("nextColId must be the first column");
 
   // Renormalize when there is no usable gap, then reload updated neighbors.
-  if (
-    prevCol &&
-    nextCol &&
-    nextCol.position - prevCol.position <= 0.001
-  ) {
+  if (prevCol && nextCol && nextCol.position - prevCol.position <= 0.001) {
     await renormalizeBoardColumns(req.board._id, column._id);
     [prevCol, nextCol] = await Promise.all([
       Column.findById(prevCol._id),
@@ -147,7 +143,6 @@ export const createCard = async (req, res) => {
   }).sort("-position");
 
   const card = await Card.create({
-    title: req.body.title,
     description: req.body.description,
     board: req.board._id,
     column: column._id,
@@ -155,6 +150,7 @@ export const createCard = async (req, res) => {
     createdBy: req.user.id,
   });
 
+  await card.populate("createdBy", "name");
   res.status(StatusCodes.CREATED).json({ card });
 };
 
@@ -165,6 +161,8 @@ export const getCards = async (req, res) => {
   });
   if (!column) throw new NotFoundError("Column not found");
 
-  const cards = await Card.find({ column: column._id }).sort("position");
+  const cards = await Card.find({ column: column._id })
+    .populate("createdBy", "name")
+    .sort("position");
   res.status(StatusCodes.OK).json({ cards });
 };

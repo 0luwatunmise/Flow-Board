@@ -1,7 +1,10 @@
 import { useState } from "react";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { LoaderCircle, Pencil, Plus, Trash2 } from "lucide-react";
 import { useDeleteColumn } from "../../hooks/board/useDeleteColumn";
 import { useRenameColumn } from "../../hooks/board/useRenameColumn";
+import { useCards } from "../../hooks/board/useCards";
+import NewCardModal from "./NewCardModal";
+import TaskCard from "./TaskCard";
 
 export default function ColumnCard({
   column,
@@ -11,8 +14,16 @@ export default function ColumnCard({
 }) {
   const deleteColumn = useDeleteColumn(teamId, boardId, column._id);
   const renameColumn = useRenameColumn(teamId, boardId, column._id);
+  const {
+    cards,
+    isLoading: areCardsLoading,
+    isError: areCardsError,
+    isFetching: areCardsFetching,
+    refetch: refetchCards,
+  } = useCards(teamId, boardId, column._id);
   const isDeleting = deleteColumn.isPending;
   const [isEditing, setIsEditing] = useState(false);
+  const [showAddCardModal, setShowAddCardModal] = useState(false);
   const [name, setName] = useState(column.name);
 
   function handleDelete() {
@@ -53,6 +64,7 @@ export default function ColumnCard({
       cancelEditing();
     } else if (event.key === "Enter") {
       event.preventDefault();
+      //Enter calls e.target.blur() instead of calling save() directly, so the save logic lives in one place (onBlur) and never runs twice
       event.currentTarget.blur();
     }
   }
@@ -74,7 +86,7 @@ export default function ColumnCard({
         ) : (
           <h2>{column.name}</h2>
         )}
-        <span className="board-column-count">0</span>
+        <span className="board-column-count">{cards.length}</span>
         {canManageBoard && (
           <>
             <button
@@ -84,21 +96,68 @@ export default function ColumnCard({
             >
               <Pencil size={15} />
             </button>
-            <button
-              type="button"
-              onClick={handleDelete}
-              disabled={isDeleting}
-            >
+            <button type="button" onClick={handleDelete} disabled={isDeleting}>
               <Trash2 size={15} />
             </button>
           </>
         )}
       </div>
       <div className="board-card-list">
-        <button className="board-add-card" type="button">
+        {areCardsLoading ? (
+          <div className="board-cards-loading" role="status" aria-label="Loading cards">
+            <LoaderCircle
+              className="board-cards-spinner"
+              size={22}
+              strokeWidth={2}
+            />
+          </div>
+        ) : areCardsError ? (
+          <div className="board-cards-error" role="alert">
+            <p>Unable to load cards.</p>
+            <button
+              type="button"
+              onClick={() => refetchCards()}
+              disabled={areCardsFetching}
+            >
+              {areCardsFetching && (
+                <LoaderCircle
+                  className="board-cards-spinner"
+                  size={14}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+              )}
+              {areCardsFetching ? "Retrying…" : "Retry"}
+            </button>
+          </div>
+        ) : (
+          cards.map((card) => (
+            <TaskCard
+              key={card._id}
+              card={card}
+              teamId={teamId}
+              boardId={boardId}
+              columnId={column._id}
+            />
+          ))
+        )}
+        <button
+          className="board-add-card"
+          type="button"
+          onClick={() => setShowAddCardModal(true)}
+        >
           <Plus size={20} /> Add card
         </button>
       </div>
+      {showAddCardModal && (
+        <NewCardModal
+          teamId={teamId}
+          boardId={boardId}
+          columnId={column._id}
+          columnName={column.name}
+          onClose={() => setShowAddCardModal(false)}
+        />
+      )}
     </section>
   );
 }

@@ -56,23 +56,12 @@ export const reorderColumnSchema = z.object({
 });
 
 export const createCardSchema = z.object({
-  title: z.string().trim().min(1, "Card title is required").max(200),
-  description: z.string().trim().max(5000).optional(),
+  description: z.string().trim().min(1, "Card description is required").max(5000),
 });
 
-export const updateCardSchema = z
-  .object({
-    title: z
-      .string()
-      .trim()
-      .min(1, "Card title is required")
-      .max(200)
-      .optional(),
-    description: z.string().trim().max(5000).optional(),
-  })
-  .refine((data) => Object.keys(data).length > 0, {
-    message: "At least one card field must be provided",
-  });
+export const updateCardSchema = z.object({
+  description: z.string().trim().min(1, "Card description is required").max(5000),
+});
 
 export const moveCardSchema = z.object({
   targetColId: z.string().min(1, "Target column is required"),

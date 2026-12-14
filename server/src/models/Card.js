@@ -2,13 +2,6 @@ import mongoose from "mongoose";
 
 const CardSchema = new mongoose.Schema(
   {
-    title: {
-      type: String,
-      required: [true, "Card title is required"],
-      trim: true,
-      minlength: [1, "Card title cannot be empty"],
-      maxlength: [200, "Card title must be 200 characters or fewer"],
-    },
     description: {
       type: String,
       trim: true,

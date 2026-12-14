@@ -21,7 +21,7 @@ const renormalizeColumnCards = async (columnId, movingCardId) => {
 export const updateCard = async (req, res) => {
   const card = await Card.findOneAndUpdate(
     { _id: req.params.cardId, board: req.board._id },
-    { title: req.body.title, description: req.body.description },
+    { description: req.body.description },
     { new: true, runValidators: true },
   );
 

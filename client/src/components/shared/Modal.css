@@ -72,6 +72,32 @@
   color: #86868b;
 }
 
+.modal-dialog textarea {
+  width: 100%;
+  min-height: 112px;
+  resize: vertical;
+  padding: 11px 13px;
+  border: 1px solid #d2d2d7;
+  border-radius: 10px;
+  outline: none;
+  background: #fafafa;
+  color: #1d1d1f;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.modal-dialog textarea::placeholder {
+  color: #86868b;
+}
+
+.modal-dialog textarea:focus {
+  border-color: #444446;
+}
+
 .modal-dialog input:focus {
   border-color: #444446;
 }
@@ -84,7 +110,11 @@
 }
 
 .modal-actions button {
+  display: inline-flex;
   min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 0 15px;
   border: 1px solid transparent;
   border-radius: 9px;

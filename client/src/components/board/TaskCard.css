@@ -1,0 +1,114 @@
+.task-card {
+  box-sizing: border-box;
+  min-height: 92px;
+  padding: 12px;
+  border: 1px solid #e5e5ea;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(29, 29, 31, 0.035);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.task-card:hover {
+  border-color: #d2d2d7;
+  box-shadow: 0 5px 12px rgba(29, 29, 31, 0.07);
+  transform: translateY(-1px);
+}
+
+.task-card-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.task-card-title-row h3 {
+  overflow-wrap: anywhere;
+  margin: 0 auto 0 0;
+  color: #1d1d1f;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.task-card-title-row button {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #86868b;
+  cursor: pointer;
+}
+
+.task-card-title-row button:hover:not(:disabled) {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+.task-card-title-row button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.task-card-meta {
+  display: flex;
+  min-height: 27px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.task-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #6e6e73;
+  font-size: 13px;
+}
+
+.task-card-avatar {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0eefe;
+  color: #6254a5;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.task-card-avatar.is-current {
+  background: #e8f2ff;
+  color: #0066cc;
+}
+
+.task-card-spinner {
+  animation: task-card-spin 0.9s linear infinite;
+}
+
+@keyframes task-card-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-card,
+  .task-card-spinner {
+    animation: none;
+    transition: none;
+  }
+}

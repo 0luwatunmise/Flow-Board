@@ -10,4 +10,9 @@ export const queryKeys = {
     ...queryKeys.board(userId, teamId, boardId),
     "columns",
   ],
+  cards: (userId, teamId, boardId, columnId) => [
+    ...queryKeys.columns(userId, teamId, boardId),
+    columnId,
+    "cards",
+  ],
 };

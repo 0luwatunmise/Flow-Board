@@ -315,8 +315,7 @@
   font-size: 13px;
 }
 
-.board-column-heading button,
-.task-card-title-row button {
+.board-column-heading button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -328,8 +327,7 @@
   cursor: pointer;
 }
 
-.board-column-heading button:hover,
-.task-card-title-row button:hover {
+.board-column-heading button:hover {
   background: #e8e8ed;
   color: #1d1d1f;
 }
@@ -344,51 +342,53 @@
   gap: 8px;
 }
 
-.task-card {
-  padding: 12px;
-  border: 1px solid #e5e5ea;
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 2px 5px rgba(29, 29, 31, 0.035);
-}
-
-.task-card-title-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.task-card-title-row h3 {
-  overflow-wrap: anywhere;
-  margin: 0 auto 0 0;
-  color: #1d1d1f;
-  font-size: 15px;
-  font-weight: 550;
-  letter-spacing: -0.02em;
-  line-height: 1.4;
-}
-
-.task-card-meta {
-  display: flex;
-  min-height: 27px;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 10px;
-}
-
-.task-due {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.board-cards-error p {
+  margin: 0;
   color: #6e6e73;
   font-size: 13px;
 }
 
-.task-card-meta .board-avatar {
-  width: 28px;
-  height: 28px;
+.board-cards-loading {
+  display: grid;
+  min-height: 64px;
+  place-items: center;
+  color: #0071e3;
+}
+
+.board-cards-spinner {
+  animation: board-cards-spin 0.9s linear infinite;
+}
+
+@keyframes board-cards-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.board-cards-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #fff8f7;
+}
+
+.board-cards-error button {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
   border: 0;
-  font-size: 11px;
+  border-radius: 6px;
+  background: #1d1d1f;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
 }
 
 .board-add-card {
@@ -410,6 +410,12 @@
 .board-add-card:hover {
   background: #e8e8ed;
   color: #1d1d1f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-cards-spinner {
+    animation: none;
+  }
 }
 
 @media (max-width: 760px) {
