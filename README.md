@@ -1,6 +1,6 @@
 # Flow Board
 
-Flow Board is a JavaScript MERN application for organizing work with teams, boards, columns, and cards. The client supports account registration and login, session restoration, a searchable team dashboard, team detail pages, member management, board management, and board column management. The API provides board, column, and card endpoints, including card movement.
+Flow Board is a JavaScript MERN application for organizing work with teams, boards, columns, and cards. The client supports account registration and login, session restoration, a searchable team dashboard, team detail pages, member management, board management, and board column/card management. The API provides board, column, and card endpoints, including card movement.
 
 ## Features
 
@@ -10,6 +10,9 @@ Flow Board is a JavaScript MERN application for organizing work with teams, boar
 - Team detail pages with board listings, member addition, role updates, member removal, and leave-team flow
 - Board creation from team pages
 - Board detail pages with column creation, inline column renaming, and column deletion
+- Card creation, description editing, deletion, creator avatars, and card loading states
+- Card descriptions support inline editing by clicking or keyboard-focusing the description
+- Card creation dates are formatted with Day.js
 - Board, column, and card API endpoints, including card movement
 - Request validation with Zod and MongoDB persistence with Mongoose
 - Client data fetching and caching with TanStack Query
@@ -79,6 +82,7 @@ Flow-Board/
 │   ├── public/            # Static assets
 │   └── src/
 │       ├── components/    # Navigation, route guards, team/dashboard cards, and dialogs
+│       │   └── board/     # Board columns, task cards, and board dialogs
 │       ├── hooks/         # TanStack Query data hooks
 │       ├── lib/           # Axios API client
 │       ├── pages/         # Authentication, dashboard, and board/team screens
