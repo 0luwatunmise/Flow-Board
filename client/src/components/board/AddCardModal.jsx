@@ -3,7 +3,7 @@ import { LoaderCircle } from "lucide-react";
 import { useCreateCard } from "../../hooks/board/useCreateCard";
 import "../shared/Modal.css";
 
-export default function NewCardModal({
+export default function AddCardModal({
   teamId,
   boardId,
   columnId,

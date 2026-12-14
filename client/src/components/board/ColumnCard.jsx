@@ -3,8 +3,9 @@ import { LoaderCircle, Pencil, Plus, Trash2 } from "lucide-react";
 import { useDeleteColumn } from "../../hooks/board/useDeleteColumn";
 import { useRenameColumn } from "../../hooks/board/useRenameColumn";
 import { useCards } from "../../hooks/board/useCards";
-import NewCardModal from "./NewCardModal";
+import AddCardModal from "./AddCardModal";
 import TaskCard from "./TaskCard";
+import "./ColumnCard.css";
 
 export default function ColumnCard({
   column,
@@ -150,7 +151,7 @@ export default function ColumnCard({
         </button>
       </div>
       {showAddCardModal && (
-        <NewCardModal
+        <AddCardModal
           teamId={teamId}
           boardId={boardId}
           columnId={column._id}

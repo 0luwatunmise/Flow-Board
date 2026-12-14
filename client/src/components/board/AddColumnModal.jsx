@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useCreateColumn } from "../../hooks/board/useCreateColumn";
 import "../shared/Modal.css";
 
-export default function NewColumnModal({ teamId, boardId, onClose }) {
+export default function AddColumnModal({ teamId, boardId, onClose }) {
   const [name, setName] = useState("");
   const createColumn = useCreateColumn(teamId, boardId);
   const isCreating = createColumn.isPending;

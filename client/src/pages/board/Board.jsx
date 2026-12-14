@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowLeft, Plus, Trash2 } from "lucide-react";
 import NavBar from "../../components/shared/NavBar";
 import RouteLoading from "../../components/shared/RouteLoading";
-import NewColumnModal from "../../components/board/NewColumnModal";
+import AddColumnModal from "../../components/board/AddColumnModal";
 import DeleteBoardModal from "../../components/board/DeleteBoardModal";
 import ColumnCard from "../../components/board/ColumnCard";
 import { useBoard } from "../../hooks/board/useBoard";
@@ -135,7 +135,7 @@ export default function Board() {
         </section>
       </main>
       {showAddColumnModal && team && board && (
-        <NewColumnModal
+        <AddColumnModal
           teamId={team.id}
           boardId={board._id}
           onClose={() => setShowAddColumnModal(false)}
