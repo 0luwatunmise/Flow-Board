@@ -42,6 +42,13 @@
   line-height: 1.5;
 }
 
+.delete-board-modal > p,
+.delete-column-modal > p,
+.leave-team-modal > p {
+  margin: 0 0 22px;
+  text-align: center;
+}
+
 .modal-dialog form {
   display: grid;
   gap: 9px;

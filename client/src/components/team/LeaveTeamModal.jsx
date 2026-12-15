@@ -36,10 +36,8 @@ export default function LeaveTeamModal({
       <section
         className="modal-dialog leave-team-modal"
         role="dialog"
+        aria-modal="true"
       >
-        <div className="modal-header">
-          <h2>Leave team</h2>
-        </div>
         <p>Are you sure you want to leave this team?</p>
         <div className="modal-actions">
           <button type="button" onClick={onClose} disabled={isLeaving}>

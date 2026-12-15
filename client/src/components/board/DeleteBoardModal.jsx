@@ -27,10 +27,8 @@ export default function DeleteBoardModal({ teamId, boardId, onClose }) {
       <section
         className="modal-dialog delete-board-modal"
         role="dialog"
+        aria-modal="true"
       >
-        <div className="modal-header">
-          <h2>Delete board</h2>
-        </div>
         <p>
           Are you sure you want to delete this board? This will also delete all
           of its columns and cards.

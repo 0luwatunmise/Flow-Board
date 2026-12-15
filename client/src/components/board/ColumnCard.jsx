@@ -95,7 +95,7 @@ export default function ColumnCard({
             <button
               type="button"
               onClick={() => setShowDeleteColumnModal(true)}
-              aria-label={`Delete ${column.name} column`}
+              aria-label="Delete column"
               title="Delete column"
             >
               <Trash2 size={15} />
