@@ -105,7 +105,11 @@ export default function ColumnCard({
       </div>
       <div className="board-card-list">
         {areCardsLoading ? (
-          <div className="board-cards-loading" role="status" aria-label="Loading cards">
+          <div
+            className="board-cards-loading"
+            role="status"
+            aria-label="Loading cards"
+          >
             <LoaderCircle
               className="board-cards-spinner"
               size={22}

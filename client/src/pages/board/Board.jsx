@@ -5,9 +5,8 @@ import NavBar from "../../components/shared/NavBar";
 import RouteLoading from "../../components/shared/RouteLoading";
 import AddColumnModal from "../../components/board/AddColumnModal";
 import DeleteBoardModal from "../../components/board/DeleteBoardModal";
-import ColumnCard from "../../components/board/ColumnCard";
+import BoardSection from "../../components/board/BoardSection";
 import { useBoard } from "../../hooks/board/useBoard";
-import { useColumns } from "../../hooks/board/useColumns";
 import { useTeams } from "../../hooks/shared/useTeams";
 import { useAuthStore } from "../../store/authStore";
 import "./Board.css";
@@ -35,16 +34,7 @@ export default function Board() {
     refetch: refetchBoard,
   } = useBoard(team?.id, boardId);
 
-  // Columns load after the board detail request resolves.
-  const {
-    columns,
-    isLoading: areColumnsLoading,
-    isError: areColumnsError,
-    isFetching: areColumnsFetching,
-    refetch: refetchColumns,
-  } = useColumns(team?.id, board?._id);
-
-  if (isTeamsLoading || isBoardLoading || areColumnsLoading) {
+  if (isTeamsLoading || isBoardLoading) {
     return <RouteLoading />;
   }
 
@@ -100,39 +90,13 @@ export default function Board() {
           </div>
         )}
 
-        <section className="board-shell">
-          {areColumnsError ? (
-            <div className="board-columns-error" role="alert">
-              <p>Unable to load columns. Please try again.</p>
-              <button
-                type="button"
-                onClick={() => refetchColumns()}
-                disabled={areColumnsFetching}
-              >
-                {areColumnsFetching ? "Retrying…" : "Retry"}
-              </button>
-            </div>
-          ) : columns.length === 0 ? (
-            <div className="board-empty-state">
-              <div className="board-empty-copy">
-                <h2>No columns yet</h2>
-                <p>Add a column to start organizing this board.</p>
-              </div>
-            </div>
-          ) : (
-            <div className="board-columns">
-              {columns.map((column) => (
-                <ColumnCard
-                  key={column._id}
-                  column={column}
-                  teamId={team.id}
-                  boardId={board._id}
-                  canManageBoard={canManageBoard}
-                />
-              ))}
-            </div>
-          )}
-        </section>
+        {team && board && (
+          <BoardSection
+            teamId={team.id}
+            boardId={board._id}
+            canManageBoard={canManageBoard}
+          />
+        )}
       </main>
       {showAddColumnModal && team && board && (
         <AddColumnModal

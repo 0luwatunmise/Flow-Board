@@ -13,15 +13,6 @@
   padding: 28px 22px 48px;
 }
 
-.board-shell {
-  overflow: hidden;
-  border: 1px solid #e5e5ea;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 14px rgba(29, 29, 31, 0.04);
-}
-
-.board-columns-error,
 .board-detail-error {
   display: flex;
   min-height: 180px;
@@ -35,13 +26,11 @@
   text-align: center;
 }
 
-.board-columns-error p,
 .board-detail-error p {
   margin: 0;
   font-size: 14px;
 }
 
-.board-columns-error button,
 .board-detail-error button {
   min-height: 36px;
   padding: 0 12px;
@@ -54,7 +43,6 @@
   font-size: 13px;
 }
 
-.board-columns-error button:disabled,
 .board-detail-error button:disabled {
   cursor: default;
   opacity: 0.65;
@@ -64,29 +52,6 @@
   margin-bottom: 16px;
   border: 1px solid #f0c4c4;
   border-radius: 11px;
-}
-
-.board-empty-state {
-  display: flex;
-  min-height: 330px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 12px;
-  padding: 24px;
-  text-align: center;
-}
-
-.board-empty-copy h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.board-empty-copy p {
-  margin: 5px 0 0;
-  color: #6e6e73;
-  font-size: 13px;
 }
 
 .board-add-column:disabled {
@@ -202,33 +167,6 @@
   button.delete-board-confirm:hover:not(:disabled) {
   border-color: #912018;
   background: #912018;
-}
-
-.board-columns {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: start;
-  gap: 12px;
-  min-height: 380px;
-  padding: 18px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: #fafaff;
-  scrollbar-color: #c7c7cc transparent;
-  scrollbar-width: thin;
-}
-
-.board-columns::-webkit-scrollbar {
-  height: 5px;
-}
-
-.board-columns::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.board-columns::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: #c7c7cc;
 }
 
 .board-add-column {
