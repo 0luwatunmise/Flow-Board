@@ -2,26 +2,8 @@ import { StatusCodes } from "http-status-codes";
 import { BadRequestError, NotFoundError } from "../errors/errors.js";
 import Card from "../models/Card.js";
 import Column from "../models/Column.js";
-import Board from "../models/Board.js";
-
-// Card and card-order changes update the board timestamp for team summaries.
-const touchBoard = (boardId) =>
-  Board.updateOne({ _id: boardId }, { $set: { updatedAt: new Date() } });
-
-const renormalizeColumnCards = async (columnId, movingCardId) => {
-  const cards = await Card.find({
-    column: columnId,
-    _id: { $ne: movingCardId },
-  }).sort("position _id");
-  await Card.bulkWrite(
-    cards.map((card, index) => ({
-      updateOne: {
-        filter: { _id: card._id, column: columnId },
-        update: { $set: { position: (index + 1) * 1000 } },
-      },
-    })),
-  );
-};
+import touchBoard from "../utils/touchBoard.js";
+import renormalizeColumnCards from "../utils/renormalizeColumnCards.js";
 
 export const updateCard = async (req, res) => {
   // Return the populated card because the existing card UI depends on

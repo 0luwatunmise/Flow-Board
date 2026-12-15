@@ -2,28 +2,8 @@ import { StatusCodes } from "http-status-codes";
 import { BadRequestError, NotFoundError } from "../errors/errors.js";
 import Card from "../models/Card.js";
 import Column from "../models/Column.js";
-import Board from "../models/Board.js";
-
-// Content mutations touch the board timestamp so team board cards reflect
-// the latest column/card activity.
-const touchBoard = (boardId) =>
-  Board.updateOne({ _id: boardId }, { $set: { updatedAt: new Date() } });
-
-const renormalizeBoardColumns = async (boardId, movingColumnId) => {
-  const columns = await Column.find({
-    board: boardId,
-    _id: { $ne: movingColumnId },
-  }).sort("position _id");
-
-  await Column.bulkWrite(
-    columns.map((column, index) => ({
-      updateOne: {
-        filter: { _id: column._id, board: boardId },
-        update: { $set: { position: (index + 1) * 1000 } },
-      },
-    })),
-  );
-};
+import touchBoard from "../utils/touchBoard.js";
+import renormalizeBoardColumns from "../utils/renormalizeBoardColumns.js";
 
 export const createColumn = async (req, res) => {
   // New columns are appended after the current last column.
