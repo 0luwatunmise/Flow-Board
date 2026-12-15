@@ -20,7 +20,7 @@ export default function Board() {
 
   // Resolve the team and current member before requesting board.
   const { teams, isLoading: isTeamsLoading } = useTeams();
-  const team = teams.find((item) => String(item.id) === String(teamId));
+  const team = teams.find((team) => String(team.id) === String(teamId));
   const user = useAuthStore((state) => state.user);
   const currentMember = team?.members.find(
     (member) => String(member.userId) === String(user?.userId),

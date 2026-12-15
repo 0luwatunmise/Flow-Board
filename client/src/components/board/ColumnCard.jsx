@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { LoaderCircle, Pencil, Plus, Trash2 } from "lucide-react";
-import { useDeleteColumn } from "../../hooks/board/useDeleteColumn";
 import { useRenameColumn } from "../../hooks/board/useRenameColumn";
 import { useCards } from "../../hooks/board/useCards";
 import AddCardModal from "./AddCardModal";
+import DeleteColumnModal from "./DeleteColumnModal";
 import TaskCard from "./TaskCard";
 import "./ColumnCard.css";
 
@@ -15,7 +15,6 @@ export default function ColumnCard({
 }) {
   // Each column loads and caches its own cards. The column id is therefore
   // part of the card query key and mutation invalidation key.
-  const deleteColumn = useDeleteColumn(teamId, boardId, column._id);
   const renameColumn = useRenameColumn(teamId, boardId, column._id);
   const {
     cards,
@@ -24,16 +23,10 @@ export default function ColumnCard({
     isFetching: areCardsFetching,
     refetch: refetchCards,
   } = useCards(teamId, boardId, column._id);
-  const isDeleting = deleteColumn.isPending;
   const [isEditing, setIsEditing] = useState(false);
   const [showAddCardModal, setShowAddCardModal] = useState(false);
+  const [showDeleteColumnModal, setShowDeleteColumnModal] = useState(false);
   const [name, setName] = useState(column.name);
-
-  function handleDelete() {
-    if (!isDeleting) {
-      deleteColumn.mutate();
-    }
-  }
 
   function startEditing() {
     if (!renameColumn.isPending) {
@@ -99,7 +92,12 @@ export default function ColumnCard({
             >
               <Pencil size={15} />
             </button>
-            <button type="button" onClick={handleDelete} disabled={isDeleting}>
+            <button
+              type="button"
+              onClick={() => setShowDeleteColumnModal(true)}
+              aria-label={`Delete ${column.name} column`}
+              title="Delete column"
+            >
               <Trash2 size={15} />
             </button>
           </>
@@ -155,6 +153,14 @@ export default function ColumnCard({
           columnId={column._id}
           columnName={column.name}
           onClose={() => setShowAddCardModal(false)}
+        />
+      )}
+      {showDeleteColumnModal && (
+        <DeleteColumnModal
+          teamId={teamId}
+          boardId={boardId}
+          column={column}
+          onClose={() => setShowDeleteColumnModal(false)}
         />
       )}
     </section>

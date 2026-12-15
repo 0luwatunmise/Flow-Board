@@ -154,6 +154,18 @@
   color: #1d1d1f;
 }
 
+.delete-column-modal .modal-actions button.delete-column-confirm {
+  border-color: #b42318;
+  background: #b42318;
+}
+
+.delete-column-modal
+  .modal-actions
+  button.delete-column-confirm:hover:not(:disabled) {
+  border-color: #912018;
+  background: #912018;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .board-cards-spinner {
     animation: none;
