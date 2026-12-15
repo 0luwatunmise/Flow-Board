@@ -8,6 +8,8 @@ export default function BoardSection({
   boardId,
   canManageBoard,
 }) {
+  // BoardSection owns column loading and rendering, keeping Board.jsx focused
+  // on page identity, header actions, and board-level modals.
   const {
     columns,
     isLoading,

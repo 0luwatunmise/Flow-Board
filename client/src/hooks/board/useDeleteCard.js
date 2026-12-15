@@ -12,6 +12,7 @@ export function useDeleteCard(teamId, boardId, columnId, cardId) {
       await api.delete(`/teams/${teamId}/boards/${boardId}/cards/${cardId}`);
     },
     onSuccess: () => {
+      // Delete mutations invalidate the same card key used by useCards.
       const userId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({
         queryKey: queryKeys.cards(userId, teamId, boardId, columnId),

@@ -19,6 +19,8 @@ const renormalizeColumnCards = async (columnId, movingCardId) => {
 };
 
 export const updateCard = async (req, res) => {
+  // Return the populated card because the existing card UI depends on
+  // createdBy.name for the creator avatar.
   const card = await Card.findOneAndUpdate(
     { _id: req.params.cardId, board: req.board._id },
     { description: req.body.description },

@@ -56,6 +56,8 @@ export const reorderColumnSchema = z.object({
 });
 
 export const createCardSchema = z.object({
+  // Validation runs before the controller, so every card write begins with
+  // a trimmed, non-empty description.
   description: z.string().trim().min(1, "Card description is required").max(5000),
 });
 

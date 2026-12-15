@@ -19,6 +19,8 @@ import {
 
 const router = express.Router({ mergeParams: true });
 
+// Middleware order: verify team role, load the board, validate the payload,
+// then run the controller. This keeps ownership checks before database writes.
 router
   .route("/")
   .post(

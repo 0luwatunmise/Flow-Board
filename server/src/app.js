@@ -19,6 +19,7 @@ import cardRouter from "./routes/card.js";
 const app = express();
 const PORT = process.env.PORT || 5001;
 
+// Development CORS permits the Vite browser origin to send credentials.
 if (process.env.NODE_ENV !== "production") {
   app.use(
     cors({
@@ -29,7 +30,8 @@ if (process.env.NODE_ENV !== "production") {
 }
 app.use(express.json());
 app.use(cookieParser());
-//rateLimiter
+// Auth routes handle login/registration/refresh; all other resource routes
+// pass through authMiddleware before their team/board authorization layers.
 app.use("/api/auth", authRouter);
 app.use("/api/teams", authMiddleware, teamRouter)
 app.use("/api/teams/:teamId/boards", authMiddleware, boardRouter);

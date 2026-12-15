@@ -35,6 +35,8 @@ export const getSingleBoard = async (req, res) => {
 };
 
 export const deleteBoard = async (req, res) => {
+  // Cascade cleanup keeps orphaned cards and columns from surviving board
+  // deletion.
   const board = await Board.findOne({
     _id: req.params.boardId,
     team: req.params.teamId,

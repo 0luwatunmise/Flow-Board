@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 
 const CardSchema = new mongoose.Schema(
   {
+    // Position is the display-order value; createdBy is populated for UI data.
     description: {
       type: String,
       trim: true,

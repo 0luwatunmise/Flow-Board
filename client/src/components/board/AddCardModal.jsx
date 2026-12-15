@@ -15,6 +15,7 @@ export default function AddCardModal({
 
   function handleSubmit(event) {
     event.preventDefault();
+    // Description-only cards are submitted as a single server payload.
     const cardDescription = description.trim();
     if (!cardDescription || isCreating) return;
 

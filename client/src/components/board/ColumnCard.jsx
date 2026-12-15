@@ -13,6 +13,8 @@ export default function ColumnCard({
   boardId,
   canManageBoard,
 }) {
+  // Each column loads and caches its own cards. The column id is therefore
+  // part of the card query key and mutation invalidation key.
   const deleteColumn = useDeleteColumn(teamId, boardId, column._id);
   const renameColumn = useRenameColumn(teamId, boardId, column._id);
   const {
@@ -60,12 +62,12 @@ export default function ColumnCard({
   }
 
   function handleKeyDown(event) {
+    // Enter saves through blur so save logic executes once, in onBlur.
     if (event.key === "Escape") {
       event.preventDefault();
       cancelEditing();
     } else if (event.key === "Enter") {
       event.preventDefault();
-      //Enter calls e.target.blur() instead of calling save() directly, so the save logic lives in one place (onBlur) and never runs twice
       event.currentTarget.blur();
     }
   }

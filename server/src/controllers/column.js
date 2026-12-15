@@ -20,6 +20,7 @@ const renormalizeBoardColumns = async (boardId, movingColumnId) => {
 };
 
 export const createColumn = async (req, res) => {
+  // New columns are appended after the current last column.
   const lastColumn = await Column.findOne({ board: req.board._id }).sort(
     "-position",
   );
@@ -54,6 +55,7 @@ export const renameColumn = async (req, res) => {
 };
 
 export const deleteColumn = async (req, res) => {
+  // A column deletion also removes cards owned only by that column.
   const column = await Column.findOneAndDelete({
     _id: req.params.columnId,
     board: req.board._id,
@@ -131,6 +133,8 @@ export const reorderColumn = async (req, res) => {
 };
 
 export const createCard = async (req, res) => {
+  // Populate the creator response so the client can render its name/avatar
+  // without a second user request.
   const column = await Column.findOne({
     _id: req.params.columnId,
     board: req.board._id,

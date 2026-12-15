@@ -12,6 +12,8 @@ import { useAuthStore } from "./store/authStore";
 
 export default function App() {
   useEffect(() => {
+    // Session restoration runs once on app startup. The refresh cookie is
+    // the only credential available before the access token is restored.
     async function restoreSession() {
       try {
         const { data } = await axios.post("/api/auth/refresh");
@@ -26,6 +28,8 @@ export default function App() {
   }, []);
 
   return (
+    // Public and protected route groups keep auth behavior separate.
+    // A protected route can only render after the auth store is initialized.
     <Routes>
       <Route element={<PublicRoutes />}>
         <Route path="/login" element={<Login />} />

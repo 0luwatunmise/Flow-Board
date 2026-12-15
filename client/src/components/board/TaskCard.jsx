@@ -13,6 +13,8 @@ export default function TaskCard({
   boardId,
   columnId,
 }) {
+  // Cards arrive from the API with createdBy already populated. This
+  // component can therefore read the creator name and avatar immediately.
   const deleteCard = useDeleteCard(teamId, boardId, columnId, card._id);
   const updateCard = useUpdateCard(teamId, boardId, columnId, card._id);
   const currentUserId = useAuthStore((state) => state.user?.userId);
@@ -39,6 +41,7 @@ export default function TaskCard({
   }
 
   function saveDescription() {
+    // The unchanged/empty cases cancel editing without sending a request.
     const cardDescription = description.trim();
 
     if (!cardDescription || cardDescription === card.description) {

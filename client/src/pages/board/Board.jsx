@@ -13,6 +13,8 @@ import "./Board.css";
 
 export default function Board() {
   const { teamId, boardId } = useParams();
+  // Page-level modal state stays here because the modals affect board actions
+  // rendered at this level.
   const [showDeleteBoardModal, setShowDeleteBoardModal] = useState(false);
   const [showAddColumnModal, setShowAddColumnModal] = useState(false);
 

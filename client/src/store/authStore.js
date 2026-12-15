@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+// Zustand is the app-wide source of truth for the access token and user.
 export const useAuthStore = create((set) => ({
   user: null,
   token: null,

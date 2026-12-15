@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 import { UnauthorisedError } from "../errors/errors.js";
 
 const authMiddleware = (req, res, next) => {
+  // Access tokens are verified on every protected API request.
   const [scheme, token] = req.headers.authorization?.split(" ") ?? [];
 
   if (scheme !== "Bearer" || !token) {

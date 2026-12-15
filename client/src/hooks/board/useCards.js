@@ -7,6 +7,8 @@ export function useCards(teamId, boardId, columnId) {
   const userId = useAuthStore((state) => state.user?.userId);
 
   const query = useQuery({
+    // The complete board hierarchy lives in the query key. Invalidating a
+    // card key refreshes only the affected column.
     queryKey: queryKeys.cards(userId, teamId, boardId, columnId),
     queryFn: async () => {
       const { data } = await api.get(

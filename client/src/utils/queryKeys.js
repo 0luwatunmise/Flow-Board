@@ -1,4 +1,5 @@
 export const queryKeys = {
+  // Query keys mirror the data hierarchy: teams -> boards -> columns -> cards.
   teams: (userId) => ["teams", userId],
   boards: (userId, teamId) => [...queryKeys.teams(userId), "boards", teamId],
   board: (userId, teamId, boardId) => [

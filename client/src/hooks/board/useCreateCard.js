@@ -9,6 +9,7 @@ export function useCreateCard(teamId, boardId, columnId) {
 
   return useMutation({
     mutationFn: async (description) => {
+      // The column route creates the card and assigns its end position.
       const { data } = await api.post(
         `/teams/${teamId}/boards/${boardId}/columns/${columnId}/cards`,
         { description },

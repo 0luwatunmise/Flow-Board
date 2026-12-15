@@ -9,6 +9,7 @@ import {
 } from "../errors/errors.js";
 
 const formatAuthUser = (user) => ({
+  // Only send the public user shape; password hashes never leave the API.
   userId: user._id,
   name: user.name,
   email: user.email,
@@ -40,6 +41,8 @@ export const loginUser = async (req, res) => {
   const accessToken = user.createAccessToken();
   const refreshToken = user.createRefreshToken();
 
+  // The refresh token is HTTP-only; only the short-lived access token is
+  // returned to browser JavaScript.
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

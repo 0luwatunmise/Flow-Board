@@ -3,6 +3,8 @@ import Team from "../models/Team.js";
 
 const requireTeamRole = (...allowedRoles) => {
   return async (req, res, next) => {
+    // Team membership is also the authorization boundary for nested board,
+    // column, and card routes.
     const team = await Team.findById(req.params.teamId);
 
     if (!team) {

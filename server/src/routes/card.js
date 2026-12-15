@@ -14,6 +14,7 @@ import {
 
 const router = express.Router({ mergeParams: true });
 
+// Card routes inherit team membership and board loading for every operation.
 router.use(
   requireTeamRole("owner", "admin", "member"),
   loadBoard,

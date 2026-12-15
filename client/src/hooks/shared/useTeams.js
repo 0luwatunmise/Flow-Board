@@ -4,6 +4,7 @@ import { useAuthStore } from "../../store/authStore";
 import { queryKeys } from "../../utils/queryKeys";
 
 export function useTeams() {
+  // The user id is part of the key so team data cannot leak between sessions.
   const userId = useAuthStore((state) => state.user?.userId);
 
   const query = useQuery({
