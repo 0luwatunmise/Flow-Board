@@ -17,6 +17,7 @@ export function useRenameColumn(teamId, boardId, columnId) {
     },
     onSuccess: () => {
       const userId = useAuthStore.getState().user?.userId;
+      // Renaming refreshes the team summary timestamp and current columns.
       queryClient.invalidateQueries({
         queryKey: queryKeys.boards(userId, teamId),
       });

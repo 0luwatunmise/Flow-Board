@@ -4,6 +4,7 @@ import Card from "../models/Card.js";
 import Column from "../models/Column.js";
 import Board from "../models/Board.js";
 
+// Card and card-order changes update the board timestamp for team summaries.
 const touchBoard = (boardId) =>
   Board.updateOne({ _id: boardId }, { $set: { updatedAt: new Date() } });
 

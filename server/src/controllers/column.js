@@ -4,6 +4,8 @@ import Card from "../models/Card.js";
 import Column from "../models/Column.js";
 import Board from "../models/Board.js";
 
+// Content mutations touch the board timestamp so team board cards reflect
+// the latest column/card activity.
 const touchBoard = (boardId) =>
   Board.updateOne({ _id: boardId }, { $set: { updatedAt: new Date() } });
 

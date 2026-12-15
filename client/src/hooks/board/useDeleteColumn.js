@@ -15,6 +15,7 @@ export function useDeleteColumn(teamId, boardId, columnId) {
     },
     onSuccess: () => {
       const userId = useAuthStore.getState().user?.userId;
+      // Deleting cascades to cards, so refresh both affected board caches.
       queryClient.invalidateQueries({
         queryKey: queryKeys.boards(userId, teamId),
       });

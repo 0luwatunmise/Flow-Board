@@ -14,6 +14,7 @@ export function useDeleteCard(teamId, boardId, columnId, cardId) {
     onSuccess: () => {
       // Delete mutations invalidate the same card key used by useCards.
       const userId = useAuthStore.getState().user?.userId;
+      // Refresh the team summary because the board timestamp changed.
       queryClient.invalidateQueries({
         queryKey: queryKeys.boards(userId, teamId),
       });
