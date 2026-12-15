@@ -19,6 +19,9 @@ export function useCreateColumn(teamId, boardId) {
     onSuccess: () => {
       const userId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({
+        queryKey: queryKeys.boards(userId, teamId),
+      });
+      queryClient.invalidateQueries({
         queryKey: queryKeys.columns(userId, teamId, boardId),
       });
       toast.success("Column created");

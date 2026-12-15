@@ -2,6 +2,10 @@ import { StatusCodes } from "http-status-codes";
 import { BadRequestError, NotFoundError } from "../errors/errors.js";
 import Card from "../models/Card.js";
 import Column from "../models/Column.js";
+import Board from "../models/Board.js";
+
+const touchBoard = (boardId) =>
+  Board.updateOne({ _id: boardId }, { $set: { updatedAt: new Date() } });
 
 const renormalizeBoardColumns = async (boardId, movingColumnId) => {
   const columns = await Column.find({
@@ -30,6 +34,7 @@ export const createColumn = async (req, res) => {
     board: req.board._id,
     position: lastColumn ? lastColumn.position + 1000 : 1000,
   });
+  await touchBoard(req.board._id);
 
   res.status(StatusCodes.CREATED).json({ column });
 };
@@ -50,6 +55,7 @@ export const renameColumn = async (req, res) => {
   if (!column) {
     throw new NotFoundError("Column not found");
   }
+  await touchBoard(req.board._id);
 
   res.status(StatusCodes.OK).json({ column });
 };
@@ -66,6 +72,7 @@ export const deleteColumn = async (req, res) => {
   }
 
   await Card.deleteMany({ column: column._id });
+  await touchBoard(req.board._id);
 
   res.status(StatusCodes.NO_CONTENT).end();
 };
@@ -129,6 +136,7 @@ export const reorderColumn = async (req, res) => {
 
   column.position = position;
   await column.save();
+  await touchBoard(req.board._id);
   res.status(StatusCodes.OK).json({ column });
 };
 
@@ -154,6 +162,7 @@ export const createCard = async (req, res) => {
     createdBy: req.user.id,
   });
 
+  await touchBoard(req.board._id);
   await card.populate("createdBy", "name");
   res.status(StatusCodes.CREATED).json({ card });
 };

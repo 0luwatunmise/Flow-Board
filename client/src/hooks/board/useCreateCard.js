@@ -19,6 +19,9 @@ export function useCreateCard(teamId, boardId, columnId) {
     onSuccess: () => {
       const userId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({
+        queryKey: queryKeys.boards(userId, teamId),
+      });
+      queryClient.invalidateQueries({
         queryKey: queryKeys.cards(userId, teamId, boardId, columnId),
       });
       toast.success("Card created");

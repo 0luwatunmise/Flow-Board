@@ -7,12 +7,7 @@ import { useAuthStore } from "../../store/authStore";
 import getInitials from "../../utils/initials";
 import "./TaskCard.css";
 
-export default function TaskCard({
-  card,
-  teamId,
-  boardId,
-  columnId,
-}) {
+export default function TaskCard({ card, teamId, boardId, columnId }) {
   // Cards arrive from the API with createdBy already populated. This
   // component can therefore read the creator name and avatar immediately.
   const deleteCard = useDeleteCard(teamId, boardId, columnId, card._id);
@@ -21,8 +16,7 @@ export default function TaskCard({
   const creatorName = card.createdBy.name;
   const [isEditing, setIsEditing] = useState(false);
   const [description, setDescription] = useState(card.description);
-  const isCurrentUser =
-    String(card.createdBy._id) === String(currentUserId);
+  const isCurrentUser = String(card.createdBy._id) === String(currentUserId);
   const createdDate = card.createdAt
     ? dayjs(card.createdAt).format("MMM D")
     : null;
@@ -64,7 +58,7 @@ export default function TaskCard({
     if (event.key === "Escape") {
       event.preventDefault();
       cancelEditing();
-    } else if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+    } else if (event.key === "Enter") {
       event.preventDefault();
       event.currentTarget.blur();
     }
@@ -106,7 +100,7 @@ export default function TaskCard({
           disabled={deleteCard.isPending}
           title="Delete card"
         >
-          <Trash2 size={16} />
+          <Trash2 size={15} />
         </button>
       </div>
       <div className="task-card-meta">

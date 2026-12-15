@@ -15,6 +15,9 @@ export function useDeleteCard(teamId, boardId, columnId, cardId) {
       // Delete mutations invalidate the same card key used by useCards.
       const userId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({
+        queryKey: queryKeys.boards(userId, teamId),
+      });
+      queryClient.invalidateQueries({
         queryKey: queryKeys.cards(userId, teamId, boardId, columnId),
       });
       toast.success("Card deleted");

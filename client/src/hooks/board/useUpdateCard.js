@@ -19,6 +19,9 @@ export function useUpdateCard(teamId, boardId, columnId, cardId) {
       // Refresh the list instead of manually merging nested card state.
       const userId = useAuthStore.getState().user?.userId;
       queryClient.invalidateQueries({
+        queryKey: queryKeys.boards(userId, teamId),
+      });
+      queryClient.invalidateQueries({
         queryKey: queryKeys.cards(userId, teamId, boardId, columnId),
       });
       toast.success("Card updated");
