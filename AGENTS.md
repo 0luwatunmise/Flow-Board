@@ -19,6 +19,8 @@ The server's `npm test` script is a placeholder and exits with an error; do not 
 
 Use ES module `import`/`export` syntax. Follow surrounding naming: `.js` for server modules, `.jsx` for React components, PascalCase components/models, camelCase functions/variables, and hyphenated CSS classes. Keep dependencies in the client or server manifest and update lockfiles with them. Use TanStack Query for server-backed client data. Use the shared query keys in `client/src/utils/queryKeys.js`; keep query and cache-update keys consistent and preserve their hierarchy rather than introducing per-hook key factories. Use Zustand selectors directly with `useAuthStore` for reactive store data in components and pages. Use `useAuthStore.getState()` for imperative reads and actions that should not subscribe the component or cause rerenders, including in event handlers and mutation callbacks. Order Express middleware as parsers, routes, not-found handler, then error handler; forward errors and preserve `(err, req, res, next)`.
 
+Reusable server utilities belong in `server/src/utils/`; controllers should import helpers for board timestamp updates, position renormalization, and API response formatting. Keep controller functions focused on request/response orchestration.
+
 Board components use adjacent component styles: `ColumnCard.css` and `TaskCard.css`. Card descriptions are edited inline by activating the displayed description; cards use `useCreateCard`, `useCards`, `useUpdateCard`, and `useDeleteCard` for server-backed behavior. Use Day.js for card date formatting.
 
 ## Testing Guidelines

@@ -97,7 +97,8 @@ Flow-Board/
 │       ├── middleware/    # Authentication, authorization, and validation
 │       ├── models/        # Mongoose models
 │       ├── routes/        # Express routes
-│       └── schemas/       # Zod request schemas
+│       ├── schemas/       # Zod request schemas
+│       └── utils/         # Shared formatting and board/card helpers
 ├── AGENTS.md
 └── README.md
 ```

@@ -7,13 +7,7 @@ import {
   NotFoundError,
   UnauthorisedError,
 } from "../errors/errors.js";
-
-const formatAuthUser = (user) => ({
-  // Only send the public user shape; password hashes never leave the API.
-  userId: user._id,
-  name: user.name,
-  email: user.email,
-});
+import formatAuthUser from "../utils/formatAuthUser.js";
 
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
