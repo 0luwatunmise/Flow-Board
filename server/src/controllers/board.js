@@ -3,6 +3,7 @@ import { NotFoundError } from "../errors/errors.js";
 import Board from "../models/Board.js";
 import Card from "../models/Card.js";
 import Column from "../models/Column.js";
+import touchTeam from "../utils/touchTeam.js";
 
 export const createBoard = async (req, res) => {
   const board = await Board.create({
@@ -10,6 +11,7 @@ export const createBoard = async (req, res) => {
     team: req.params.teamId,
     createdBy: req.user.id,
   });
+  await touchTeam(req.params.teamId);
 
   res.status(StatusCodes.CREATED).json({ board });
 };
@@ -46,6 +48,7 @@ export const deleteBoard = async (req, res) => {
   await Card.deleteMany({ board: board._id });
   await Column.deleteMany({ board: board._id });
   await board.deleteOne();
+  await touchTeam(req.params.teamId);
 
   res.status(StatusCodes.NO_CONTENT).end();
 };

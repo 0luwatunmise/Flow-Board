@@ -18,7 +18,10 @@ export function useCreateCard(teamId, boardId, columnId) {
     },
     onSuccess: () => {
       const userId = useAuthStore.getState().user?.userId;
-      // Refresh the team board summary and only the column's card list.
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.teams(userId),
+      });
+      // Refresh dashboard/team activity, the team board summary, and cards.
       queryClient.invalidateQueries({
         queryKey: queryKeys.boards(userId, teamId),
       });

@@ -18,8 +18,11 @@ export function useCreateColumn(teamId, boardId) {
     },
     onSuccess: () => {
       const userId = useAuthStore.getState().user?.userId;
-      // Board content changed, so refresh both the team board summary and
-      // the board's column list.
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.teams(userId),
+      });
+      // Board content changed, so refresh the dashboard team summary,
+      // team board summary, and the board's column list.
       queryClient.invalidateQueries({
         queryKey: queryKeys.boards(userId, teamId),
       });

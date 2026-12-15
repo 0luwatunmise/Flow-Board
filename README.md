@@ -14,6 +14,7 @@ Flow Board is a JavaScript MERN application for organizing work with teams, boar
 - Card descriptions support inline editing by clicking or keyboard-focusing the description
 - Card creation dates are formatted with Day.js
 - Board, column, and card changes refresh the team board-card update time
+- Board, column, and card changes refresh the team activity shown on the dashboard
 - Board, column, and card API endpoints, including card movement
 - Request validation with Zod and MongoDB persistence with Mongoose
 - Client data fetching and caching with TanStack Query

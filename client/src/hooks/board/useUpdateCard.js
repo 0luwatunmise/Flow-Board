@@ -18,7 +18,11 @@ export function useUpdateCard(teamId, boardId, columnId, cardId) {
     onSuccess: () => {
       // Refresh the list instead of manually merging nested card state.
       const userId = useAuthStore.getState().user?.userId;
-      // Board content changed, so both the team summary and card list refresh.
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.teams(userId),
+      });
+      // Board content changed, so refresh dashboard/team activity, the team
+      // board summary, and the affected card list.
       queryClient.invalidateQueries({
         queryKey: queryKeys.boards(userId, teamId),
       });

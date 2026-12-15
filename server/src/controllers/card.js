@@ -3,6 +3,7 @@ import { BadRequestError, NotFoundError } from "../errors/errors.js";
 import Card from "../models/Card.js";
 import Column from "../models/Column.js";
 import touchBoard from "../utils/touchBoard.js";
+import touchTeam from "../utils/touchTeam.js";
 import renormalizeColumnCards from "../utils/renormalizeColumnCards.js";
 
 export const updateCard = async (req, res) => {
@@ -17,6 +18,7 @@ export const updateCard = async (req, res) => {
   if (!card) throw new NotFoundError("Card not found");
   await card.populate("createdBy", "name");
   await touchBoard(req.board._id);
+  await touchTeam(req.team._id);
   res.status(StatusCodes.OK).json({ card });
 };
 
@@ -27,6 +29,7 @@ export const deleteCard = async (req, res) => {
   });
   if (!card) throw new NotFoundError("Card not found");
   await touchBoard(req.board._id);
+  await touchTeam(req.team._id);
   res.status(StatusCodes.NO_CONTENT).end();
 };
 
@@ -121,6 +124,7 @@ export const moveCard = async (req, res) => {
   card.position = position;
   await card.save();
   await touchBoard(req.board._id);
+  await touchTeam(req.team._id);
 
   res.status(StatusCodes.OK).json({ card });
 };
