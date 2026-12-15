@@ -9,9 +9,9 @@ import connectDB from "./config/db.js";
 import errorHandler from "./middleware/error-handler.js";
 import authMiddleware from "./middleware/authMiddleware.js";
 import authRouter from "./routes/auth.js";
-import teamRouter from "./routes/team.js" 
-import boardRouter from './routes/board.js'
-import columnRouter from './routes/column.js'
+import teamRouter from "./routes/team.js";
+import boardRouter from "./routes/board.js";
+import columnRouter from "./routes/column.js";
 import cardRouter from "./routes/card.js";
 
 //import { Server } from 'socket.io'
@@ -33,11 +33,14 @@ app.use(cookieParser());
 // Auth routes handle login/registration/refresh; all other resource routes
 // pass through authMiddleware before their team/board authorization layers.
 app.use("/api/auth", authRouter);
-app.use("/api/teams", authMiddleware, teamRouter)
+app.use("/api/teams", authMiddleware, teamRouter);
 app.use("/api/teams/:teamId/boards", authMiddleware, boardRouter);
-app.use("/api/teams/:teamId/boards/:boardId/columns", authMiddleware, columnRouter);
+app.use(
+  "/api/teams/:teamId/boards/:boardId/columns",
+  authMiddleware,
+  columnRouter,
+);
 app.use("/api/teams/:teamId/boards/:boardId/cards", authMiddleware, cardRouter);
-
 
 app.use(errorHandler);
 
