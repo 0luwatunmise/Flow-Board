@@ -95,7 +95,6 @@ export default function ColumnCard({
             <button
               type="button"
               onClick={() => setShowDeleteColumnModal(true)}
-              aria-label="Delete column"
               title="Delete column"
             >
               <Trash2 size={15} />
@@ -108,7 +107,6 @@ export default function ColumnCard({
           <div
             className="board-cards-loading"
             role="status"
-            aria-label="Loading cards"
           >
             <LoaderCircle
               className="board-cards-spinner"

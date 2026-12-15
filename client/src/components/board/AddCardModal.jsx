@@ -32,8 +32,6 @@ export default function AddCardModal({
       <section
         className="modal-dialog"
         role="dialog"
-        aria-modal="true"
-        aria-labelledby="new-card-heading"
       >
         <div className="modal-header">
           <h2 id="new-card-heading">Create a card</h2>

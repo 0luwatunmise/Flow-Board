@@ -28,7 +28,6 @@ export default function DeleteColumnModal({
       <section
         className="modal-dialog delete-column-modal"
         role="dialog"
-        aria-modal="true"
       >
         <p>
           Are you sure you want to delete this column? This will also delete all

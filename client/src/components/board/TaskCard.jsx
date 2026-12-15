@@ -104,7 +104,6 @@ export default function TaskCard({
           type="button"
           onClick={handleDelete}
           disabled={deleteCard.isPending}
-          aria-label="Delete card"
           title="Delete card"
         >
           <Trash2 size={16} />
@@ -123,7 +122,6 @@ export default function TaskCard({
           <span
             className={`task-card-avatar${isCurrentUser ? " is-current" : ""}`}
             title={creatorName}
-            aria-label={`Created by ${creatorName}`}
           >
             {getInitials(creatorName)}
           </span>

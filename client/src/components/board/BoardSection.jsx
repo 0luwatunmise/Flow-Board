@@ -20,7 +20,7 @@ export default function BoardSection({
 
   if (isLoading) {
     return (
-      <section className="board-shell" role="status" aria-label="Loading board">
+      <section className="board-shell" role="status">
         <div className="board-section-loading">
           <LoaderCircle
             className="board-section-spinner"

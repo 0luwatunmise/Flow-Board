@@ -51,7 +51,7 @@ export default function MemberModal({
           <h2>Team member</h2>
         </div>
         <div className="member-modal-profile">
-          <span className="member-modal-avatar" aria-hidden="true">
+          <span className="member-modal-avatar">
             {getInitials(member.name)}
           </span>
           <strong>{member.name}</strong>
