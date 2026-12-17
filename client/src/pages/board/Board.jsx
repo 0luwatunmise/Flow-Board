@@ -9,6 +9,7 @@ import BoardSection from "../../components/board/BoardSection";
 import { useBoard } from "../../hooks/board/useBoard";
 import { useTeams } from "../../hooks/shared/useTeams";
 import { useAuthStore } from "../../store/authStore";
+
 import "./Board.css";
 
 export default function Board() {

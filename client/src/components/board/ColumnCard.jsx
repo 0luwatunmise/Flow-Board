@@ -5,13 +5,17 @@ import { useCards } from "../../hooks/board/useCards";
 import AddCardModal from "./AddCardModal";
 import DeleteColumnModal from "./DeleteColumnModal";
 import TaskCard from "./TaskCard";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import "./ColumnCard.css";
 
 export default function ColumnCard({
+  id,
   column,
   teamId,
   boardId,
   canManageBoard,
+  dragDisabled,
 }) {
   // Each column loads and caches its own cards. The column id is therefore
   // part of the card query key and mutation invalidation key.
@@ -65,8 +69,25 @@ export default function ColumnCard({
     }
   }
 
+  const { attributes, listeners, setNodeRef, transform, transition } =
+    useSortable({
+      id,
+      disabled: dragDisabled,
+    });
+
+  const style = {
+    transform: CSS.Translate.toString(transform),
+    transition,
+  };
+
   return (
-    <section className="board-column">
+    <section
+      ref={setNodeRef}
+      {...attributes}
+      {...listeners}
+      style={style}
+      className="board-column"
+    >
       <div className="board-column-heading">
         {isEditing ? (
           <input
@@ -104,10 +125,7 @@ export default function ColumnCard({
       </div>
       <div className="board-card-list">
         {areCardsLoading ? (
-          <div
-            className="board-cards-loading"
-            role="status"
-          >
+          <div className="board-cards-loading" role="status">
             <LoaderCircle
               className="board-cards-spinner"
               size={22}
