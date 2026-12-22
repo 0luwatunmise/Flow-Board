@@ -11,11 +11,13 @@ Flow Board is a JavaScript MERN application for organizing work with teams, boar
 - Board creation from team pages
 - Board detail pages with column creation, inline column renaming, and column deletion
 - Card creation, description editing, deletion, creator avatars, and card loading states
+- Drag-and-drop column ordering and card reordering/movement across columns
 - Card descriptions support inline editing by clicking or keyboard-focusing the description
 - Card creation dates are formatted with Day.js
 - Board, column, and card changes refresh the team board-card update time
 - Board, column, and card changes refresh the team activity shown on the dashboard
-- Board, column, and card API endpoints, including card movement
+- Board, column, and card API endpoints, including column and card movement
+- Board drag-and-drop behavior is implemented with dnd-kit
 - Request validation with Zod and MongoDB persistence with Mongoose
 - Client data fetching and caching with TanStack Query
 
