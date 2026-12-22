@@ -47,15 +47,17 @@ export function useMoveColumn(teamId, boardId) {
     },
 
     onSettled: () => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.teams(userId),
-      });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.boards(userId, teamId),
-      });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.columns(userId, teamId, boardId),
-      });
+      return Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.teams(userId),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.boards(userId, teamId),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.columns(userId, teamId, boardId),
+        }),
+      ]);
     },
   });
 }

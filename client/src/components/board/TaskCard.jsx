@@ -9,7 +9,13 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import "./TaskCard.css";
 
-export default function TaskCard({ card, teamId, boardId, columnId }) {
+export default function TaskCard({
+  card,
+  teamId,
+  boardId,
+  columnId,
+  dragDisabled,
+}) {
   const deleteCard = useDeleteCard(teamId, boardId, columnId, card._id);
   const updateCard = useUpdateCard(teamId, boardId, columnId, card._id);
   const currentUserId = useAuthStore((state) => state.user?.userId);
@@ -68,6 +74,7 @@ export default function TaskCard({ card, teamId, boardId, columnId }) {
     useSortable({
       id: card._id,
       data: { type: "card", columnId },
+      disabled: dragDisabled,
     });
 
   const style = {

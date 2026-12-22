@@ -31,9 +31,9 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
   const queryClient = useQueryClient();
   const userId = useAuthStore.getState().user?.userId;
 
-  // Prevent overlapping moves while a column/card request is in flight.
-  const dragDisabled =
-    !canManageBoard || moveColumn.isPending || moveCard.isPending;
+  const columnDragDisabled =
+    !canManageBoard || moveColumn.isPending;
+  const cardDragDisabled = moveColumn.isPending || moveCard.isPending;
 
   // Drag state is ref-backed because hover/crossing updates can happen rapidly
   // and should not trigger a render. Source column is immutable; current
@@ -76,7 +76,16 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
       sourceColId: columnId,
       currentColId: columnId,
       crossed: false,
+      initialIndex: null,
     };
+
+    // Capture the source index once; drag-over can alter cache order while the
+    // card crosses columns.
+    const sourceCards =
+      queryClient.getQueryData(cardsKey(columnId)) ?? [];
+    dragCard.current.initialIndex = sourceCards.findIndex(
+      (card) => card._id === active.id,
+    );
   };
 
   const handleDragOver = ({ active, over }) => {
@@ -179,7 +188,23 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
       }
     }
 
-    if (!crossed && newIndex === oldIndex) return;
+    const initialIndex =
+      sourceColId === targetColId ? drag.initialIndex : null;
+    // A same-column drop at the starting index is a no-op. If drag-over
+    // optimistically crossed columns and returned, refresh caches instead of
+    // sending a move for the card's original position.
+    const returnedToInitialPosition =
+      sourceColId === targetColId &&
+      initialIndex >= 0 &&
+      newIndex === initialIndex;
+
+    if (
+      (!crossed && newIndex === oldIndex) ||
+      returnedToInitialPosition
+    ) {
+      if (crossed) refreshCardLists(sourceColId, targetColId);
+      return;
+    }
 
     // Build the final order of the target column, then read the neighbours.
     const reorderedTargetCards = arrayMove(targetCards, oldIndex, newIndex);
@@ -276,7 +301,8 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
                 teamId={teamId}
                 boardId={boardId}
                 canManageBoard={canManageBoard}
-                dragDisabled={dragDisabled}
+                dragDisabled={columnDragDisabled}
+                cardDragDisabled={cardDragDisabled}
               />
             ))}
           </SortableContext>

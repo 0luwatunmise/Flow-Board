@@ -25,6 +25,7 @@ export default function ColumnCard({
   boardId,
   canManageBoard,
   dragDisabled,
+  cardDragDisabled,
 }) {
   const renameColumn = useRenameColumn(teamId, boardId, column._id);
   const {
@@ -181,6 +182,7 @@ export default function ColumnCard({
                 teamId={teamId}
                 boardId={boardId}
                 columnId={column._id}
+                dragDisabled={cardDragDisabled}
               />
             ))
           )}
