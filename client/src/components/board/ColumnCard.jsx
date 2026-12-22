@@ -1,24 +1,31 @@
 import { useState } from "react";
-import { LoaderCircle, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  GripVertical,
+  LoaderCircle,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { useRenameColumn } from "../../hooks/board/useRenameColumn";
 import { useCards } from "../../hooks/board/useCards";
 import AddCardModal from "./AddCardModal";
 import DeleteColumnModal from "./DeleteColumnModal";
 import TaskCard from "./TaskCard";
-import { useSortable } from "@dnd-kit/sortable";
+import {
+  SortableContext,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import "./ColumnCard.css";
 
 export default function ColumnCard({
-  id,
   column,
   teamId,
   boardId,
   canManageBoard,
   dragDisabled,
 }) {
-  // Each column loads and caches its own cards. The column id is therefore
-  // part of the card query key and mutation invalidation key.
   const renameColumn = useRenameColumn(teamId, boardId, column._id);
   const {
     cards,
@@ -69,11 +76,18 @@ export default function ColumnCard({
     }
   }
 
-  const { attributes, listeners, setNodeRef, transform, transition } =
-    useSortable({
-      id,
-      disabled: dragDisabled,
-    });
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+  } = useSortable({
+    id: column._id,
+    data: { type: "column", columnId: column._id },
+    disabled: dragDisabled,
+  });
 
   const style = {
     transform: CSS.Translate.toString(transform),
@@ -83,12 +97,23 @@ export default function ColumnCard({
   return (
     <section
       ref={setNodeRef}
-      {...attributes}
-      {...listeners}
       style={style}
       className="board-column"
     >
       <div className="board-column-heading">
+        {canManageBoard && (
+          <button
+            ref={setActivatorNodeRef}
+            type="button"
+            className="board-column-drag-handle"
+            title="Drag column"
+            disabled={dragDisabled}
+            {...attributes}
+            {...listeners}
+          >
+            <GripVertical size={16} />
+          </button>
+        )}
         {isEditing ? (
           <input
             className="board-column-name-input"
@@ -123,45 +148,52 @@ export default function ColumnCard({
           </>
         )}
       </div>
-      <div className="board-card-list">
-        {areCardsLoading ? (
-          <div className="board-cards-loading" role="status">
-            <LoaderCircle
-              className="board-cards-spinner"
-              size={22}
-              strokeWidth={2}
-            />
-          </div>
-        ) : areCardsError ? (
-          <div className="board-cards-error" role="alert">
-            <p>Unable to load cards.</p>
-            <button
-              type="button"
-              onClick={() => refetchCards()}
-              disabled={areCardsFetching}
-            >
-              {areCardsFetching ? "Retrying…" : "Retry"}
-            </button>
-          </div>
-        ) : (
-          cards.map((card) => (
-            <TaskCard
-              key={card._id}
-              card={card}
-              teamId={teamId}
-              boardId={boardId}
-              columnId={column._id}
-            />
-          ))
-        )}
-        <button
-          className="board-add-card"
-          type="button"
-          onClick={() => setShowAddCardModal(true)}
-        >
-          <Plus size={20} /> Add card
-        </button>
-      </div>
+
+      <SortableContext
+        items={cards.map((card) => card._id)}
+        strategy={verticalListSortingStrategy}
+      >
+        <div className="board-card-list">
+          {areCardsLoading ? (
+            <div className="board-cards-loading" role="status">
+              <LoaderCircle
+                className="board-cards-spinner"
+                size={22}
+                strokeWidth={2}
+              />
+            </div>
+          ) : areCardsError ? (
+            <div className="board-cards-error" role="alert">
+              <p>Unable to load cards.</p>
+              <button
+                type="button"
+                onClick={() => refetchCards()}
+                disabled={areCardsFetching}
+              >
+                {areCardsFetching ? "Retrying…" : "Retry"}
+              </button>
+            </div>
+          ) : (
+            cards.map((card) => (
+              <TaskCard
+                key={card._id}
+                card={card}
+                teamId={teamId}
+                boardId={boardId}
+                columnId={column._id}
+              />
+            ))
+          )}
+          <button
+            className="board-add-card"
+            type="button"
+            onClick={() => setShowAddCardModal(true)}
+          >
+            <Plus size={20} /> Add card
+          </button>
+        </div>
+      </SortableContext>
+
       {showAddCardModal && (
         <AddCardModal
           teamId={teamId}

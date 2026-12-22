@@ -1,6 +1,9 @@
 import { LoaderCircle } from "lucide-react";
+import { useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useColumns } from "../../hooks/board/useColumns";
 import { useMoveColumn } from "../../hooks/board/useMoveColumn";
+import { useMoveCard } from "../../hooks/board/useMoveCard";
 import ColumnCard from "./ColumnCard";
 import { DndContext, closestCorners } from "@dnd-kit/core";
 import {
@@ -8,38 +11,207 @@ import {
   horizontalListSortingStrategy,
   SortableContext,
 } from "@dnd-kit/sortable";
+import { useAuthStore } from "../../store/authStore";
+import { queryKeys } from "../../utils/queryKeys";
 import "./BoardSection.css";
 
+// Card lists are separate TanStack Query caches. Drag-over moves cards between
+// those caches for live cross-column feedback; drag-end persists the final
+// position. Cancelled or unsaved drags invalidate affected lists to restore
+// server state.
+
 export default function BoardSection({ teamId, boardId, canManageBoard }) {
-  // BoardSection owns column loading and rendering, keeping Board.jsx focused
-  // on page identity, header actions, and board-level modals.
   const { columns, isLoading, isError, isFetching, refetch } = useColumns(
     teamId,
     boardId,
   );
 
   const moveColumn = useMoveColumn(teamId, boardId);
-  const dragDisabled = !canManageBoard || moveColumn.isPending;
+  const moveCard = useMoveCard(teamId, boardId);
+  const queryClient = useQueryClient();
+  const userId = useAuthStore.getState().user?.userId;
 
-  const handleDragEnd = (event) => {
-    const { active, over } = event;
+  // Prevent overlapping moves while a column/card request is in flight.
+  const dragDisabled =
+    !canManageBoard || moveColumn.isPending || moveCard.isPending;
 
+  // Drag state is ref-backed because hover/crossing updates can happen rapidly
+  // and should not trigger a render. Source column is immutable; current
+  // column and crossed track optimistic cache edits.
+  const dragCard = useRef(null);
+
+  const cardsKey = (colId) => queryKeys.cards(userId, teamId, boardId, colId);
+
+  const refreshCardLists = (...colIds) => {
+    [...new Set(colIds)].forEach((colId) =>
+      queryClient.invalidateQueries({ queryKey: cardsKey(colId) }),
+    );
+  };
+
+  // Filter mixed column/card targets by active type. This prevents nested cards
+  // from competing with column drags and gives card drags a column fallback.
+  const boardCollisionDetection = (args) => {
+    const activeType = args.active.data.current?.type;
+    const targetTypes =
+      activeType === "column"
+        ? ["column"] // a column can only be dropped on other columns
+        : activeType === "card"
+          ? ["card", "column"] // a card can land on a card or an empty column
+          : [];
+    const containers = args.droppableContainers.filter((container) =>
+      targetTypes.includes(container.data.current?.type),
+    );
+
+    return closestCorners({
+      ...args,
+      droppableContainers: containers,
+    });
+  };
+
+  const handleDragStart = ({ active }) => {
+    if (active.data.current?.type !== "card") return;
+
+    const columnId = active.data.current.columnId;
+    dragCard.current = {
+      sourceColId: columnId,
+      currentColId: columnId,
+      crossed: false,
+    };
+  };
+
+  const handleDragOver = ({ active, over }) => {
+    if (!over || active.data.current?.type !== "card" || !dragCard.current) {
+      return;
+    }
+
+    const overType = over.data.current?.type;
+    const targetColId =
+      overType === "card"
+        ? over.data.current.columnId
+        : overType === "column"
+          ? over.id
+          : null;
+    if (!targetColId) return;
+
+    const sourceColId = dragCard.current.currentColId;
+
+    if (sourceColId === targetColId) return;
+
+    const sourceKey = cardsKey(sourceColId);
+    const targetKey = cardsKey(targetColId);
+    const sourceCards = queryClient.getQueryData(sourceKey) ?? [];
+    const targetCards = queryClient.getQueryData(targetKey) ?? [];
+
+    const movedCard = sourceCards.find((card) => card._id === active.id);
+    if (!movedCard) return;
+
+    queryClient.setQueryData(
+      sourceKey,
+      sourceCards.filter((card) => card._id !== active.id),
+    );
+
+    const overIndex =
+      overType === "card"
+        ? targetCards.findIndex((card) => card._id === over.id)
+        : targetCards.length;
+    const insertIndex = overIndex < 0 ? targetCards.length : overIndex;
+    const nextTargetCards = [...targetCards];
+    nextTargetCards.splice(insertIndex, 0, movedCard);
+    queryClient.setQueryData(targetKey, nextTargetCards);
+
+    dragCard.current.currentColId = targetColId;
+    dragCard.current.crossed = true;
+  };
+
+  const handleColumnDragEnd = ({ active, over }) => {
     if (!over || active.id === over.id) return;
 
+    const overColumnId =
+      over.data.current?.type === "column"
+        ? over.id
+        : over.data.current?.type === "card"
+          ? over.data.current.columnId
+          : null;
+    if (!overColumnId) return;
+
     const oldIndex = columns.findIndex((column) => column._id === active.id);
-    const newIndex = columns.findIndex((column) => column._id === over.id);
+    const newIndex = columns.findIndex((column) => column._id === overColumnId);
     if (oldIndex < 0 || newIndex < 0) return;
 
+    // Derive API neighbours from the resulting local order.
     const reorderedColumns = arrayMove(columns, oldIndex, newIndex);
 
-    // The move API identifies the destination by the columns adjacent to the
-    // moved column in the resulting order.
     moveColumn.mutate({
       columnId: active.id,
-      prevColId: reorderedColumns[newIndex - 1]?._id ?? null,
-      nextColId: reorderedColumns[newIndex + 1]?._id ?? null,
+      prevColId: reorderedColumns[newIndex - 1]?._id ?? null, // null = first
+      nextColId: reorderedColumns[newIndex + 1]?._id ?? null, // null = last
       reorderedColumns,
     });
+  };
+
+  const handleCardDragEnd = ({ active, over }) => {
+    const drag = dragCard.current;
+    dragCard.current = null;
+    if (!drag) return;
+
+    const { sourceColId, currentColId: targetColId, crossed } = drag;
+
+    if (!over) {
+      if (crossed) refreshCardLists(sourceColId, targetColId);
+      return;
+    }
+
+    const sourceCards = queryClient.getQueryData(cardsKey(sourceColId)) ?? [];
+    const targetCards = queryClient.getQueryData(cardsKey(targetColId)) ?? [];
+
+    const oldIndex = targetCards.findIndex((card) => card._id === active.id);
+    if (oldIndex < 0) return;
+
+    // Resolve the final target index, with the dragged card/column itself
+    // preserving the optimistic position established during drag-over.
+    let newIndex = oldIndex;
+    if (over.id !== active.id) {
+      if (over.data.current?.type === "card") {
+        const overIndex = targetCards.findIndex((card) => card._id === over.id);
+        if (overIndex >= 0) newIndex = overIndex;
+      } else {
+        newIndex = targetCards.length - 1;
+      }
+    }
+
+    if (!crossed && newIndex === oldIndex) return;
+
+    // Build the final order of the target column, then read the neighbours.
+    const reorderedTargetCards = arrayMove(targetCards, oldIndex, newIndex);
+    const sameColumn = sourceColId === targetColId;
+
+    moveCard.mutate({
+      cardId: active.id,
+      sourceColId,
+      targetColId,
+      prevCardId: reorderedTargetCards[newIndex - 1]?._id ?? null,
+      nextCardId: reorderedTargetCards[newIndex + 1]?._id ?? null,
+      reorderedSourceCards: sameColumn ? reorderedTargetCards : sourceCards,
+      reorderedTargetCards,
+    });
+  };
+
+  const handleDragEnd = (event) => {
+    const type = event.active.data.current?.type;
+
+    if (type === "column") {
+      handleColumnDragEnd(event);
+    } else if (type === "card") {
+      handleCardDragEnd(event);
+    }
+  };
+
+  const handleDragCancel = () => {
+    const drag = dragCard.current;
+    dragCard.current = null;
+    if (drag?.crossed) {
+      refreshCardLists(drag.sourceColId, drag.currentColId);
+    }
   };
 
   if (isLoading) {
@@ -83,9 +255,16 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
   }
 
   return (
-    <DndContext collisionDetection={closestCorners} onDragEnd={handleDragEnd}>
+    <DndContext
+      collisionDetection={boardCollisionDetection}
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
+    >
       <section className="board-shell">
         <div className="board-columns">
+          {/* dnd-kit sortable ids map to Mongo `_id` values. */}
           <SortableContext
             items={columns.map((column) => column._id)}
             strategy={horizontalListSortingStrategy}
@@ -93,7 +272,6 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
             {columns.map((column) => (
               <ColumnCard
                 key={column._id}
-                id={column._id}
                 column={column}
                 teamId={teamId}
                 boardId={boardId}

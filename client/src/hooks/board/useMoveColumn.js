@@ -18,15 +18,12 @@ export function useMoveColumn(teamId, boardId) {
     },
 
     onMutate: async ({ reorderedColumns }) => {
-      // Prevent an in-flight refetch from overwriting the optimistic order.
       await queryClient.cancelQueries({
         queryKey: queryKeys.columns(userId, teamId, boardId),
       });
-      // Snapshot the previous order so we can roll back if the mutation fails.
       const previous = queryClient.getQueryData(
         queryKeys.columns(userId, teamId, boardId),
       );
-      // Keep the board responsive while the move request is in progress.
       queryClient.setQueryData(
         queryKeys.columns(userId, teamId, boardId),
         reorderedColumns,
@@ -39,7 +36,6 @@ export function useMoveColumn(teamId, boardId) {
     },
 
     onError: (error, _variables, context) => {
-      // Restore the server-confirmed order if the move fails.
       queryClient.setQueryData(
         queryKeys.columns(userId, teamId, boardId),
         context?.previous,
@@ -51,7 +47,6 @@ export function useMoveColumn(teamId, boardId) {
     },
 
     onSettled: () => {
-      // Synchronize the optimistic update with the server order.
       queryClient.invalidateQueries({
         queryKey: queryKeys.teams(userId),
       });

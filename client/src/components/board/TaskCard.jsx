@@ -5,11 +5,11 @@ import { useDeleteCard } from "../../hooks/board/useDeleteCard";
 import { useUpdateCard } from "../../hooks/board/useUpdateCard";
 import { useAuthStore } from "../../store/authStore";
 import getInitials from "../../utils/initials";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import "./TaskCard.css";
 
 export default function TaskCard({ card, teamId, boardId, columnId }) {
-  // Cards arrive from the API with createdBy already populated. This
-  // component can therefore read the creator name and avatar immediately.
   const deleteCard = useDeleteCard(teamId, boardId, columnId, card._id);
   const updateCard = useUpdateCard(teamId, boardId, columnId, card._id);
   const currentUserId = useAuthStore((state) => state.user?.userId);
@@ -64,8 +64,25 @@ export default function TaskCard({ card, teamId, boardId, columnId }) {
     }
   }
 
+  const { attributes, listeners, setNodeRef, transform, transition } =
+    useSortable({
+      id: card._id,
+      data: { type: "card", columnId },
+    });
+
+  const style = {
+    transform: CSS.Translate.toString(transform),
+    transition,
+  };
+
   return (
-    <article className="task-card">
+    <article
+      ref={setNodeRef}
+      {...attributes}
+      {...listeners}
+      style={style}
+      className="task-card"
+    >
       <div className="task-card-title-row">
         {isEditing ? (
           <textarea

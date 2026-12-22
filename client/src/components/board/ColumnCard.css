@@ -17,6 +17,31 @@
   margin-bottom: 12px;
 }
 
+.board-column-drag-handle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #86868b;
+  cursor: grab;
+  touch-action: none;
+}
+
+.board-column-drag-handle:active {
+  cursor: grabbing;
+}
+
+.board-column-drag-handle:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
 .board-column-heading h2 {
   overflow: hidden;
   margin: 0;
