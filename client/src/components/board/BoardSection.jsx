@@ -31,8 +31,7 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
   const queryClient = useQueryClient();
   const userId = useAuthStore.getState().user?.userId;
 
-  const columnDragDisabled =
-    !canManageBoard || moveColumn.isPending;
+  const columnDragDisabled = !canManageBoard || moveColumn.isPending;
   const cardDragDisabled = moveColumn.isPending || moveCard.isPending;
 
   // Drag state is ref-backed because hover/crossing updates can happen rapidly
@@ -81,8 +80,7 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
 
     // Capture the source index once; drag-over can alter cache order while the
     // card crosses columns.
-    const sourceCards =
-      queryClient.getQueryData(cardsKey(columnId)) ?? [];
+    const sourceCards = queryClient.getQueryData(cardsKey(columnId)) ?? [];
     dragCard.current.initialIndex = sourceCards.findIndex(
       (card) => card._id === active.id,
     );
@@ -102,10 +100,11 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
           : null;
     if (!targetColId) return;
 
+    // If the card is already in the target column, no cache updates are needed.
     const sourceColId = dragCard.current.currentColId;
-
     if (sourceColId === targetColId) return;
 
+    // get the current card lists for the source and target columns, and update them optimistically
     const sourceKey = cardsKey(sourceColId);
     const targetKey = cardsKey(targetColId);
     const sourceCards = queryClient.getQueryData(sourceKey) ?? [];
@@ -124,6 +123,8 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
         ? targetCards.findIndex((card) => card._id === over.id)
         : targetCards.length;
     const insertIndex = overIndex < 0 ? targetCards.length : overIndex;
+
+    // a copy of the target cards with the moved card inserted at the new index
     const nextTargetCards = [...targetCards];
     nextTargetCards.splice(insertIndex, 0, movedCard);
     queryClient.setQueryData(targetKey, nextTargetCards);
@@ -159,6 +160,8 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
   };
 
   const handleCardDragEnd = ({ active, over }) => {
+    // clear the active drag state after copying it into local variables for the mutation.
+    // If the drag was cancelled, the state is used to refresh affected caches.
     const drag = dragCard.current;
     dragCard.current = null;
     if (!drag) return;
@@ -176,7 +179,7 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
     const oldIndex = targetCards.findIndex((card) => card._id === active.id);
     if (oldIndex < 0) return;
 
-    // Resolve the final target index, with the dragged card/column itself
+    // Resolve the final target index, with the dragged card itself
     // preserving the optimistic position established during drag-over.
     let newIndex = oldIndex;
     if (over.id !== active.id) {
@@ -188,27 +191,21 @@ export default function BoardSection({ teamId, boardId, canManageBoard }) {
       }
     }
 
-    const initialIndex =
-      sourceColId === targetColId ? drag.initialIndex : null;
-    // A same-column drop at the starting index is a no-op. If drag-over
-    // optimistically crossed columns and returned, refresh caches instead of
-    // sending a move for the card's original position.
-    const returnedToInitialPosition =
-      sourceColId === targetColId &&
-      initialIndex >= 0 &&
-      newIndex === initialIndex;
+    const sameColumn = sourceColId === targetColId;
+    const noOp =
+      sameColumn &&
+      drag.initialIndex >= 0 &&
+      newIndex === drag.initialIndex;
 
-    if (
-      (!crossed && newIndex === oldIndex) ||
-      returnedToInitialPosition
-    ) {
+    if (noOp) {
       if (crossed) refreshCardLists(sourceColId, targetColId);
       return;
     }
 
-    // Build the final order of the target column, then read the neighbours.
-    const reorderedTargetCards = arrayMove(targetCards, oldIndex, newIndex);
-    const sameColumn = sourceColId === targetColId;
+    let reorderedTargetCards = targetCards;
+    if (sameColumn && newIndex !== oldIndex) {
+      reorderedTargetCards = arrayMove(targetCards, oldIndex, newIndex);
+    }
 
     moveCard.mutate({
       cardId: active.id,
